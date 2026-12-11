@@ -52,8 +52,6 @@ class Target < ISM::Software
     def deploy
         super
 
-        runChownCommand("root:root /etc/acpi/lid.sh")
-        runChmodCommand("+x /etc/acpi/lid.sh")
 
         if autoDeployServices
             if option("Openrc")

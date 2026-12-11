@@ -11,7 +11,7 @@ DEFAULTCONFIGURATION
         label: policy
 
 DESCRIPTORS
-    target:       /usr/lib/libtcl8.6.so
+    target:       /usr/lib/libtcl9.0.so
     type:         file
     user:         root
     group:        root
