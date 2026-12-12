@@ -24,17 +24,13 @@ class Target < ISM::Software
                                     -Dcgroup-controller=elogind             \
                                     -Ddbuspolicydir=/etc/dbus-1/system.d    \
                                     -Dutmp=#{usingGlibc ? "true" : "false"}",
-                        path:       mainWorkDirectoryPath,
-                        environment:    {   "PATH" => "/usr/bin/python3.12:$PATH",
-                                            "PYTHONPATH" => "/usr/lib/python3.12/site-packages"})
+                        path:       mainWorkDirectoryPath)
     end
 
     def build
         super
 
-        runNinjaCommand(path: buildDirectoryPath,
-                        environment:    {   "PATH" => "/usr/bin/python3.12:$PATH",
-                                            "PYTHONPATH" => "/usr/lib/python3.12/site-packages"})
+        runNinjaCommand(path: buildDirectoryPath)
     end
 
     def prepareInstallation
