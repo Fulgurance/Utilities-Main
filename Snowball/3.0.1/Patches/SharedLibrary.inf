@@ -1,0 +1,14 @@
+ID
+    SharedLibrary
+TITLE
+    Shared Library
+DESCRIPTION
+    Changes GNUmakefile, libstemmer/symbol.map.
+UPSTREAMSTATUS
+    Unknown
+CHECKSUM
+    c035e6e607b6f6c89a250394ddfed19315734ef030b8c343e749e16256b4e7665fb0455f696b511a505002393d0a6c9929e4d85709f95a0f28de00c1859d9619
+ORDER
+    10
+STRIPLEVEL
+    1

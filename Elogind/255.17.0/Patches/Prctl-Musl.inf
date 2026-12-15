@@ -1,0 +1,18 @@
+ID
+    Prctl-Musl
+AUTHOR
+    fossdd <fossdd@pwned.life>
+DATE
+    2025-01-01
+TITLE
+    use sys/prctl instead of linux/prctl to avoid duplicate declaration
+DESCRIPTION
+    Changes src/basic/missing_prctl.h.
+UPSTREAMSTATUS
+    Unknown
+CHECKSUM
+    f84a40740596f7910fc7cf3ab561c75b862464fb92303571f7cbd9a090e1e9c220667414fc401be764338d1e6e6b536c16e8265d2517e89445fafc5ed9a9f84b
+ORDER
+    70
+STRIPLEVEL
+    1

@@ -1,0 +1,18 @@
+ID
+    Gshadow-Musl
+AUTHOR
+    fossdd <fossdd@pwned.life>
+DATE
+    2025-07-22
+TITLE
+    shared: remove gshadow
+DESCRIPTION
+    Changes src/shared/user-record-nss.h.
+UPSTREAMSTATUS
+    Unknown
+CHECKSUM
+    d7eb83f96b3d5feb93f998ee15b2281eda3823d8ba13841268954252a182099a02058ccd9d114b7e1fd81b2f83dde41a2bc047c0a424683bc0c149550e179592
+ORDER
+    20
+STRIPLEVEL
+    1

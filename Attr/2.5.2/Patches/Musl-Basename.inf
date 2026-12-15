@@ -1,0 +1,18 @@
+ID
+    Musl-Basename
+AUTHOR
+    "\"Haelwenn (lanodan) Monnier\" <contact@hacktivis.me>"
+DATE
+    2024-03-30
+TITLE
+    tools/attr.c: Add missing libgen.h include for basename(3)
+DESCRIPTION
+    Changes tools/attr.c.
+UPSTREAMSTATUS
+    Unknown
+CHECKSUM
+    990244c678748eb41fa145914088db4c731793a5987ef7d4f69a24ad88bd007c7564c5f44cedb576d51ae4a30e4d07ad87081fcdc3d1e2001040ebf5568b6437
+ORDER
+    10
+STRIPLEVEL
+    1

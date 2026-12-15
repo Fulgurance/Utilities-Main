@@ -1,0 +1,16 @@
+ID
+    Pty
+DATE
+    2024-04-07
+TITLE
+    Fix some build failure caused by the pre-C99 syntax
+DESCRIPTION
+    Fix some build failure caused by the pre-C99 syntax
+UPSTREAMSTATUS
+    Pending
+CHECKSUM
+    65215b16d618a54a064fe0f8ef77dc9d9ca7f7c7a8457c4ce8a1c21fb1dcd05f5bf921b70bcaca0bf6bb615a2a67e7d0ebdd81134a9087d65c14259eec78088c
+ORDER
+    10
+STRIPLEVEL
+    1

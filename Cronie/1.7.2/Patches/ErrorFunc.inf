@@ -1,0 +1,18 @@
+ID
+    ErrorFunc
+AUTHOR
+    Tomas Mraz <tmraz@fedoraproject.org>
+DATE
+    2024-11-18
+TITLE
+    load_entry(): Make error_func prototype complete
+DESCRIPTION
+    Changes src/entry.c, src/funcs.h.
+UPSTREAMSTATUS
+    Unknown
+CHECKSUM
+    a3ff7ee2e8f79b5ccff91472a450c151a46d2139942fd13ea05bd063b4233e468b6910f4b7a5598ca8bd09dd3b59979680a19d54b32dfe78a645fd98b61a86fa
+ORDER
+    10
+STRIPLEVEL
+    1

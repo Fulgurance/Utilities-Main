@@ -1,0 +1,18 @@
+ID
+    MallocTrim-Musl
+AUTHOR
+    Khem Raj <raj.khem@gmail.com>
+DATE
+    2023-08-02
+TITLE
+    sd-event: Make malloc_trim() conditional on glibc
+DESCRIPTION
+    Changes src/libelogind/sd-event/sd-event.c.
+UPSTREAMSTATUS
+    Unknown
+CHECKSUM
+    991ddc0ad33c53956da2bc52616cdaacec9d59945ba0ee86d53fcc7f2379e3d8f8c3825f9c19ff79f57d4761cf38453bfaf3ff6e28d9020fca6ca599d7f9193b
+ORDER
+    50
+STRIPLEVEL
+    1

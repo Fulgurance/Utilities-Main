@@ -1,0 +1,18 @@
+ID
+    Musl
+AUTHOR
+    Celeste <20312-Celeste@users.gitlab.alpinelinux.org>
+DATE
+    2023-10-25
+TITLE
+    community/acpid: fix lfs64 usage
+DESCRIPTION
+    Changes sock.c.
+UPSTREAMSTATUS
+    Unknown
+CHECKSUM
+    0bc853d60e29bb1188dcdd33623a2b7ef7e6d5e601277226bd7ebadcc24efbff83586eee217eecb4174e8f757e36c6a20df87fcff7cdcb1357be91ff372029b4
+ORDER
+    10
+STRIPLEVEL
+    1

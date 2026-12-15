@@ -1,0 +1,18 @@
+ID
+    LastStat-Musl
+AUTHOR
+    fossdd <fossdd@pwned.life>
+DATE
+    2025-07-22
+TITLE
+    sd-journal: remove last_stat
+DESCRIPTION
+    Changes src/libelogind/sd-journal/journal-file.h.
+UPSTREAMSTATUS
+    Unknown
+CHECKSUM
+    2d874afb0997b9f11eb1901b9a369134e5866b357755d8eefc214b6408d25a670c22e36e10c9a9b61579e831c00e6a5b9a19ada0ed0eb03e2291c1b2b23cba92
+ORDER
+    30
+STRIPLEVEL
+    1

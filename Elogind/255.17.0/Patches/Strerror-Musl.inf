@@ -1,0 +1,18 @@
+ID
+    Strerror-Musl
+AUTHOR
+    Chen Qi <Qi.Chen@windriver.com>
+DATE
+    2018-07-10
+TITLE
+    distinguish XSI-compliant strerror_r from GNU-specifi strerror_r
+DESCRIPTION
+    Changes src/basic/musl_missing.h, src/libelogind/sd-bus/bus-error.c, src/libelogind/sd-journal/journal-send.c.
+UPSTREAMSTATUS
+    Unknown
+CHECKSUM
+    68e3328593dfdefffa434304fae24b49a18492fcbd9063dbcd629c82a4f0d2f81e494da96f8c6bd2b980ef23a3d0e4030f2f63ca590bd4e2b25adb5c155ebdcd
+ORDER
+    80
+STRIPLEVEL
+    1

@@ -1,0 +1,16 @@
+ID
+    backspace
+DATE
+    2008-12-06
+TITLE
+    Makes Backspace and Delete keys consistent in all i386 keymaps.
+DESCRIPTION
+    Makes Backspace and Delete keys consistent in all i386 keymaps.
+UPSTREAMSTATUS
+    Unknown
+CHECKSUM
+    d1ec0d322036073f436cdc326d9f3798c2f0dfc2e5222d6703dbb479ebd4f87ce6ea40e28a67a329f4c44c2c5f45a0fc3ee62d5ef2925766bd3358a8835a95c4
+ORDER
+    10
+STRIPLEVEL
+    1

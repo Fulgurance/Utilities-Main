@@ -1,0 +1,14 @@
+ID
+    Wtmp-Musl
+TITLE
+    Wtmp Musl
+DESCRIPTION
+    Changes meson.build.
+UPSTREAMSTATUS
+    Unknown
+CHECKSUM
+    6d81caed730473d5c94d575c580a236b4267b374bf50588860922a7ecbeef0b2a1d50124fa3ae195c4f26abe8c3bd6df2aea6d27a0ce23e99acef9fff3eb9652
+ORDER
+    60
+STRIPLEVEL
+    1

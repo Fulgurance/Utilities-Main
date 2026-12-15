@@ -1,0 +1,18 @@
+ID
+    MallocInfo-Musl
+AUTHOR
+    fossdd <fossdd@pwned.life>
+DATE
+    2025-06-24
+TITLE
+    shared: Do not use malloc_info on musl
+DESCRIPTION
+    Changes src/shared/common-signal.c.
+UPSTREAMSTATUS
+    Unknown
+CHECKSUM
+    a5b14b0eca48517b516c467a8871b252673313a0c66dfb563b418a27a5c5e5e0f6769a254ab54cad87f086a335c5848ec670bc5ee72d55367272fedb6dee23e8
+ORDER
+    40
+STRIPLEVEL
+    1

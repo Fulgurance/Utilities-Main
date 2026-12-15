@@ -1,0 +1,14 @@
+ID
+    Fgetspent_r-Musl
+TITLE
+    Fgetspent_r Musl
+DESCRIPTION
+    Changes src/daemon.c.
+UPSTREAMSTATUS
+    Unknown
+CHECKSUM
+    469392beca8f5941eafaa193c4fcb0472770ee4183ce520416a1b5d6abafe0e201990eb74d06bfbd9e20af08e55aff5f0031f267083f6c6879f0fe4e5028103c
+ORDER
+    30
+STRIPLEVEL
+    1

@@ -1,0 +1,18 @@
+ID
+    C99Fixes
+AUTHOR
+    Ray Strode <rstrode@redhat.com>
+DATE
+    2023-04-11
+TITLE
+    mocklibc: Fix compiler warning
+DESCRIPTION
+    Changes subprojects/mocklibc.wrap, subprojects/packagefiles/mocklibc-print-indent.diff.
+UPSTREAMSTATUS
+    Unknown
+CHECKSUM
+    3ec9c0a780b0293b907a5e51721601c997ea1be3773ab932edacda2aeb0d67659dcbbcc807099c01c3e402b2e708534c0527e3eab4d2b96cba7850087737075f
+ORDER
+    10
+STRIPLEVEL
+    1

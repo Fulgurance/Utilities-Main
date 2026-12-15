@@ -1,0 +1,18 @@
+ID
+    PathWtmpx-Musl
+AUTHOR
+    fossdd <fossdd@pwned.life>
+DATE
+    2025-01-01
+TITLE
+    add missing musl_missing.h
+DESCRIPTION
+    Changes src/shared/wall.c.
+UPSTREAMSTATUS
+    Unknown
+CHECKSUM
+    199401b34a7fb9bbeedd210a71bd954ff03d8f2216dc077fdd2010477bf644e9d3c3987a9d565e44d1fc0efbccc7d417924e8ee74eb636446be4648e6535cf6c
+ORDER
+    60
+STRIPLEVEL
+    1

@@ -1,0 +1,18 @@
+ID
+    TestFix
+AUTHOR
+    Ray Strode <rstrode@redhat.com>
+DATE
+    2023-09-28
+TITLE
+    tests: s/assertEquals/assertEqual/
+DESCRIPTION
+    Changes tests/test-libaccountsservice.py.
+UPSTREAMSTATUS
+    Unknown
+CHECKSUM
+    29ccde9eba136bb8b284fc455205df4e62f9f55eb7478addaf0be59a48f30c4f9b3bb7c9a5abef9a10b77c9f5ca203ea720b92555ddd8ce53639beefb4a50469
+ORDER
+    40
+STRIPLEVEL
+    1

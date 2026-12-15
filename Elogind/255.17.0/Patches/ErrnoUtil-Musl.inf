@@ -1,0 +1,18 @@
+ID
+    ErrnoUtil-Musl
+AUTHOR
+    Khem Raj <raj.khem@gmail.com>
+DATE
+    2023-01-23
+TITLE
+    errno-util: Make STRERROR portable for musl
+DESCRIPTION
+    Changes src/basic/errno-util.h.
+UPSTREAMSTATUS
+    Unknown
+CHECKSUM
+    2832cb330fab49cb8951aafc0d3995da218670d095bb9668bcd8e19ef6f500365a67554238cc6faf30aa0e409a8beb038bbae3c46fcb5a32895ee817a5fad669
+ORDER
+    10
+STRIPLEVEL
+    1

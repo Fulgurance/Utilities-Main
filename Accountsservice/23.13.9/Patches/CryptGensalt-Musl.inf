@@ -1,0 +1,14 @@
+ID
+    CryptGensalt-Musl
+TITLE
+    Crypt Gensalt Musl
+DESCRIPTION
+    Changes src/libaccountsservice/act-user.c.
+UPSTREAMSTATUS
+    Unknown
+CHECKSUM
+    1218c5330d8db885c6fea10e9839d492e42d01c116418cab9c0be36e1884edd1f715e12ad61c4f35bd2bc610b91b879bf8639ebefcc70cdf166483b01cca91cf
+ORDER
+    20
+STRIPLEVEL
+    1

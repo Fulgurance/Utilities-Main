@@ -1,0 +1,14 @@
+ID
+    TestsOptional
+TITLE
+    Tests Optional
+DESCRIPTION
+    Changes meson.build, meson_options.txt.
+UPSTREAMSTATUS
+    Unknown
+CHECKSUM
+    cc5ea18d885ccc5a85f5f4191d3157f3953878af289a9cabc373afea67726042144d66fd9f8d08dac7090fc23037ab98adb4101e8378a16ab2eb04043c88378f
+ORDER
+    50
+STRIPLEVEL
+    1
