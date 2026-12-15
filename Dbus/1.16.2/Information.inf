@@ -16,7 +16,6 @@ KERNELDEPENDENCIES
 OPTIONS
     name: Openrc
     description: Enable openrc support
-    active: false
     dependencies:
         @InitSystems-Main:Openrc>=0.52.1
     kernelDependencies:
@@ -29,5 +28,5 @@ OPTIONS
     kernelDependencies:
 
 UNIQUEDEPENDENCIES
-UNIQUEOPTIONS
+OPTIONGROUPS
 ALLOWCODEPENDENCIES

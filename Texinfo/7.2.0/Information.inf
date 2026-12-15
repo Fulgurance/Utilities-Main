@@ -26,11 +26,10 @@ KERNELDEPENDENCIES
 OPTIONS
     name: Pass1
     description: Enable the phase 1 of the cross toolchain building
-    active: false
     dependencies:
         @ProgrammingLanguages-Main:Python>=3.11.4(Pass1)
     kernelDependencies:
 
 UNIQUEDEPENDENCIES
-UNIQUEOPTIONS
+OPTIONGROUPS
 ALLOWCODEPENDENCIES
