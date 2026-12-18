@@ -130,3 +130,13 @@ DESCRIPTORS
     acl:
     selinux:
         label: policy
+
+    target:       /usr/lib/elogind/elogind-cgroups-agent
+    type:         file
+    user:         root
+    group:        root
+    mode:         0755
+    capabilities:
+    acl:
+    selinux:
+        label: policy
