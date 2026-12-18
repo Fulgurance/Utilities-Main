@@ -1,0 +1,50 @@
+FILES
+    path: /etc/elogind/logind.conf
+    description: Login sessions
+    format: ini
+    entries:
+        keyword: KillUserProcesses
+        section: Login
+        description: Terminate user processes at logout
+        type: boolean
+        default: no
+        enabledValue: yes
+        disabledValue: no
+
+        keyword: HandleLidSwitch
+        section: Login
+        description: Action when the laptop lid closes
+        type: enumeration
+        values:
+            ignore
+            poweroff
+            suspend
+            hibernate
+            lock
+
+        keyword: HandlePowerKey
+        section: Login
+        description: Action when the power key is pressed
+        type: enumeration
+        values:
+            ignore
+            poweroff
+            suspend
+            hibernate
+            lock
+
+        keyword: NAutoVTs
+        section: Login
+        description: Number of automatic virtual terminals
+        type: integer
+        minimum: 0
+        maximum: 63
+
+    path: /etc/conf.d/elogind
+    description: Login service
+    format: assignment
+    entries:
+        keyword: ELOGIND_PIDFILE
+        description: Path to the service PID file
+        type: path
+        default: /var/run/elogind.pid

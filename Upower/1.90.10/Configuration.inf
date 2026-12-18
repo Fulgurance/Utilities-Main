@@ -1,0 +1,31 @@
+FILES
+    path: /etc/UPower/UPower.conf
+    description: Power management
+    format: ini
+    entries:
+        keyword: IgnoreLid
+        section: UPower
+        description: Ignore lid switch events
+        type: boolean
+
+        keyword: NoPollBatteries
+        section: UPower
+        description: Disable battery polling
+        type: boolean
+
+        keyword: UsePercentageForPolicy
+        section: UPower
+        description: Use battery percentages for power policy
+        type: boolean
+
+        keyword: TimeLow
+        section: UPower
+        description: Seconds remaining at low battery
+        type: integer
+        minimum: 0
+
+        keyword: TimeCritical
+        section: UPower
+        description: Seconds remaining at critical battery
+        type: integer
+        minimum: 0

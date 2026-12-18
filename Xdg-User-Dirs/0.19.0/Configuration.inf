@@ -1,0 +1,15 @@
+FILES
+    path: /etc/xdg/user-dirs.conf
+    description: User directories
+    format: keyvalue
+    entries:
+        keyword: enabled
+        description: Update standard user directories at login
+        type: enumeration
+        values:
+            True
+            False
+
+        keyword: filename_encoding
+        description: Character encoding for directory names
+        type: string

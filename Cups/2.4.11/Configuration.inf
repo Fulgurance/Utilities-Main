@@ -1,0 +1,18 @@
+FILES
+    path: /etc/cups/client.conf
+    description: Printing client
+    format: directive
+    entries:
+        keyword: ServerName
+        description: Print server address or socket
+        type: string
+        default: /run/cups/cups.sock
+
+        keyword: Encryption
+        description: Encryption policy for the print server
+        type: enumeration
+        values:
+            Never
+            IfRequested
+            Required
+            Always

@@ -1,0 +1,27 @@
+FILES
+    path: /etc/udisks2/udisks2.conf
+    description: Disk management
+    format: ini
+    entries:
+        keyword: modules
+        section: udisks2
+        description: Modules to load
+        type: list
+
+        keyword: modules_load_preference
+        section: udisks2
+        description: When to load optional modules
+        type: enumeration
+        default: ondemand
+        values:
+            ondemand
+            onstartup
+
+        keyword: encryption
+        section: defaults
+        description: Default format for new encrypted volumes
+        type: enumeration
+        default: luks2
+        values:
+            luks1
+            luks2

@@ -1,0 +1,8 @@
+FILES
+    path: /etc/conf.d/sysklogd
+    description: System logging
+    format: assignment
+    entries:
+        keyword: SYSLOGD
+        description: Additional daemon arguments
+        type: string

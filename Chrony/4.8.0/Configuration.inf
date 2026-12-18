@@ -1,0 +1,36 @@
+FILES
+    path: /etc/chrony.conf
+    description: Time synchronisation
+    format: directive
+    entries:
+        keyword: pool
+        description: Time server pool and its options
+        type: string
+        multiple: true
+
+        keyword: server
+        description: Time server and its options
+        type: string
+        multiple: true
+
+        keyword: logdir
+        description: Directory for time synchronisation logs
+        type: directory
+        default: /var/log/chrony
+
+        keyword: driftfile
+        description: Clock drift measurement file
+        type: path
+
+    path: /etc/conf.d/chronyd
+    description: Time service
+    format: assignment
+    entries:
+        keyword: CFGFILE
+        description: Configuration file for chronyd
+        type: path
+        default: /etc/chrony.conf
+
+        keyword: ARGS
+        description: Additional arguments for chronyd
+        type: string
