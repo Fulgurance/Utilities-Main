@@ -3,6 +3,11 @@ class Target < ISM::Software
     def prepare
         @buildDirectory = true
         super
+
+        fileReplaceTextAtLineNumber(path:       "#{mainWorkDirectoryPath}/tools/meson-render-jinja2.py",
+                                    text:       "#!/usr/bin/env python3",
+                                    newText:    "#!#{use(variable: "PYTHON")}",
+                                    lineNumber: 1)
     end
 
     def configure
