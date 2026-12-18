@@ -28,7 +28,7 @@ class Target < ISM::Software
 
         runNinjaCommand(arguments:      "install",
                         path:           buildDirectoryPath,
-                        environment:    {"DESTDIR" => "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}"})
+                        environment:    {"DESTDIR" => "#{builtSoftwareDirectoryPath}#{rootPath}"})
 
         if option("Openrc")
             prepareOpenrcServiceInstallation(   path:   "#{workDirectoryPath}/Seatd-Init.d",

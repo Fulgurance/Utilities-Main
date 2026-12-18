@@ -26,11 +26,11 @@ class Target < ISM::Software
     def prepareInstallation
         super
 
-        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath} install",
+        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{rootPath} install",
                     path:       buildDirectoryPath)
 
         if option("Linux-Pam")
-            makeDirectory("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/pam.d")
+            makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}etc/pam.d")
 
             croniePamData = <<-CODE
             auth       include    system-auth
@@ -39,7 +39,7 @@ class Target < ISM::Software
             session    required   pam_loginuid.so
             session    include    system-auth
             CODE
-            fileWriteData("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/pam.d/cronie",croniePamData)
+            fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/pam.d/cronie",croniePamData)
         end
 
         crontabData = <<-CODE
@@ -56,7 +56,7 @@ class Target < ISM::Software
         # |  |  |  |  |
         # *  *  *  *  * user-name  command to be executed
         CODE
-        fileWriteData("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/crontab",crontabData)
+        fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/crontab",crontabData)
 
         if option("Openrc")
             prepareOpenrcServiceInstallation(   path:   "#{workDirectoryPath}/Cronie-Init.d",

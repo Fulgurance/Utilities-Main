@@ -35,7 +35,7 @@ class Target < ISM::Software
 
         runNinjaCommand(arguments:      "install",
                         path:           buildDirectoryPath,
-                        environment:    {"DESTDIR" => "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}"})
+                        environment:    {"DESTDIR" => "#{builtSoftwareDirectoryPath}#{rootPath}"})
 
         if option("Openrc")
             prepareOpenrcServiceInstallation(   path:   "#{workDirectoryPath}/Dbus-Init.d",
@@ -43,7 +43,7 @@ class Target < ISM::Software
         end
 
         makeLink(   target: "/var/lib/dbus/machine-id",
-                    path:   "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/machine-id",
+                    path:   "#{builtSoftwareDirectoryPath}#{rootPath}etc/machine-id",
                     type:   :symbolicLink)
     end
 

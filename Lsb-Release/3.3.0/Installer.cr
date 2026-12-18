@@ -9,7 +9,7 @@ class Target < ISM::Software
     def prepareInstallation
         super
 
-        makeSource( arguments:  "INSTALL_ROOT=#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/usr install",
+        makeSource( arguments:  "INSTALL_ROOT=#{builtSoftwareDirectoryPath}#{rootPath}/usr install",
                     path:       buildDirectoryPath)
     end
 

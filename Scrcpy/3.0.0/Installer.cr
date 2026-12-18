@@ -29,10 +29,10 @@ class Target < ISM::Software
 
         runNinjaCommand(arguments:      "install",
                         path:           buildDirectoryPath,
-                        environment:    {"DESTDIR" => "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}"})
+                        environment:    {"DESTDIR" => "#{builtSoftwareDirectoryPath}#{rootPath}"})
 
-        deleteFile("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/usr/share/applications/scrcpy-console.desktop")
-        deleteFile("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/usr/share/applications/scrcpy.desktop")
+        deleteFile("#{builtSoftwareDirectoryPath}#{rootPath}/usr/share/applications/scrcpy-console.desktop")
+        deleteFile("#{builtSoftwareDirectoryPath}#{rootPath}/usr/share/applications/scrcpy.desktop")
     end
 
 end

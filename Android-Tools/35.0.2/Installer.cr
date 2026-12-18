@@ -31,7 +31,7 @@ class Target < ISM::Software
 
         runCmakeCommand(arguments:      "--install #{buildDirectoryPath}",
                         path:           mainWorkDirectoryPath,
-                        environment:    {"DESTDIR" => "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}"})
+                        environment:    {"DESTDIR" => "#{builtSoftwareDirectoryPath}#{rootPath}"})
     end
 
 end

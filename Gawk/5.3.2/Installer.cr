@@ -15,7 +15,7 @@ class Target < ISM::Software
 
         if option("Pass1")
             configureSource(arguments:  "--prefix=/usr                      \
-                                        --host=#{Ism.settings.chrootSystemTarget} \
+                                        --host=#{chrootSystemTarget} \
                                         --build=$(build-aux/config.guess)",
                             path:       buildDirectoryPath)
         else
@@ -35,15 +35,15 @@ class Target < ISM::Software
     def prepareInstallation
         super
 
-        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath} install",
+        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{rootPath} install",
                     path:       buildDirectoryPath)
 
         makeLink(   target: "flex",
-                    path:   "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/usr/bin/lex",
+                    path:   "#{builtSoftwareDirectoryPath}#{rootPath}/usr/bin/lex",
                     type:   :symbolicLink)
 
         makeLink(   target: "flex.1",
-                    path:   "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/usr/share/man/man1/lex.1",
+                    path:   "#{builtSoftwareDirectoryPath}#{rootPath}/usr/share/man/man1/lex.1",
                     type:   :symbolicLink)
     end
 

@@ -17,16 +17,16 @@ class Target < ISM::Software
     def prepareInstallation
         super
 
-        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath} install",
+        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{rootPath} install",
                     path:       buildDirectoryPath)
 
-        makeDirectory("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/conf.d")
+        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}etc/conf.d")
 
         chronydData = <<-CODE
         CFGFILE="/etc/chrony.conf"
         ARGS=" -u ntp -F 2"
         CODE
-        fileWriteData("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/conf.d/chronyd",chronydData)
+        fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/conf.d/chronyd",chronydData)
 
         chronyconfData = <<-CODE
         pool pool.ntp.org iburst auto_offline
@@ -35,7 +35,7 @@ class Target < ISM::Software
         logdir /var/log/chrony
         log measurements statistics tracking
         CODE
-        fileWriteData("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/chrony.conf",chronyconfData)
+        fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/chrony.conf",chronyconfData)
 
         if option("Openrc")
             prepareOpenrcServiceInstallation(   path:   "#{workDirectoryPath}/Chronyd-Init.d",

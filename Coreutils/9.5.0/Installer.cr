@@ -5,7 +5,7 @@ class Target < ISM::Software
 
         if option("Pass1")
             configureSource(arguments:  "--prefix=/usr                                                  \
-                                        --host=#{Ism.settings.chrootSystemTarget}                             \
+                                        --host=#{chrootSystemTarget}                             \
                                         --build=$(build-aux/config.guess)                               \
                                         --enable-install-program=hostname                               \
                                         --enable-no-install-program=kill,uptime                         \
@@ -31,35 +31,35 @@ class Target < ISM::Software
     def prepareInstallation
         super
 
-        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath} install",
+        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{rootPath} install",
                     path:       buildDirectoryPath)
 
         if option("Pass1")
-            makeDirectory("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/sbin")
+            makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}usr/sbin")
 
-            moveFile(   "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/bin/chroot",
-                        "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/sbin/chroot")
+            moveFile(   "#{builtSoftwareDirectoryPath}#{rootPath}usr/bin/chroot",
+                        "#{builtSoftwareDirectoryPath}#{rootPath}usr/sbin/chroot")
 
-            makeDirectory("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/share/man/man8")
+            makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}usr/share/man/man8")
 
-            moveFile(   "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/share/man/man1/chroot.1",
-                        "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/share/man/man8/chroot.8")
+            moveFile(   "#{builtSoftwareDirectoryPath}#{rootPath}usr/share/man/man1/chroot.1",
+                        "#{builtSoftwareDirectoryPath}#{rootPath}usr/share/man/man8/chroot.8")
 
-            fileReplaceText(path:       "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/share/man/man8/chroot.8",
+            fileReplaceText(path:       "#{builtSoftwareDirectoryPath}#{rootPath}usr/share/man/man8/chroot.8",
                             text:       "\"1\"",
                             newText:    "\"8\"")
         else
-            makeDirectory("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/sbin")
+            makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}usr/sbin")
 
-            moveFile(   "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/bin/chroot",
-                        "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/sbin/chroot")
+            moveFile(   "#{builtSoftwareDirectoryPath}#{rootPath}usr/bin/chroot",
+                        "#{builtSoftwareDirectoryPath}#{rootPath}usr/sbin/chroot")
 
-            makeDirectory("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/share/man/man8/")
+            makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}usr/share/man/man8/")
 
-            moveFile(   "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/share/man/man1/chroot.1",
-                        "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/share/man/man8/chroot.8")
+            moveFile(   "#{builtSoftwareDirectoryPath}#{rootPath}usr/share/man/man1/chroot.1",
+                        "#{builtSoftwareDirectoryPath}#{rootPath}usr/share/man/man8/chroot.8")
 
-            fileReplaceText(path:       "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/share/man/man8/chroot.8",
+            fileReplaceText(path:       "#{builtSoftwareDirectoryPath}#{rootPath}usr/share/man/man8/chroot.8",
                             text:       "\"1\"",
                             newText:    "\"8\"")
         end

@@ -12,7 +12,7 @@ class Target < ISM::Software
     def prepareInstallation
         super
 
-        makeSource(arguments:   "DESTDIR=#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}  \
+        makeSource(arguments:   "DESTDIR=#{builtSoftwareDirectoryPath}#{rootPath}  \
                                 PREFIX=/usr                                                     \
                                 SHAREDIR=/usr/share/hwdata                                      \
                                 SHARED=yes install                                              \

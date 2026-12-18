@@ -21,34 +21,34 @@ class Target < ISM::Software
     def prepareInstallation
         super
 
-        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}/#{Ism.settings.rootPath} install",
+        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}/#{rootPath} install",
                     path:       buildDirectoryPath)
 
-        makeDirectory("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/usr/sbin")
-        makeDirectory("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/usr/bin")
+        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}/usr/sbin")
+        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}/usr/bin")
 
         makeLink(   target: "../bin/kmod",
-                    path:   "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/usr/sbin/depmod",
+                    path:   "#{builtSoftwareDirectoryPath}#{rootPath}/usr/sbin/depmod",
                     type:   :symbolicLinkByOverwrite)
 
         makeLink(   target: "../bin/kmod",
-                    path:   "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/usr/sbin/insmod",
+                    path:   "#{builtSoftwareDirectoryPath}#{rootPath}/usr/sbin/insmod",
                     type:   :symbolicLinkByOverwrite)
 
         makeLink(   target: "../bin/kmod",
-                    path:   "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/usr/sbin/modinfo",
+                    path:   "#{builtSoftwareDirectoryPath}#{rootPath}/usr/sbin/modinfo",
                     type:   :symbolicLinkByOverwrite)
 
         makeLink(   target: "../bin/kmod",
-                    path:   "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/usr/sbin/modprobe",
+                    path:   "#{builtSoftwareDirectoryPath}#{rootPath}/usr/sbin/modprobe",
                     type:   :symbolicLinkByOverwrite)
 
         makeLink(   target: "../bin/kmod",
-                    path:   "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/usr/sbin/rmmod",
+                    path:   "#{builtSoftwareDirectoryPath}#{rootPath}/usr/sbin/rmmod",
                     type:   :symbolicLinkByOverwrite)
 
         makeLink(   target: "kmod",
-                    path:   "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/usr/bin/lsmod",
+                    path:   "#{builtSoftwareDirectoryPath}#{rootPath}/usr/bin/lsmod",
                     type:   :symbolicLinkByOverwrite)
     end
 

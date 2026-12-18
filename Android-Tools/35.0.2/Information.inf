@@ -11,6 +11,7 @@ DESCRIPTION
 WEBSITE
     https://github.com/nmeum/android-tools
 DEPENDENCIES
+        @ProgrammingTools-Main:Cmake>=3.27.2
         @BaseLibraries-Main:Libusb>=1.0.26
         @BaseLibraries-Main:Fmt>=11.0.2
         @BaseLibraries-Main:Brotli>=1.1.0

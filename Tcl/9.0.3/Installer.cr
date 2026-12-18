@@ -53,17 +53,17 @@ class Target < ISM::Software
                         text:       "#{buildDirectoryPath}pkgs/itcl4.2.3",
                         newText:    "/usr/include")
 
-        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}/#{Ism.settings.rootPath} install",
+        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}/#{rootPath} install",
                     path:       "#{buildDirectoryPath}/unix")
 
-        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath} install-private-headers",
+        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{rootPath} install-private-headers",
                     path:       "#{buildDirectoryPath}unix")
 
-        moveFile(   "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/share/man/man3/Thread.3",
-                    "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/share/man/man3/Tcl_Thread.3")
+        moveFile(   "#{builtSoftwareDirectoryPath}#{rootPath}usr/share/man/man3/Thread.3",
+                    "#{builtSoftwareDirectoryPath}#{rootPath}usr/share/man/man3/Tcl_Thread.3")
 
         makeLink(   target: "tclsh8.6",
-                    path:   "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/usr/bin/tclsh",
+                    path:   "#{builtSoftwareDirectoryPath}#{rootPath}/usr/bin/tclsh",
                     type:   :symbolicLinkByOverwrite)
     end
 

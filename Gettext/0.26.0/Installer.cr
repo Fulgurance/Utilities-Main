@@ -24,18 +24,18 @@ class Target < ISM::Software
         super
 
         if option("Pass1")
-            makeDirectory("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/bin/")
+            makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}usr/bin/")
 
             copyDirectory(  "#{buildDirectoryPath}gettext-tools/src/msgfmt",
-                            "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/bin/msgfmt")
+                            "#{builtSoftwareDirectoryPath}#{rootPath}usr/bin/msgfmt")
 
             copyDirectory(  "#{buildDirectoryPath}gettext-tools/src/msgmerge",
-                            "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/bin/msgmerge")
+                            "#{builtSoftwareDirectoryPath}#{rootPath}usr/bin/msgmerge")
 
             copyDirectory(  "#{buildDirectoryPath}gettext-tools/src/xgettext",
-                            "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/bin/xgettext")
+                            "#{builtSoftwareDirectoryPath}#{rootPath}usr/bin/xgettext")
         else
-            makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath} install",
+            makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{rootPath} install",
                         path:       buildDirectoryPath)
         end
     end

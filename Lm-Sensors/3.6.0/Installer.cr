@@ -15,7 +15,7 @@ class Target < ISM::Software
         makeSource( arguments:  "PREFIX=/usr            \
                                 BUILD_STATIC_LIB=0      \
                                 MANDIR=/usr/share/man   \
-                                DESTDIR=#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath} install",
+                                DESTDIR=#{builtSoftwareDirectoryPath}#{rootPath} install",
                     path:       buildDirectoryPath)
     end
 

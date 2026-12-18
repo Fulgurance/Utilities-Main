@@ -21,17 +21,17 @@ class Target < ISM::Software
     def prepareInstallation
         super
 
-        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath} install",
+        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{rootPath} install",
                     path:       buildDirectoryPath)
 
-        deleteDirectory("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}tmp")
+        deleteDirectory("#{builtSoftwareDirectoryPath}#{rootPath}tmp")
 
-        deleteFile("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/share/applications/cups.desktop")
+        deleteFile("#{builtSoftwareDirectoryPath}#{rootPath}usr/share/applications/cups.desktop")
 
         clientConfData = <<-CODE
         ServerName /run/cups/cups.sock
         CODE
-        fileWriteData("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/cups/client.conf",clientConfData)
+        fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/cups/client.conf",clientConfData)
 
         if option("Linux-Pam")
             cupsData = <<-CODE
@@ -39,7 +39,7 @@ class Target < ISM::Software
             account include system-account
             session include system-session
             CODE
-            fileWriteData("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/pam.d/cups",cupsData)
+            fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/pam.d/cups",cupsData)
         end
 
         if option("Openrc")
@@ -47,10 +47,10 @@ class Target < ISM::Software
                                                 name:   "cups")
         end
 
-        makeDirectory("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/share/doc")
+        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}usr/share/doc")
 
         makeLink(   target: "../cups/doc-2.4.6",
-                    path:   "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/share/doc/cups-2.4.6",
+                    path:   "#{builtSoftwareDirectoryPath}#{rootPath}usr/share/doc/cups-2.4.6",
                     type:   :symbolicLinkByOverwrite)
     end
 

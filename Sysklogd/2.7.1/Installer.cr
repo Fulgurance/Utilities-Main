@@ -28,10 +28,10 @@ class Target < ISM::Software
     def prepareInstallation
         super
 
-        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath} install",
+        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{rootPath} install",
                     path:       buildDirectoryPath)
 
-        makeDirectory("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/conf.d")
+        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}etc/conf.d")
 
         syslogData = <<-CODE
         auth,authpriv.* -/var/log/auth.log
@@ -43,14 +43,14 @@ class Target < ISM::Software
         *.emerg *
         secure_mode 2
         CODE
-        fileWriteData("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/syslog.conf",syslogData)
+        fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/syslog.conf",syslogData)
 
         if option("Openrc")
             sysklogdData = <<-CODE
             # Config file for /etc/init.d/sysklogd
             SYSLOGD="-m 0 -s -s -r 10M:10"
             CODE
-            fileWriteData("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/conf.d/sysklogd",sysklogdData)
+            fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/conf.d/sysklogd",sysklogdData)
 
             prepareOpenrcServiceInstallation(   path:   "#{workDirectoryPath}/Sysklogd-Init.d",
                                                 name:   "sysklogd")

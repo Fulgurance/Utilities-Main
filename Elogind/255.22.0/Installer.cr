@@ -38,28 +38,28 @@ class Target < ISM::Software
 
         runNinjaCommand(arguments:      "install",
                         path:           buildDirectoryPath,
-                        environment:    {"DESTDIR" => "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}"})
+                        environment:    {"DESTDIR" => "#{builtSoftwareDirectoryPath}#{rootPath}"})
 
-        fileReplaceTextAtLineNumber(path:       "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/elogind/logind.conf",
+        fileReplaceTextAtLineNumber(path:       "#{builtSoftwareDirectoryPath}#{rootPath}etc/elogind/logind.conf",
                                     text:       "#KillUserProcesses=yes",
                                     newText:    "KillUserProcesses=no",
                                     lineNumber: 15)
 
-        makeDirectory("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/pam.d")
-        makeDirectory("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/conf.d")
+        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}etc/pam.d")
+        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}etc/conf.d")
 
-        if File.exists?("#{Ism.settings.rootPath}etc/pam.d/system-session")
+        if File.exists?("#{rootPath}etc/pam.d/system-session")
             copyFile(   "/etc/pam.d/system-session",
-                        "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/pam.d/system-session")
+                        "#{builtSoftwareDirectoryPath}#{rootPath}etc/pam.d/system-session")
         else
-            generateEmptyFile("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/pam.d/system-session")
+            generateEmptyFile("#{builtSoftwareDirectoryPath}#{rootPath}etc/pam.d/system-session")
         end
 
         systemSessionData = <<-CODE
         session  required    pam_loginuid.so
         session  optional    pam_elogind.so
         CODE
-        fileUpdateContent("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/pam.d/system-session",systemSessionData)
+        fileUpdateContent("#{builtSoftwareDirectoryPath}#{rootPath}etc/pam.d/system-session",systemSessionData)
 
         elogindUserData = <<-CODE
         account  required    pam_access.so
@@ -75,13 +75,13 @@ class Target < ISM::Software
         auth     required    pam_deny.so
         password required    pam_deny.so
         CODE
-        fileWriteData("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/pam.d/elogind-user",elogindUserData)
+        fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/pam.d/elogind-user",elogindUserData)
 
         elogindConfData = <<-CODE
         ELOGIND_EXEC=/usr/lib/elogind/elogind
         ELOGIND_PIDFILE=/var/run/elogind.pid
         CODE
-        fileWriteData("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/conf.d/elogind",elogindConfData)
+        fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/conf.d/elogind",elogindConfData)
 
         if option("Openrc")
             prepareOpenrcServiceInstallation(   path:   "#{workDirectoryPath}/Elogind-Init.d",
@@ -89,11 +89,11 @@ class Target < ISM::Software
         end
 
         makeLink(   target: "libelogind.pc",
-                    path:   "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/lib64/pkgconfig/libsystemd.pc",
+                    path:   "#{builtSoftwareDirectoryPath}#{rootPath}usr/lib64/pkgconfig/libsystemd.pc",
                     type:   :symbolicLinkByOverwrite)
 
         makeLink(   target: "elogind",
-                    path:   "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/include/systemd",
+                    path:   "#{builtSoftwareDirectoryPath}#{rootPath}usr/include/systemd",
                     type:   :symbolicLinkByOverwrite)
     end
 

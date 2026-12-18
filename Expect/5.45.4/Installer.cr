@@ -20,11 +20,11 @@ class Target < ISM::Software
     def prepareInstallation
         super
 
-        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}/#{Ism.settings.rootPath} install",
+        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}/#{rootPath} install",
                     path:       buildDirectoryPath)
 
         makeLink(   target: "expect5.45.4/libexpect5.45.4.so",
-                    path:   "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/usr/lib",
+                    path:   "#{builtSoftwareDirectoryPath}#{rootPath}/usr/lib",
                     type:   :symbolicLinkByOverwrite)
     end
 
