@@ -22,6 +22,108 @@ FILES
         description: Clock drift measurement file
         type: path
 
+        keyword: peer
+        description: Symmetric time peer and its options
+        type: string
+
+        keyword: makestep
+        description: Correction threshold and maximum update count
+        type: string
+
+        keyword: rtcsync
+        description: Synchronize the hardware clock periodically
+        type: flag
+
+        keyword: local
+        description: Local reference mode and stratum
+        type: string
+
+        keyword: log
+        description: Measurement categories to record
+        type: string
+
+        keyword: port
+        minimum: 0
+        maximum: 65535
+        description: UDP port for NTP service, or 0 to disable it
+        type: integer
+
+        keyword: cmdport
+        minimum: 0
+        maximum: 65535
+        description: UDP port for remote monitoring, or 0 to disable it
+        type: integer
+
+        keyword: bindaddress
+        description: Local address for NTP requests
+        type: address
+
+        keyword: minsources
+        description: Minimum selectable time sources
+        type: integer
+        minimum: 1
+
+        keyword: maxdistance
+        description: Largest acceptable root distance in seconds
+        type: decimal
+
+        keyword: maxjitter
+        description: Maximum source jitter in seconds
+        type: decimal
+
+        keyword: leapsecmode
+        description: Leap second handling
+        type: enumeration
+        values:
+            system
+            step
+            slew
+            ignore
+
+        keyword: leapsectz
+        description: Timezone used for leap second information
+        type: string
+
+        keyword: dumpdir
+        description: Directory for source measurements
+        type: directory
+
+        keyword: ntsdumpdir
+        description: Storage for NTS keys and cookies
+        type: directory
+
+        keyword: keyfile
+        description: File containing authentication keys
+        type: path
+
+        keyword: allow
+        description: Allow
+        type: string
+        multiple: true
+
+        keyword: deny
+        description: Deny
+        type: string
+        multiple: true
+
+        keyword: cmdallow
+        description: Cmdallow
+        type: string
+        multiple: true
+
+        keyword: cmddeny
+        description: Cmddeny
+        type: string
+        multiple: true
+
+        keyword: noclientlog
+        description: Noclientlog
+        type: flag
+
+        keyword: manual
+        description: Manual
+        type: flag
+
     path: /etc/conf.d/chronyd
     description: Time service
     format: assignment

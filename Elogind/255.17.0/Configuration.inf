@@ -20,6 +20,10 @@ FILES
             poweroff
             suspend
             hibernate
+            reboot
+            halt
+            hybrid-sleep
+            suspend-then-hibernate
             lock
 
         keyword: HandlePowerKey
@@ -31,6 +35,10 @@ FILES
             poweroff
             suspend
             hibernate
+            reboot
+            halt
+            hybrid-sleep
+            suspend-then-hibernate
             lock
 
         keyword: NAutoVTs
@@ -39,6 +47,256 @@ FILES
         type: integer
         minimum: 0
         maximum: 63
+
+        keyword: HandleHibernateKey
+        section: Login
+        description: Action for hibernate key
+        type: enumeration
+        values:
+            ignore
+            poweroff
+            reboot
+            halt
+            suspend
+            hibernate
+            hybrid-sleep
+            suspend-then-hibernate
+            lock
+
+        keyword: HandleHibernateKeyLongPress
+        section: Login
+        description: Action for hibernate key long press
+        type: enumeration
+        values:
+            ignore
+            poweroff
+            reboot
+            halt
+            suspend
+            hibernate
+            hybrid-sleep
+            suspend-then-hibernate
+            lock
+
+        keyword: HandleLidSwitchDocked
+        section: Login
+        description: Action for lid switch docked
+        type: enumeration
+        values:
+            ignore
+            poweroff
+            reboot
+            halt
+            suspend
+            hibernate
+            hybrid-sleep
+            suspend-then-hibernate
+            lock
+
+        keyword: HandleLidSwitchExternalPower
+        section: Login
+        description: Action for lid switch external power
+        type: enumeration
+        values:
+            ignore
+            poweroff
+            reboot
+            halt
+            suspend
+            hibernate
+            hybrid-sleep
+            suspend-then-hibernate
+            lock
+
+        keyword: HandlePowerKeyLongPress
+        section: Login
+        description: Action for power key long press
+        type: enumeration
+        values:
+            ignore
+            poweroff
+            reboot
+            halt
+            suspend
+            hibernate
+            hybrid-sleep
+            suspend-then-hibernate
+            lock
+
+        keyword: HandleRebootKey
+        section: Login
+        description: Action for reboot key
+        type: enumeration
+        values:
+            ignore
+            poweroff
+            reboot
+            halt
+            suspend
+            hibernate
+            hybrid-sleep
+            suspend-then-hibernate
+            lock
+
+        keyword: HandleRebootKeyLongPress
+        section: Login
+        description: Action for reboot key long press
+        type: enumeration
+        values:
+            ignore
+            poweroff
+            reboot
+            halt
+            suspend
+            hibernate
+            hybrid-sleep
+            suspend-then-hibernate
+            lock
+
+        keyword: HandleSuspendKey
+        section: Login
+        description: Action for suspend key
+        type: enumeration
+        values:
+            ignore
+            poweroff
+            reboot
+            halt
+            suspend
+            hibernate
+            hybrid-sleep
+            suspend-then-hibernate
+            lock
+
+        keyword: HandleSuspendKeyLongPress
+        section: Login
+        description: Action for suspend key long press
+        type: enumeration
+        values:
+            ignore
+            poweroff
+            reboot
+            halt
+            suspend
+            hibernate
+            hybrid-sleep
+            suspend-then-hibernate
+            lock
+
+        keyword: HibernateKeyIgnoreInhibited
+        section: Login
+        description: Ignore inhibitor locks for hibernate key
+        type: boolean
+        enabledValue: yes
+        disabledValue: no
+
+        keyword: IdleAction
+        section: Login
+        description: Action for idle action
+        type: enumeration
+        values:
+            ignore
+            poweroff
+            reboot
+            halt
+            suspend
+            hibernate
+            hybrid-sleep
+            suspend-then-hibernate
+            lock
+
+        keyword: LidSwitchIgnoreInhibited
+        section: Login
+        description: Ignore inhibitor locks for lid switch
+        type: boolean
+        enabledValue: yes
+        disabledValue: no
+
+        keyword: PowerKeyIgnoreInhibited
+        section: Login
+        description: Ignore inhibitor locks for power key
+        type: boolean
+        enabledValue: yes
+        disabledValue: no
+
+        keyword: RebootKeyIgnoreInhibited
+        section: Login
+        description: Ignore inhibitor locks for reboot key
+        type: boolean
+        enabledValue: yes
+        disabledValue: no
+
+        keyword: SuspendKeyIgnoreInhibited
+        section: Login
+        description: Ignore inhibitor locks for suspend key
+        type: boolean
+        enabledValue: yes
+        disabledValue: no
+
+        keyword: RemoveIPC
+        section: Login
+        description: Remove ipc
+        type: boolean
+        enabledValue: yes
+        disabledValue: no
+
+        keyword: InhibitorsMax
+        section: Login
+        description: Inhibitors max
+        type: integer
+        minimum: 1
+
+        keyword: SessionsMax
+        section: Login
+        description: Sessions max
+        type: integer
+        minimum: 1
+
+        keyword: RuntimeDirectoryInodesMax
+        section: Login
+        description: Runtime directory inodes max
+        type: integer
+        minimum: 1
+
+        keyword: RuntimeDirectorySize
+        section: Login
+        description: Runtime directory size
+        type: string
+
+        keyword: KillOnlyUsers
+        section: Login
+        description: Kill only users
+        type: string
+
+        keyword: KillExcludeUsers
+        section: Login
+        description: Kill exclude users
+        type: string
+
+        keyword: UserStopDelaySec
+        section: Login
+        description: User stop delay sec
+        type: string
+
+        keyword: IdleActionSec
+        section: Login
+        description: Idle action sec
+        type: string
+
+        keyword: StopIdleSessionSec
+        section: Login
+        description: Stop idle session sec
+        type: string
+
+        keyword: InhibitDelayMaxSec
+        section: Login
+        description: Inhibit delay max sec
+        type: string
+
+        keyword: HoldoffTimeoutSec
+        section: Login
+        description: Holdoff timeout sec
+        type: string
 
     path: /etc/conf.d/elogind
     description: Login service

@@ -29,3 +29,49 @@ FILES
         description: Seconds remaining at critical battery
         type: integer
         minimum: 0
+
+        keyword: PercentageAction
+        section: UPower
+        description: Percentage action
+        type: decimal
+        minimum: 0
+        maximum: 100
+
+        keyword: PercentageLow
+        section: UPower
+        description: Percentage low
+        type: decimal
+        minimum: 0
+        maximum: 100
+
+        keyword: PercentageCritical
+        section: UPower
+        description: Percentage critical
+        type: decimal
+        minimum: 0
+        maximum: 100
+
+        keyword: EnableWattsUpPro
+        section: UPower
+        description: Enable watts up pro
+        type: boolean
+
+        keyword: TimeAction
+        section: UPower
+        description: Seconds remaining before the critical action
+        type: integer
+        minimum: 0
+
+        keyword: AllowRiskyCriticalPowerAction
+        section: UPower
+        description: Allow risky actions at critical power
+        type: boolean
+
+        keyword: CriticalPowerAction
+        section: UPower
+        description: Action on critical battery power
+        type: enumeration
+        values:
+            PowerOff
+            Hibernate
+            HybridSleep

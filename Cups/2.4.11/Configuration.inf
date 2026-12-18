@@ -15,4 +15,187 @@ FILES
             Never
             IfRequested
             Required
-            Always
+
+        keyword: AllowAnyRoot
+        description: Allow any root
+        type: enumeration
+        values:
+            Yes
+            No
+
+        keyword: AllowExpiredCerts
+        description: Allow expired certs
+        type: enumeration
+        values:
+            Yes
+            No
+
+        keyword: TrustOnFirstUse
+        description: Trust on first use
+        type: enumeration
+        values:
+            Yes
+            No
+
+        keyword: ValidateCerts
+        description: Validate certs
+        type: enumeration
+        values:
+            Yes
+            No
+
+        keyword: User
+        description: User
+        type: string
+
+        keyword: GSSServiceName
+        description: Gssservice name
+        type: string
+
+        keyword: SSLOptions
+        description: Ssloptions
+        type: string
+
+        keyword: UserAgentTokens
+        description: User agent tokens
+        type: string
+
+        keyword: DigestOptions
+        description: HTTP digest authentication restrictions
+        type: enumeration
+        values:
+            DenyMD5
+            None
+
+    path: /etc/cups/cupsd.conf
+    description: Print scheduler
+    format: cups
+    entries:
+
+        keyword: LogLevel
+        description: Detail recorded in the error log
+        type: enumeration
+        values:
+            none
+            emerg
+            alert
+            crit
+            error
+            warn
+            notice
+            info
+            debug
+            debug2
+
+        keyword: MaxLogSize
+        description: Maximum log size in bytes
+        type: integer
+        minimum: 0
+
+        keyword: MaxJobs
+        description: Maximum number of jobs retained
+        type: integer
+        minimum: 0
+
+        keyword: MaxClients
+        description: Maximum concurrent clients
+        type: integer
+        minimum: 1
+
+
+        keyword: WebInterface
+        description: Enable the web administration interface
+        type: enumeration
+        values:
+            Yes
+            No
+            yes
+            no
+            On
+            Off
+            on
+            off
+
+        keyword: Browsing
+        description: Advertise shared printers
+        type: enumeration
+        values:
+            Yes
+            No
+            yes
+            no
+            On
+            Off
+            on
+            off
+
+        keyword: BrowseLocalProtocols
+        description: Protocols for printer discovery
+        type: string
+
+        keyword: DefaultAuthType
+        description: Authentication method for protected locations
+        type: enumeration
+        values:
+            Basic
+            Negotiate
+
+        keyword: ErrorPolicy
+        description: Default action after a failed print job
+        type: enumeration
+        values:
+            abort-job
+            retry-current-job
+            retry-job
+            stop-printer
+
+        keyword: IdleExitTimeout
+        description: Seconds of inactivity before exit
+        type: integer
+        minimum: 0
+
+        keyword: Timeout
+        description: HTTP request timeout in seconds
+        type: integer
+        minimum: 1
+
+
+        keyword: JobRetryInterval
+        description: Seconds between print attempts
+        type: integer
+        minimum: 1
+
+        keyword: JobRetryLimit
+        description: Maximum job retries
+        type: integer
+        minimum: 0
+
+        keyword: ServerName
+        description: Server hostname
+        type: hostname
+
+        keyword: ServerAdmin
+        description: Administrator contact address
+        type: string
+
+        keyword: DefaultPaperSize
+        description: Default paper size
+        type: string
+
+        keyword: DefaultEncryption
+        description: Encryption policy for authenticated requests
+        type: enumeration
+        values:
+            Never
+            IfRequested
+            Required
+
+        keyword: Listen
+        description: Network endpoint or Unix socket
+        type: string
+        multiple: true
+
+        keyword: Port
+        description: Port for incoming requests
+        type: port
+        multiple: true

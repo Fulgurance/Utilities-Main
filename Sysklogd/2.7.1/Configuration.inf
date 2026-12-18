@@ -6,3 +6,33 @@ FILES
         keyword: SYSLOGD
         description: Additional daemon arguments
         type: string
+
+    path: /etc/syslog.conf
+    description: System log service
+    format: syslog
+    entries:
+
+        keyword: secure_mode
+        description: Restrict network access for the system logger
+        type: enumeration
+        default: 2
+        values:
+            0
+            1
+            2
+
+        keyword: udp_size
+        description: Maximum UDP message size in bytes
+        type: integer
+        minimum: 480
+        maximum: 2048
+
+        keyword: rotate_count
+        description: Number of rotated log files to retain
+        type: integer
+        minimum: 0
+
+        keyword: listen
+        description: Address and optional port for incoming logs
+        type: string
+        multiple: true

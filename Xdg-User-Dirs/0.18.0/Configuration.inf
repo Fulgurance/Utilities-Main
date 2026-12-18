@@ -13,3 +13,48 @@ FILES
         keyword: filename_encoding
         description: Character encoding for directory names
         type: string
+
+    path: /etc/xdg/user-dirs.defaults
+    description: Default directories within each home
+    format: keyvalue
+    entries:
+
+        keyword: DESKTOP
+        description: Default folder for desktop
+        type: relativepath
+        default: Desktop
+
+        keyword: DOWNLOAD
+        description: Default folder for download
+        type: relativepath
+        default: Downloads
+
+        keyword: TEMPLATES
+        description: Default folder for templates
+        type: relativepath
+        default: Templates
+
+        keyword: PUBLICSHARE
+        description: Default folder for publicshare
+        type: relativepath
+        default: Public
+
+        keyword: DOCUMENTS
+        description: Default folder for documents
+        type: relativepath
+        default: Documents
+
+        keyword: MUSIC
+        description: Default folder for music
+        type: relativepath
+        default: Music
+
+        keyword: PICTURES
+        description: Default folder for pictures
+        type: relativepath
+        default: Pictures
+
+        keyword: VIDEOS
+        description: Default folder for videos
+        type: relativepath
+        default: Videos
