@@ -2,6 +2,10 @@ FILES
     path: /etc/conf.d/sysklogd
     description: System logging
     format: assignment
+    separator: =
+    comments:
+        #
+    quotation: double
     entries:
         keyword: SYSLOGD
         description: Additional daemon arguments
@@ -9,7 +13,21 @@ FILES
 
     path: /etc/syslog.conf
     description: System log service
-    format: syslog
+    format: directive
+    separator: space
+    comments:
+        #
+    caseSensitive: false
+    flags: true
+    allowEmpty: false
+    selectorSeparator: .
+    forbiddenPrefixes:
+        !
+        :
+        +
+        -
+    includes:
+        keyword: include
     entries:
 
         keyword: secure_mode

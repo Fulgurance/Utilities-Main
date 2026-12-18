@@ -2,6 +2,12 @@ FILES
     path: /etc/udisks2/udisks2.conf
     description: Disk management
     format: ini
+    separator: =
+    comments:
+        #
+        ;
+    includes:
+        keyword: include
     entries:
         keyword: modules
         section: udisks2

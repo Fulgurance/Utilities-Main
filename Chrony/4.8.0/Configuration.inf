@@ -2,6 +2,15 @@ FILES
     path: /etc/chrony.conf
     description: Time synchronisation
     format: directive
+    separator: space
+    comments:
+        #
+    caseSensitive: false
+    flags: true
+    includes:
+        keyword: include
+        keyword: confdir
+        keyword: sourcedir
     entries:
         keyword: pool
         description: Time server pool and its options
@@ -127,6 +136,10 @@ FILES
     path: /etc/conf.d/chronyd
     description: Time service
     format: assignment
+    separator: =
+    comments:
+        #
+    quotation: double
     entries:
         keyword: CFGFILE
         description: Configuration file for chronyd

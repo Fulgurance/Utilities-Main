@@ -2,6 +2,12 @@ FILES
     path: /etc/elogind/logind.conf
     description: Login sessions
     format: ini
+    separator: =
+    comments:
+        #
+        ;
+    includes:
+        keyword: include
     entries:
         keyword: KillUserProcesses
         section: Login
@@ -301,6 +307,10 @@ FILES
     path: /etc/conf.d/elogind
     description: Login service
     format: assignment
+    separator: =
+    comments:
+        #
+    quotation: double
     entries:
         keyword: ELOGIND_PIDFILE
         description: Path to the service PID file

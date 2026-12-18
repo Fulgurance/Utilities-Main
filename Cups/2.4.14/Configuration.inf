@@ -2,6 +2,15 @@ FILES
     path: /etc/cups/client.conf
     description: Printing client
     format: directive
+    separator: space
+    comments:
+        #
+    caseSensitive: false
+    flags: true
+    includes:
+        keyword: include
+        keyword: confdir
+        keyword: sourcedir
     entries:
         keyword: ServerName
         description: Print server address or socket
@@ -69,7 +78,26 @@ FILES
 
     path: /etc/cups/cupsd.conf
     description: Print scheduler
-    format: cups
+    format: directive
+    separator: space
+    comments:
+        #
+    caseSensitive: false
+    flags: true
+    allowEmpty: false
+    blocks:
+        opening: <
+        closing: >
+        termination: </
+        nested: true
+        editable: false
+        names:
+            Location
+            Policy
+            Limit
+            LimitExcept
+    includes:
+        keyword: Include
     entries:
 
         keyword: LogLevel

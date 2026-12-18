@@ -2,6 +2,12 @@ FILES
     path: /etc/xdg/user-dirs.conf
     description: User directories
     format: keyvalue
+    separator: =
+    comments:
+        #
+        ;
+    includes:
+        keyword: include
     entries:
         keyword: enabled
         description: Update standard user directories at login
@@ -17,6 +23,12 @@ FILES
     path: /etc/xdg/user-dirs.defaults
     description: Default directories within each home
     format: keyvalue
+    separator: =
+    comments:
+        #
+        ;
+    includes:
+        keyword: include
     entries:
 
         keyword: DESKTOP
