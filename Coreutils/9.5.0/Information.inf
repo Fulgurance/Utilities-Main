@@ -23,14 +23,10 @@ DEPENDENCIES
         @BaseLibraries-Main:Libcap>=2.69.0
         @SecuritySoftwares-Main:Openssl>=3.4.0
         @Utilities-Main:Sed>=4.9.0
-KERNELDEPENDENCIES
 OPTIONS
     name: Pass1
     description: Enable the phase 1 of the cross toolchain building
     dependencies:
         @Shells-Main:Bash>=5.2.15(Pass1)
-    kernelDependencies:
-
-UNIQUEDEPENDENCIES
-OPTIONGROUPS
-ALLOWCODEPENDENCIES
+LOGINDENIALPROGRAMS
+    /usr/bin/false

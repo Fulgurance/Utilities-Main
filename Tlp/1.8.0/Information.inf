@@ -7,19 +7,13 @@ VERSION
 ARCHITECTURES
     x86_64
 DESCRIPTION
-    Optimize Linux Laptop Battery Life 
+    Optimize Linux Laptop Battery Life
 WEBSITE
     https://github.com/linrunner/TLP
 DEPENDENCIES
         @SystemBase-Main:SystemBase>=0.2.0
-KERNELDEPENDENCIES
 OPTIONS
     name: Openrc
     description: Enable openrc support
     dependencies:
         @InitSystems-Main:Openrc>=0.52.1
-    kernelDependencies:
-
-UNIQUEDEPENDENCIES
-OPTIONGROUPS
-ALLOWCODEPENDENCIES

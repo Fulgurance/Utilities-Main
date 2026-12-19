@@ -13,14 +13,8 @@ WEBSITE
 DEPENDENCIES
         @Utilities-Main:Dbus>=1.15.12
         @Utilities-Main:Upower>=1.90.2
-KERNELDEPENDENCIES
 OPTIONS
     name: Openrc
     description: Enable openrc support
     dependencies:
         @InitSystems-Main:Openrc>=0.52.1
-    kernelDependencies:
-
-UNIQUEDEPENDENCIES
-OPTIONGROUPS
-ALLOWCODEPENDENCIES

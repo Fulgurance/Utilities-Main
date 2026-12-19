@@ -34,23 +34,17 @@ OPTIONS
     description: Enable openrc support
     dependencies:
         @InitSystems-Main:Openrc>=0.52.1
-    kernelDependencies:
 
     name: Linux-Pam
     description: Enable linux-pam support for Xorg
     active: true
     dependencies:
         @SecuritySoftwares-Main:Linux-Pam>=1.5.3
-    kernelDependencies:
 
     name: Polkit
     description: Enable polkit support
     active: true
     dependencies:
         @SecuritySoftwares-Main:Polkit>=123.0.0
-    kernelDependencies:
-
-UNIQUEDEPENDENCIES
-OPTIONGROUPS
 ALLOWCODEPENDENCIES
     @SecuritySoftwares-Main:Polkit

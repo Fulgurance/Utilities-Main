@@ -20,14 +20,8 @@ DEPENDENCIES
         @Utilities-Main:Grep>=3.11.0
         @Utilities-Main:Sed>=4.9.0
         @Utilities-Main:Texinfo>=7.1.1
-KERNELDEPENDENCIES
 OPTIONS
     name: Pass1
     description: Enable the phase 1 of the cross toolchain building
     dependencies:
         @Utilities-Main:File>=5.45.0(Pass1)
-    kernelDependencies:
-
-UNIQUEDEPENDENCIES
-OPTIONGROUPS
-ALLOWCODEPENDENCIES

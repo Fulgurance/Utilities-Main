@@ -13,15 +13,9 @@ WEBSITE
 DEPENDENCIES
         @Xml-Main:Xmlto>=0.0.28(Links)
         @XorgBase-Main:Xorg-Applications>=0.0.0
-KERNELDEPENDENCIES
 OPTIONS
     name: Dbus
     description: Enable dbus support
     active: true
     dependencies:
         @Utilities-Main:Dbus>=1.14.8
-    kernelDependencies:
-
-UNIQUEDEPENDENCIES
-OPTIONGROUPS
-ALLOWCODEPENDENCIES

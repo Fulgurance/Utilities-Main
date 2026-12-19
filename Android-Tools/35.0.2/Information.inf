@@ -18,8 +18,3 @@ DEPENDENCIES
         @BaseLibraries-Main:Lz4>=1.10.0
         @BaseLibraries-Main:Protobuf>=29.1.0
         @ProgrammingLanguages-Main:Go>=1.23.4
-KERNELDEPENDENCIES
-OPTIONS
-UNIQUEDEPENDENCIES
-OPTIONGROUPS
-ALLOWCODEPENDENCIES

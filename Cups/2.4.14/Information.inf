@@ -25,76 +25,60 @@ OPTIONS
     description: Enable colord support
     dependencies:
         @Utilities-Main:Colord>=1.4.6
-    kernelDependencies:
 
     name: Dbus
     description: Enable dbus support
     active: true
     dependencies:
         @Utilities-Main:Dbus>=1.14.8
-    kernelDependencies:
 
     name: Libusb
     description: Enable libusb support
     dependencies:
         @BaseLibraries-Main:Libusb>=1.0.26
-    kernelDependencies:
 
     name: Linux-Pam
     description: Enable linux-pam support
     active: true
     dependencies:
         @SecuritySoftwares-Main:Linux-Pam>=1.5.3
-    kernelDependencies:
 
     name: Xdg-Utils
     description: Enable xdg-utils support
     dependencies:
         @Utilities-Main:Xdg-Utils>=1.1.3
-    kernelDependencies:
 
     name: Avahi
     description: Enable avahi support
     dependencies:
         @NetworkingSoftwares-Main:Avahi>=0.8.0
-    kernelDependencies:
 
     name: Libpaper
     description: Enable libpaper support
     dependencies:
         @BaseLibraries-Main:Libpaper>=2.1.1
-    kernelDependencies:
 
     name: Mit-Krb5
     description: Enable krb5 support
     dependencies:
         @NetworkingSoftwares-Main:Mit-Krb5>=1.21.2
-    kernelDependencies:
 
     name: Php
     description: Enable php support
     dependencies:
         @ProgrammingLanguages-Main:Php>=8.2.9
-    kernelDependencies:
 
     name: Python
     description: Enable python support
     dependencies:
         @ProgrammingLanguages-Main:Python>=2.7.18
-    kernelDependencies:
 
     name: Cups-Filter
     description: Enable cups-filter support
     dependencies:
         @Utilities-Main:Cups-Filter>=1.28.16
-    kernelDependencies:
 
     name: Gutenprint
     description: Enable gutenprint support
     dependencies:
         @Utilities-Main:Gutenprint>=5.3.4
-    kernelDependencies:
-
-UNIQUEDEPENDENCIES
-OPTIONGROUPS
-ALLOWCODEPENDENCIES

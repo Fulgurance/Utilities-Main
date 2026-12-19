@@ -19,9 +19,3 @@ DEPENDENCIES
         @Utilities-Main:Less>=643.0.0
         @BaseLibraries-Main:Libpipeline>=1.5.7
         @BaseLibraries-Main:Zlib>=1.2.13
-KERNELDEPENDENCIES
-OPTIONS
-UNIQUEDEPENDENCIES
-OPTIONGROUPS
-ALLOWCODEPENDENCIES
-

@@ -29,17 +29,14 @@ DEPENDENCIES
         @BaseLibraries-Main:Zlib>=1.3.1
         @BaseLibraries-Main:Readline>=8.2.0
         @FileSystems-Main:Eudev>=3.2.14
-KERNELDEPENDENCIES
 OPTIONS
     name: 32Bits
     description: Enable 32 bits support
-    dependencies:
     kernelDependencies:
         CONFIG_IA32_EMULATION
 
     name: x32Bits
     description: Enable x32 bits support
-    dependencies:
     kernelDependencies:
         CONFIG_X86_X32
 
@@ -47,8 +44,3 @@ OPTIONS
     description: Enable the phase 1 of the cross toolchain building
     dependencies:
         @Utilities-Main:Texinfo>=7.0.3(Pass1)
-    kernelDependencies:
-
-UNIQUEDEPENDENCIES
-OPTIONGROUPS
-ALLOWCODEPENDENCIES

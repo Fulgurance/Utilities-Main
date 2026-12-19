@@ -12,20 +12,13 @@ WEBSITE
     https://github.com/pciutils/pciutils/
 DEPENDENCIES
         @SystemBase-Main:SystemBase>=0.2.0
-KERNELDEPENDENCIES
 OPTIONS
     name: Curl
     description: Enable curl support
     dependencies:
         @NetworkingLibraries-Main:Curl>=8.2.1
-    kernelDependencies:
 
     name: Wget
     description: Enable wget support
     dependencies:
         @NetworkingSoftwares-Main:Wget>=1.21.4
-    kernelDependencies:
-
-UNIQUEDEPENDENCIES
-OPTIONGROUPS
-ALLOWCODEPENDENCIES

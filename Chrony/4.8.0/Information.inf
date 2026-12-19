@@ -15,14 +15,8 @@ DEPENDENCIES
         @SecurityLibraries-Main:Gnutls>0.0.0
         @SystemUsers-Main:Ntp>=0.1.0
         @SystemGroups-Main:Ntp>=0.1.0
-KERNELDEPENDENCIES
 OPTIONS
     name: Openrc
     description: Enable openrc support
     dependencies:
         @InitSystems-Main:Openrc>=0.52.1
-    kernelDependencies:
-
-UNIQUEDEPENDENCIES
-OPTIONGROUPS
-ALLOWCODEPENDENCIES
