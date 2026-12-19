@@ -11,9 +11,9 @@ DESCRIPTION
 WEBSITE
     https://openprinting.github.io/cups
 DEPENDENCIES
-        @SecurityLibraries-Main:Gnutls>=3.8.1
-        @SystemGroups-Main:Lpadmin>=0.1.0
-        @SystemUsers-Main:Lp>=0.1.0
+    @SecurityLibraries-Main:Gnutls>=3.8.1
+    @SystemGroups-Main:Lpadmin>=0.1.0
+    @SystemUsers-Main:Lp>=0.1.0
 KERNELDEPENDENCIES
     CONFIG_USB_SUPPORT
     CONFIG_USB_PRINTER

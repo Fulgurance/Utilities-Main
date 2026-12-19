@@ -11,12 +11,12 @@ DESCRIPTION
 WEBSITE
     https://github.com/storaged-project/udisks
 DEPENDENCIES
-        @BaseLibraries-Main:Libatasmart>=0.19.0
-        @BaseLibraries-Main:Libblockdev>=3.0.2
-        @BaseLibraries-Main:Libgudev>=238.0.0
-        @BaseLibraries-Main:Libxslt>=1.1.38
-        @SecuritySoftwares-Main:Polkit>=123.0.0
-        @SystemGroups-Main:Plugdev>=0.1.0
+    @BaseLibraries-Main:Libatasmart>=0.19.0
+    @BaseLibraries-Main:Libblockdev>=3.0.2
+    @BaseLibraries-Main:Libgudev>=238.0.0
+    @BaseLibraries-Main:Libxslt>=1.1.38
+    @SecuritySoftwares-Main:Polkit>=123.0.0
+    @SystemGroups-Main:Plugdev>=0.1.0
 OPTIONS
     name: Btrfs-Progs
     description: Enable btrfs-progs support

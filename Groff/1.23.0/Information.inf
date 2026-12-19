@@ -11,5 +11,5 @@ DESCRIPTION
 WEBSITE
     https://www.gnu.org/software/groff/
 DEPENDENCIES
-        @SystemBase-Main:SystemBase>=0.2.0(Pass2)
-        @ProgrammingLanguages-Main:Perl>=5.40.0
+    @SystemBase-Main:SystemBase>=0.2.0(Pass2)
+    @ProgrammingLanguages-Main:Perl>=5.40.0

@@ -11,8 +11,8 @@ DESCRIPTION
 WEBSITE
     https://www.freedesktop.org/wiki/Software/AccountsService/
 DEPENDENCIES
-        @SecuritySoftwares-Main:Polkit>=123.0.0
-        @Utilities-Main:Dbus>=1.14.8
+    @SecuritySoftwares-Main:Polkit>=123.0.0
+    @Utilities-Main:Dbus>=1.14.8
 OPTIONS
     name: Gobject-Introspection
     description: Enable gobject-introspection support

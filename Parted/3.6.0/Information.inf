@@ -11,7 +11,7 @@ DESCRIPTION
 WEBSITE
     https://www.gnu.org/software/parted/parted.html
 DEPENDENCIES
-        @SystemBase-Main:SystemBase>=0.2.0
+    @SystemBase-Main:SystemBase>=0.2.0
 OPTIONS
     name: Lvm2
     description: Enable lvm2 support

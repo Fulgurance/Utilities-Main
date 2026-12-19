@@ -11,4 +11,4 @@ DESCRIPTION
 WEBSITE
     https://www.kernel.org/doc/man-pages/
 DEPENDENCIES
-        @SystemBase-Main:SystemBase>=0.2.0
+    @SystemBase-Main:SystemBase>=0.2.0

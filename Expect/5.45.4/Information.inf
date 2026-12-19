@@ -11,5 +11,5 @@ DESCRIPTION
 WEBSITE
     https://core.tcl.tk/expect/
 DEPENDENCIES
-        @SystemBase-Main:SystemBase>=0.2.0
-        @Utilities-Main:Tcl>=8.6.11
+    @SystemBase-Main:SystemBase>=0.2.0
+    @Utilities-Main:Tcl>=8.6.11

@@ -11,4 +11,4 @@ DESCRIPTION
 WEBSITE
      https://downloads.sourceforge.net/tcl
 DEPENDENCIES
-        @Utilities-Main:Flex>=2.6.4
+    @Utilities-Main:Flex>=2.6.4

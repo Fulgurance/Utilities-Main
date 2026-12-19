@@ -11,7 +11,7 @@ DESCRIPTION
 WEBSITE
     https://github.com/pciutils/pciutils/
 DEPENDENCIES
-        @SystemBase-Main:SystemBase>=0.2.0
+    @SystemBase-Main:SystemBase>=0.2.0
 OPTIONS
     name: Curl
     description: Enable curl support

@@ -11,8 +11,8 @@ DESCRIPTION
 WEBSITE
     https://github.com/Genymobile/scrcpy
 DEPENDENCIES
-        @GraphicsLibraries-Main:Sdl2>=2.0.5
-        @Utilities-Main:Android-Tools>=35.0.2
+    @GraphicsLibraries-Main:Sdl2>=2.0.5
+    @Utilities-Main:Android-Tools>=35.0.2
 OPTIONS
     name: Libusb
     description: Enable libusb support

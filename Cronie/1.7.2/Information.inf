@@ -11,7 +11,7 @@ DESCRIPTION
 WEBSITE
     https://github.com/cronie-crond/cronie
 DEPENDENCIES
-        @SystemUsers-Main:Cronie>=0.1.0
+    @SystemUsers-Main:Cronie>=0.1.0
 OPTIONS
     name: Openrc
     description: Enable openrc support

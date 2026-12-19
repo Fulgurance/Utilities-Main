@@ -11,4 +11,4 @@ DESCRIPTION
 WEBSITE
     https://sourceforge.net/projects/procps-ng/
 DEPENDENCIES
-        @BaseLibraries-Main:Ncurses>=6.4.0
+    @BaseLibraries-Main:Ncurses>=6.4.0

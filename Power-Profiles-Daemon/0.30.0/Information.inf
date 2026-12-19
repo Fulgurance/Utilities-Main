@@ -11,8 +11,8 @@ DESCRIPTION
 WEBSITE
     https://gitlab.freedesktop.org/upower/power-profiles-daemon/
 DEPENDENCIES
-        @Utilities-Main:Dbus>=1.15.12
-        @Utilities-Main:Upower>=1.90.2
+    @Utilities-Main:Dbus>=1.15.12
+    @Utilities-Main:Upower>=1.90.2
 OPTIONS
     name: Openrc
     description: Enable openrc support

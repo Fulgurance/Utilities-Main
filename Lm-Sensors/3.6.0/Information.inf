@@ -11,8 +11,8 @@ DESCRIPTION
 WEBSITE
     https://github.com/lm-sensors/lm-sensors
 DEPENDENCIES
-        @Utilities-Main:Which>=2.21.0
-        @Utilities-Main:Flex>=2.6.4
+    @Utilities-Main:Which>=2.21.0
+    @Utilities-Main:Flex>=2.6.4
 KERNELDEPENDENCIES
     CONFIG_ACPI
     CONFIG_ACPI_BATTERY
