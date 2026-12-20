@@ -28,6 +28,7 @@ class Target < ISM::Software
                                     -Ddocdir=/usr/share/doc/#{versionName}  \
                                     -Dcgroup-controller=elogind             \
                                     -Ddbuspolicydir=/etc/dbus-1/system.d    \
+                                    -Dpolkit=#{option("Polkit") ? "enabled" : "disabled"} \
                                     -Dutmp=#{usingGlibc ? "true" : "false"}",
                         path:       mainWorkDirectoryPath)
     end
