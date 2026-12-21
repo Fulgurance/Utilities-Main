@@ -10,7 +10,6 @@ WEBSITE
     https://www.freedesktop.org/wiki/Software/xdg-utils/
 DEPENDENCIES
     @Xml-Main:Xmlto>=0.0.28(Links)
-    @XorgBase-Main:Xorg-Applications>=0.0.0
 OPTIONS
     name: Dbus
     description: Enable dbus support

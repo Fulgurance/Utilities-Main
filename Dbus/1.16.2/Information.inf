@@ -16,8 +16,7 @@ OPTIONS
     dependencies:
         @InitSystems-Main:Openrc>=0.52.1
 
-    name: Xorg-Libraries
-    description: Enable xorg libraries support for dbus-launch program
-    active: true
+    name: X11
+    description: Support X11 autolaunch in dbus-launch
     dependencies:
-        @XorgBase-Main:Xorg-Libraries>=0.0.0
+        @XorgBase-Main:LibX11>=1.8.6
