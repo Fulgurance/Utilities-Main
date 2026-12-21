@@ -1,5 +1,3 @@
-PORT
-    Utilities-Main
 NAME
     Psmisc
 VERSION
@@ -7,7 +5,7 @@ VERSION
 ARCHITECTURES
     x86_64
 DESCRIPTION
-    Miscellaneous utilities that use the proc file-system
+    Identifies processes using files and displays relationships between running programs.
 WEBSITE
     https://gitlab.com/psmisc/psmisc
 DEPENDENCIES

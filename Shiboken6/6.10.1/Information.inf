@@ -1,5 +1,3 @@
-PORT
-    Utilities-Main
 NAME
     Shiboken6
 VERSION
@@ -7,7 +5,7 @@ VERSION
 ARCHITECTURES
     x86_64
 DESCRIPTION
-    Python/C++ bindings helper module
+    Generates Python bindings for C++ libraries using the Qt for Python binding tools.
 WEBSITE
     https://pypi.org/project/shiboken6/
 OPTIONS

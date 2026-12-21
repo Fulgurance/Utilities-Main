@@ -34,7 +34,7 @@ class Target < ISM::Software
     def build
         super
 
-        usingGlibc = component("C-Library").uniqueDependencyIsEnabled("@ProgrammingTools-Main:Glibc")
+        usingGlibc = component("C-Library") == "Glibc"
 
         if usingGlibc && option("Pass1")
             makeSource( arguments:  "FILE_COMPILE=#{buildDirectoryPath}/src/file",

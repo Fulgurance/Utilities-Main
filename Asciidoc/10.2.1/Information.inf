@@ -1,5 +1,3 @@
-PORT
-    Utilities-Main
 NAME
     Asciidoc
 VERSION
@@ -7,7 +5,7 @@ VERSION
 ARCHITECTURES
     x86_64
 DESCRIPTION
-    Legacy python processor for AsciiDoc
+    Converts lightweight text documents into HTML, DocBook and other publishing formats.
 WEBSITE
     https://pypi.org/project/asciidoc/
 OPTIONS

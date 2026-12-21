@@ -1,5 +1,3 @@
-PORT
-    Utilities-Main
 NAME
     Lm-Sensors
 VERSION
@@ -7,7 +5,7 @@ VERSION
 ARCHITECTURES
     x86_64
 DESCRIPTION
-    Provides user-space support for the hardware monitoring drivers in Linux 2.6.5 and later
+    Reads temperatures, fan speeds and voltage measurements from hardware monitoring chips.
 WEBSITE
     https://github.com/lm-sensors/lm-sensors
 DEPENDENCIES

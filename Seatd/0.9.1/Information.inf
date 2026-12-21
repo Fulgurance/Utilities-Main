@@ -1,5 +1,3 @@
-PORT
-    Utilities-Main
 NAME
     Seatd
 VERSION
@@ -7,7 +5,7 @@ VERSION
 ARCHITECTURES
     x86_64
 DESCRIPTION
-    A minimal seat management daemon, and a universal seat management library
+    Coordinates access to graphics and input devices for unprivileged desktop sessions.
 WEBSITE
     https://git.sr.ht/~kennylevinsen/seatd
 DEPENDENCIES

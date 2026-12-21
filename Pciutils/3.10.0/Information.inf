@@ -1,5 +1,3 @@
-PORT
-    Utilities-Main
 NAME
     Pciutils
 VERSION
@@ -7,7 +5,7 @@ VERSION
 ARCHITECTURES
     x86_64
 DESCRIPTION
-    The PCI Utilities
+    Lists devices on the PCI bus and reports hardware identifiers and driver information.
 WEBSITE
     https://github.com/pciutils/pciutils/
 DEPENDENCIES

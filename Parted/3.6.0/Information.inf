@@ -1,5 +1,3 @@
-PORT
-    Utilities-Main
 NAME
     Parted
 VERSION
@@ -7,7 +5,7 @@ VERSION
 ARCHITECTURES
     x86_64
 DESCRIPTION
-    GNU Parted manipulates partition tables
+    Creates and resizes disk partitions and displays information about storage layouts.
 WEBSITE
     https://www.gnu.org/software/parted/parted.html
 DEPENDENCIES

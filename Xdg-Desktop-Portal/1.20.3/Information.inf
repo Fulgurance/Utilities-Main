@@ -1,5 +1,3 @@
-PORT
-    Utilities-Main
 NAME
     Xdg-Desktop-Portal
 VERSION
@@ -7,7 +5,7 @@ VERSION
 ARCHITECTURES
     x86_64
 DESCRIPTION
-    Desktop integration portal
+    Brokers access to desktop features such as file dialogs for sandboxed applications.
 WEBSITE
     https://github.com/flatpak/xdg-desktop-portal
 DEPENDENCIES

@@ -1,5 +1,3 @@
-PORT
-    Utilities-Main
 NAME
     Acpid
 VERSION
@@ -7,7 +5,7 @@ VERSION
 ARCHITECTURES
     x86_64
 DESCRIPTION
-    The new ACPI Daemon
+    Listens for ACPI events and runs configured actions for power and hardware changes.
 WEBSITE
     https://sourceforge.net/projects/acpid2/
 DEPENDENCIES

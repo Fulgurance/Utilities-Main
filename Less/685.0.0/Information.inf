@@ -1,5 +1,3 @@
-PORT
-    Utilities-Main
 NAME
     Less
 VERSION
@@ -7,7 +5,7 @@ VERSION
 ARCHITECTURES
     x86_64
 DESCRIPTION
-    Free, open-source file pager
+    Displays text one screen at a time with backward navigation and pattern searching.
 WEBSITE
     https://www.greenwoodsoftware.com/less/
 DEPENDENCIES

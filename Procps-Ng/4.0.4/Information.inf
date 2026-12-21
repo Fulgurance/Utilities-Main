@@ -1,5 +1,3 @@
-PORT
-    Utilities-Main
 NAME
     Procps-Ng
 VERSION
@@ -7,7 +5,7 @@ VERSION
 ARCHITECTURES
     x86_64
 DESCRIPTION
-    Command line and full screen utilities for browsing procfs
+    Displays running processes, memory usage and other statistics from the proc file system.
 WEBSITE
     https://sourceforge.net/projects/procps-ng/
 DEPENDENCIES

@@ -1,5 +1,3 @@
-PORT
-    Utilities-Main
 NAME
     Bubblewrap
 VERSION
@@ -7,7 +5,7 @@ VERSION
 ARCHITECTURES
     x86_64
 DESCRIPTION
-    Low-level unprivileged sandboxing tool used by Flatpak and similar projects
+    Runs programs inside isolated environments with selected file systems and resources.
 WEBSITE
     https://github.com/containers/bubblewrap/
 DEPENDENCIES

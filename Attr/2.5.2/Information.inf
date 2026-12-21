@@ -1,5 +1,3 @@
-PORT
-    Utilities-Main
 NAME
     Attr
 VERSION
@@ -7,7 +5,7 @@ VERSION
 ARCHITECTURES
     x86_64
 DESCRIPTION
-    Commands for Manipulating Filesystem Extended Attributes
+    Displays and modifies extended attributes associated with files and directories.
 WEBSITE
     https://savannah.nongnu.org/projects/attr
 DEPENDENCIES

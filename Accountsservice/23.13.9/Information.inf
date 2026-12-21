@@ -1,5 +1,3 @@
-PORT
-    Utilities-Main
 NAME
     Accountsservice
 VERSION
@@ -7,7 +5,7 @@ VERSION
 ARCHITECTURES
     x86_64
 DESCRIPTION
-    D-Bus service for accessing the list of user accounts and information attached to those accounts
+    Exposes local account details and user preferences to desktop applications over D-Bus.
 WEBSITE
     https://www.freedesktop.org/wiki/Software/AccountsService/
 DEPENDENCIES

@@ -40,7 +40,7 @@ class Target < ISM::Software
                                             --disable-login                             \
                                             --disable-nologin                           \
                                             --disable-su                                \
-                                            --disable-setpriv                           \
+                                            --enable-setpriv                            \
                                             --disable-runuser                           \
                                             --disable-pylibmount                        \
                                             --disable-liblastlog2                       \

@@ -1,5 +1,3 @@
-PORT
-    Utilities-Main
 NAME
     Cronie
 VERSION
@@ -7,7 +5,7 @@ VERSION
 ARCHITECTURES
     x86_64
 DESCRIPTION
-    Cronie cron daemon project
+    Schedules recurring commands and maintenance jobs using per-user and system crontabs.
 WEBSITE
     https://github.com/cronie-crond/cronie
 DEPENDENCIES
@@ -23,3 +21,5 @@ OPTIONS
     active: true
     dependencies:
         @SecuritySoftwares-Main:Linux-Pam>=1.5.3
+COMPONENTS
+    name: Cron

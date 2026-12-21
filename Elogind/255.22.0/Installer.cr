@@ -13,7 +13,7 @@ class Target < ISM::Software
     def configure
         super
 
-        usingGlibc = component("C-Library").uniqueDependencyIsEnabled("@ProgrammingTools-Main:Glibc")
+        usingGlibc = component("C-Library") == "Glibc"
 
         runMesonCommand(arguments:  "setup                                  \
                                     --reconfigure                           \

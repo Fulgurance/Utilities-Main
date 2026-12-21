@@ -1,5 +1,3 @@
-PORT
-    Utilities-Main
 NAME
     Xdg-Utils
 VERSION
@@ -7,7 +5,7 @@ VERSION
 ARCHITECTURES
     x86_64
 DESCRIPTION
-    Set of tools that allows applications to easily integrate with the desktop environment of the user, regardless of the specific desktop environment that the user runs.
+    Opens files and links with preferred desktop applications from command-line scripts.
 WEBSITE
     https://www.freedesktop.org/wiki/Software/xdg-utils/
 DEPENDENCIES

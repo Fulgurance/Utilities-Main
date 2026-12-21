@@ -1,5 +1,3 @@
-PORT
-    Utilities-Main
 NAME
     Power-Profiles-Daemon
 VERSION
@@ -7,7 +5,7 @@ VERSION
 ARCHITECTURES
     x86_64
 DESCRIPTION
-    Makes power profiles handling available over D-Bus.
+    Switches between performance and power-saving profiles on supported Linux hardware.
 WEBSITE
     https://gitlab.freedesktop.org/upower/power-profiles-daemon/
 DEPENDENCIES
