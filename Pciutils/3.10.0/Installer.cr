@@ -3,21 +3,21 @@ class Target < ISM::Software
     def build
         super
 
-        makeSource( arguments:  "PREFIX=/usr                \
+        runMakeCommand( arguments:  "PREFIX=/usr                \
                                 SHAREDIR=/usr/share/hwdata  \
                                 SHARED=yes",
-                    path:       buildDirectoryPath)
+                    path:       buildPath)
     end
 
     def prepareInstallation
         super
 
-        makeSource(arguments:   "DESTDIR=#{builtSoftwareDirectoryPath}#{rootPath}  \
+        runMakeCommand(arguments:   "DESTDIR=#{stagedPath}  \
                                 PREFIX=/usr                                                     \
                                 SHAREDIR=/usr/share/hwdata                                      \
                                 SHARED=yes install                                              \
                                 install-lib",
-                    path: buildDirectoryPath)
+                    path: buildPath)
     end
 
 end

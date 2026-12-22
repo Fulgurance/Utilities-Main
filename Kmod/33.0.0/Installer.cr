@@ -3,52 +3,52 @@ class Target < ISM::Software
     def configure
         super
 
-        configureSource(arguments:  "--prefix=/usr      \
+        runConfigureCommand(arguments:  "--prefix=/usr      \
                                     --sysconfdir=/etc   \
                                     --with-xz           \
                                     --with-zstd         \
                                     --disable-manpages  \
                                     --with-zlib",
-                        path:       buildDirectoryPath)
+                        path:       buildPath)
     end
 
     def build
         super
 
-        makeSource(path: buildDirectoryPath)
+        runMakeCommand(path: buildPath)
     end
 
     def prepareInstallation
         super
 
-        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}/#{rootPath} install",
-                    path:       buildDirectoryPath)
+        runMakeCommand( arguments:  "DESTDIR=#{stagedPath} install",
+                    path:       buildPath)
 
-        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}/usr/sbin")
-        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}/usr/bin")
+        createDirectory(path: "#{stagedPath}/usr/sbin")
+        createDirectory(path: "#{stagedPath}/usr/bin")
 
-        makeLink(   target: "../bin/kmod",
-                    path:   "#{builtSoftwareDirectoryPath}#{rootPath}/usr/sbin/depmod",
+        createSymlink(   target: "../bin/kmod",
+                    path:   "#{stagedPath}/usr/sbin/depmod",
                     type:   :symbolicLinkByOverwrite)
 
-        makeLink(   target: "../bin/kmod",
-                    path:   "#{builtSoftwareDirectoryPath}#{rootPath}/usr/sbin/insmod",
+        createSymlink(   target: "../bin/kmod",
+                    path:   "#{stagedPath}/usr/sbin/insmod",
                     type:   :symbolicLinkByOverwrite)
 
-        makeLink(   target: "../bin/kmod",
-                    path:   "#{builtSoftwareDirectoryPath}#{rootPath}/usr/sbin/modinfo",
+        createSymlink(   target: "../bin/kmod",
+                    path:   "#{stagedPath}/usr/sbin/modinfo",
                     type:   :symbolicLinkByOverwrite)
 
-        makeLink(   target: "../bin/kmod",
-                    path:   "#{builtSoftwareDirectoryPath}#{rootPath}/usr/sbin/modprobe",
+        createSymlink(   target: "../bin/kmod",
+                    path:   "#{stagedPath}/usr/sbin/modprobe",
                     type:   :symbolicLinkByOverwrite)
 
-        makeLink(   target: "../bin/kmod",
-                    path:   "#{builtSoftwareDirectoryPath}#{rootPath}/usr/sbin/rmmod",
+        createSymlink(   target: "../bin/kmod",
+                    path:   "#{stagedPath}/usr/sbin/rmmod",
                     type:   :symbolicLinkByOverwrite)
 
-        makeLink(   target: "kmod",
-                    path:   "#{builtSoftwareDirectoryPath}#{rootPath}/usr/bin/lsmod",
+        createSymlink(   target: "kmod",
+                    path:   "#{stagedPath}/usr/bin/lsmod",
                     type:   :symbolicLinkByOverwrite)
     end
 

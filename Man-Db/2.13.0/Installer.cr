@@ -3,7 +3,7 @@ class Target < ISM::Software
     def configure
         super
 
-        configureSource(arguments:  "--prefix=/usr                          \
+        runConfigureCommand(arguments:  "--prefix=/usr                          \
                                     --docdir=/usr/share/doc/#{versionName}  \
                                     --sysconfdir=/etc                       \
                                     --disable-setuid                        \
@@ -13,20 +13,20 @@ class Target < ISM::Software
                                     --with-grap=/usr/bin/grap               \
                                     --with-systemdtmpfilesdir=              \
                                     --with-systemdsystemunitdir=",
-                        path:       buildDirectoryPath)
+                        path:       buildPath)
     end
 
     def build
         super
 
-        makeSource(path: buildDirectoryPath)
+        runMakeCommand(path: buildPath)
     end
 
     def prepareInstallation
         super
 
-        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}/#{rootPath} install",
-                    path:       buildDirectoryPath)
+        runMakeCommand( arguments:  "DESTDIR=#{stagedPath} install",
+                    path:       buildPath)
     end
 
 end

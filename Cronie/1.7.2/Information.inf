@@ -23,3 +23,9 @@ OPTIONS
         @SecuritySoftwares-Main:Linux-Pam>=1.5.3
 COMPONENTS
     name: Cron
+ALLOWEDLOCALTOOLS
+    name: Autogen
+    type: Script
+    location: Source
+    path: autogen.sh
+    phases: Configure

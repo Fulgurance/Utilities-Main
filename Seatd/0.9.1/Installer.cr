@@ -14,24 +14,24 @@ class Target < ISM::Software
                                     --prefix=/usr                           \
                                     --buildtype=release                     \
                                     -Dlibseat-logind=elogind",
-                        path:       mainWorkDirectoryPath)
+                        path:       sourcePath)
     end
 
     def build
         super
 
-        runNinjaCommand(path: buildDirectoryPath)
+        runNinjaCommand(path: buildPath)
     end
 
     def prepareInstallation
         super
 
         runNinjaCommand(arguments:      "install",
-                        path:           buildDirectoryPath,
-                        environment:    {"DESTDIR" => "#{builtSoftwareDirectoryPath}#{rootPath}"})
+                        path:           buildPath,
+                        environment:    {"DESTDIR" => "#{stagedPath}"})
 
-        if option("Openrc")
-            prepareOpenrcServiceInstallation(   path:   "#{workDirectoryPath}/Seatd-Init.d",
+        if option(name: "Openrc")
+            prepareOpenrcServiceInstallation(   path:   "#{workPath}/Seatd-Init.d",
                                                 name:   "seatd")
         end
     end
@@ -40,8 +40,8 @@ class Target < ISM::Software
         super
 
         if autoDeployServices
-            if option("Openrc")
-                runRcUpdateCommand("add seatd default")
+            if option(name: "Openrc")
+                runRcUpdateCommand(arguments: "add seatd default")
             end
         end
     end

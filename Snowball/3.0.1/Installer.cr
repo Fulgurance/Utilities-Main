@@ -3,35 +3,35 @@ class Target < ISM::Software
     def build
         super
 
-        makeSource(path: buildDirectoryPath)
+        runMakeCommand(path: buildPath)
     end
 
     def prepareInstallation
         super
 
-        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}usr/bin")
-        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}usr/include")
-        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}usr/lib")
+        createDirectory(path: "#{stagedPath}usr/bin")
+        createDirectory(path: "#{stagedPath}usr/include")
+        createDirectory(path: "#{stagedPath}usr/lib")
 
-        moveFile(   "#{mainWorkDirectoryPath}/snowball",
-                    "#{builtSoftwareDirectoryPath}#{rootPath}usr/bin/snowball")
+        moveFile(   path: "#{sourcePath}/snowball",
+                    newPath: "#{stagedPath}usr/bin/snowball")
 
-        moveFile(   "#{mainWorkDirectoryPath}/stemwords",
-                    "#{builtSoftwareDirectoryPath}#{rootPath}usr/bin/stemwords")
+        moveFile(   path: "#{sourcePath}/stemwords",
+                    newPath: "#{stagedPath}usr/bin/stemwords")
 
-        copyFile(   "#{mainWorkDirectoryPath}/include/libstemmer.h",
-                    "#{builtSoftwareDirectoryPath}#{rootPath}usr/include/libstemmer.h")
+        copyFile(   path: "#{sourcePath}/include/libstemmer.h",
+                    targetPath: "#{stagedPath}usr/include/libstemmer.h")
 
-        moveFile(   "#{mainWorkDirectoryPath}/libstemmer.so",
-                    "#{builtSoftwareDirectoryPath}#{rootPath}usr/lib/libstemmer.so")
+        moveFile(   path: "#{sourcePath}/libstemmer.so",
+                    newPath: "#{stagedPath}usr/lib/libstemmer.so")
 
-        moveFile(   "#{mainWorkDirectoryPath}/libstemmer.so.#{majorVersion}",
-                    "#{builtSoftwareDirectoryPath}#{rootPath}usr/lib/libstemmer.so.#{majorVersion}")
+        moveFile(   path: "#{sourcePath}/libstemmer.so.#{majorVersion}",
+                    newPath: "#{stagedPath}usr/lib/libstemmer.so.#{majorVersion}")
 
         version = "#{majorVersion}.#{minorVersion}.#{patchVersion}"
 
-        moveFile(   "#{mainWorkDirectoryPath}/libstemmer.so.#{version}",
-                    "#{builtSoftwareDirectoryPath}#{rootPath}usr/lib/libstemmer.so.#{version}")
+        moveFile(   path: "#{sourcePath}/libstemmer.so.#{version}",
+                    newPath: "#{stagedPath}usr/lib/libstemmer.so.#{version}")
     end
 
 end

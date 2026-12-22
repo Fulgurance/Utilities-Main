@@ -3,26 +3,26 @@ class Target < ISM::Software
     def configure
         super
 
-        configureSource(arguments:  "--prefix=/usr                      \
+        runConfigureCommand(arguments:  "--prefix=/usr                      \
                                     --docdir=/usr/share/doc/flex-2.6.4  \
                                     --disable-static",
-                        path:       buildDirectoryPath)
+                        path:       buildPath)
     end
 
     def build
         super
 
-        makeSource(path: buildDirectoryPath)
+        runMakeCommand(path: buildPath)
     end
 
     def prepareInstallation
         super
 
-        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}/#{rootPath} install",
-                    path:       buildDirectoryPath)
+        runMakeCommand( arguments:  "DESTDIR=#{stagedPath} install",
+                    path:       buildPath)
 
-        makeLink(   target: "flex",
-                    path:   "#{builtSoftwareDirectoryPath}#{rootPath}/usr/bin/lex",
+        createSymlink(   target: "flex",
+                    path:   "#{stagedPath}/usr/bin/lex",
                     type:   :symbolicLink)
     end
 

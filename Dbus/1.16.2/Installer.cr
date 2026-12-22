@@ -18,7 +18,7 @@ class Target < ISM::Software
 
         platformOptions = Default::Disabled
 
-        if option(Default::Feature)
+        if option(name: Default::Feature)
             platformOptions = Default::Enabled
         end
 
@@ -35,7 +35,7 @@ class Target < ISM::Software
                                     -Dinstalled_tests=false                                 \
                                     -Dsystem_pid_file=/run/dbus/dbus.pid                    \
                                     -Dsystem_socket=/run/dbus/system_bus_socket",
-                        path:       mainWorkDirectoryPath)
+                        path:       sourcePath)
     rescue ismFailure
         ISM::Error.propagate(ismFailure)
     end
@@ -43,7 +43,7 @@ class Target < ISM::Software
     def build
         super
 
-        runNinjaCommand(path: buildDirectoryPath)
+        runNinjaCommand(path: buildPath)
     rescue ismFailure
         ISM::Error.propagate(ismFailure)
     end
@@ -52,16 +52,16 @@ class Target < ISM::Software
         super
 
         runNinjaCommand(arguments:      "install",
-                        path:           buildDirectoryPath,
-                        environment:    {"DESTDIR" => "#{builtSoftwareDirectoryPath}#{rootPath}"})
+                        path:           buildPath,
+                        environment:    {"DESTDIR" => "#{stagedPath}"})
 
-        if option("Openrc")
-            prepareOpenrcServiceInstallation(   path:   "#{workDirectoryPath}/Dbus-Init.d",
+        if option(name: "Openrc")
+            prepareOpenrcServiceInstallation(   path:   "#{workPath}/Dbus-Init.d",
                                                 name:   "dbus")
         end
 
-        makeLink(   target: "/var/lib/dbus/machine-id",
-                    path:   "#{builtSoftwareDirectoryPath}#{rootPath}etc/machine-id",
+        createSymlink(   target: "/var/lib/dbus/machine-id",
+                    path:   "#{stagedPath}etc/machine-id",
                     type:   :symbolicLink)
     rescue ismFailure
         ISM::Error.propagate(ismFailure)
@@ -70,7 +70,7 @@ class Target < ISM::Software
     def install
         super
 
-        runDbusUuidgenCommand("--ensure")
+        runDbusUuidgenCommand(arguments: "--ensure")
     rescue ismFailure
         ISM::Error.propagate(ismFailure)
     end
@@ -80,8 +80,8 @@ class Target < ISM::Software
 
 
         if autoDeployServices
-            if option("Openrc")
-                runRcUpdateCommand("add dbus default")
+            if option(name: "Openrc")
+                runRcUpdateCommand(arguments: "add dbus default")
             end
         end
     rescue ismFailure

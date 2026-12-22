@@ -3,14 +3,14 @@ class Target < ISM::Software
     def build
         super
 
-        makeSource(path: buildDirectoryPath)
+        runMakeCommand(path: buildPath)
     end
 
     def prepareInstallation
         super
 
-        makeSource( arguments:  "INSTALL_ROOT=#{builtSoftwareDirectoryPath}#{rootPath}/usr install",
-                    path:       buildDirectoryPath)
+        runMakeCommand( arguments:  "INSTALL_ROOT=#{stagedPath}/usr install",
+                    path:       buildPath)
     end
 
 end

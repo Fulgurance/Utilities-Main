@@ -3,19 +3,19 @@ class Target < ISM::Software
     def prepareInstallation
         super
 
-        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}/#{rootPath} install",
-                    path:       buildDirectoryPath)
+        runMakeCommand( arguments:  "DESTDIR=#{stagedPath} install",
+                    path:       buildPath)
 
-        if option("Openrc")
-            prepareOpenrcServiceInstallation(   path:   "#{workDirectoryPath}/Tlp-Init.d",
+        if option(name: "Openrc")
+            prepareOpenrcServiceInstallation(   path:   "#{workPath}/Tlp-Init.d",
                                                 name:   "tlp")
         end
     end
 
     def deploy
         if autoDeployServices
-            if option("Openrc")
-                runRcUpdateCommand("add tlp default")
+            if option(name: "Openrc")
+                runRcUpdateCommand(arguments: "add tlp default")
             end
         end
     end

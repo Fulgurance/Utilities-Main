@@ -16,24 +16,24 @@ class Target < ISM::Software
                                     -Dgtk_doc=false                         \
                                     -Dtests=false                           \
                                     -Dsystemdsystemunitdir=no",
-                        path:       mainWorkDirectoryPath)
+                        path:       sourcePath)
     end
 
     def build
         super
 
-        runNinjaCommand(path: buildDirectoryPath)
+        runNinjaCommand(path: buildPath)
     end
 
     def prepareInstallation
         super
 
         runNinjaCommand(arguments:      "install",
-                        path:           buildDirectoryPath,
-                        environment:    {"DESTDIR" => "#{builtSoftwareDirectoryPath}#{rootPath}"})
+                        path:           buildPath,
+                        environment:    {"DESTDIR" => "#{stagedPath}"})
 
-        if option("Openrc")
-            prepareOpenrcServiceInstallation(   path:   "#{workDirectoryPath}/Power-Profiles-Daemon-Init.d",
+        if option(name: "Openrc")
+            prepareOpenrcServiceInstallation(   path:   "#{workPath}/Power-Profiles-Daemon-Init.d",
                                                 name:   "power-profiles-daemon")
         end
     end
@@ -42,8 +42,8 @@ class Target < ISM::Software
         super
 
         if autoDeployServices
-            if option("Openrc")
-                runRcUpdateCommand("add power-profiles-daemon default")
+            if option(name: "Openrc")
+                runRcUpdateCommand(arguments: "add power-profiles-daemon default")
             end
         end
     end

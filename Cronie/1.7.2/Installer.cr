@@ -3,34 +3,34 @@ class Target < ISM::Software
     def configure
         super
 
-        usingGlibc = component("C-Library") == "Glibc"
+        usingGlibc = component(name: "C-Library") == "Glibc"
 
-        runFile(file: "autogen.sh",
-                path: buildDirectoryPath)
+        runLocalTool(name: "Autogen",
+                path: buildPath)
 
-        configureSource(arguments:      "--prefix=/usr                  \
+        runConfigureCommand(arguments:      "--prefix=/usr                  \
                                         --localstatedir=/var            \
                                         --with-daemon_username=cronie   \
                                         --with-daemon_groupname=cronie  \
-                                        #{option("Linux-Pam") ? "--with-pam" : "--without-pam"}",
-                        path:           buildDirectoryPath,
+                                        #{option(name: "Linux-Pam") ? "--with-pam" : "--without-pam"}",
+                        path:           buildPath,
                         environment:    {"CFLAGS" => "#{usingGlibc ? "" : "-lobstack"}"})
     end
 
     def build
         super
 
-        makeSource(path: buildDirectoryPath)
+        runMakeCommand(path: buildPath)
     end
 
     def prepareInstallation
         super
 
-        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{rootPath} install",
-                    path:       buildDirectoryPath)
+        runMakeCommand( arguments:  "DESTDIR=#{stagedPath} install",
+                    path:       buildPath)
 
-        if option("Linux-Pam")
-            makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}etc/pam.d")
+        if option(name: "Linux-Pam")
+            createDirectory(path: "#{stagedPath}etc/pam.d")
 
             croniePamData = <<-CODE
             auth       include    system-auth
@@ -39,7 +39,7 @@ class Target < ISM::Software
             session    required   pam_loginuid.so
             session    include    system-auth
             CODE
-            fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/pam.d/cronie",croniePamData)
+            writeFile(path: "#{stagedPath}etc/pam.d/cronie",data: croniePamData)
         end
 
         crontabData = <<-CODE
@@ -56,10 +56,10 @@ class Target < ISM::Software
         # |  |  |  |  |
         # *  *  *  *  * user-name  command to be executed
         CODE
-        fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/crontab",crontabData)
+        writeFile(path: "#{stagedPath}etc/crontab",data: crontabData)
 
-        if option("Openrc")
-            prepareOpenrcServiceInstallation(   path:   "#{workDirectoryPath}/Cronie-Init.d",
+        if option(name: "Openrc")
+            prepareOpenrcServiceInstallation(   path:   "#{workPath}/Cronie-Init.d",
                                                 name:   "cronie")
         end
     end
@@ -68,8 +68,8 @@ class Target < ISM::Software
         super
 
         if autoDeployServices
-            if option("Openrc")
-                runRcUpdateCommand("add cronie default")
+            if option(name: "Openrc")
+                runRcUpdateCommand(arguments: "add cronie default")
             end
         end
     end

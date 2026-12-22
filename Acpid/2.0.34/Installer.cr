@@ -3,48 +3,48 @@ class Target < ISM::Software
     def configure
         super
 
-        configureSource(arguments:  "--prefix=/usr  \
+        runConfigureCommand(arguments:  "--prefix=/usr  \
                                     --docdir=/usr/share/doc/acpid-2.0.34",
-                        path:       buildDirectoryPath)
+                        path:       buildPath)
     end
 
     def build
         super
 
-        makeSource(path: buildDirectoryPath)
+        runMakeCommand(path: buildPath)
     end
 
     def prepareInstallation
         super
 
-        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{rootPath} install",
-                    path:       buildDirectoryPath)
+        runMakeCommand( arguments:  "DESTDIR=#{stagedPath} install",
+                    path:       buildPath)
 
-        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}etc/acpi/events")
+        createDirectory(path: "#{stagedPath}etc/acpi/events")
 
         eventsLidData = <<-CODE
         event=button/lid
         action=/etc/acpi/lid.sh
         CODE
-        fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/acpi/events/lid",eventsLidData)
+        writeFile(path: "#{stagedPath}etc/acpi/events/lid",data: eventsLidData)
 
         lidData = <<-CODE
         #!/bin/sh
         /bin/grep -q open /proc/acpi/button/lid/LID/state && exit 0
         /usr/sbin/pm-suspend
         CODE
-        fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/acpi/lid.sh",lidData)
+        writeFile(path: "#{stagedPath}etc/acpi/lid.sh",data: lidData)
 
-        if option("Openrc")
-            makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}etc/conf.d")
+        if option(name: "Openrc")
+            createDirectory(path: "#{stagedPath}etc/conf.d")
 
             acpidData = <<-CODE
             # /etc/conf.d/acpid: config file for /etc/init.d/acpid
             ACPID_ARGS=""
             CODE
-            fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/conf.d/acpid",acpidData)
+            writeFile(path: "#{stagedPath}etc/conf.d/acpid",data: acpidData)
 
-            prepareOpenrcServiceInstallation(   path:   "#{workDirectoryPath}/Acpid-Init.d",
+            prepareOpenrcServiceInstallation(   path:   "#{workPath}/Acpid-Init.d",
                                                 name:   "acpid")
         end
     end
@@ -54,8 +54,8 @@ class Target < ISM::Software
 
 
         if autoDeployServices
-            if option("Openrc")
-                runRcUpdateCommand("add acpid default")
+            if option(name: "Openrc")
+                runRcUpdateCommand(arguments: "add acpid default")
             end
         end
     end

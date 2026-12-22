@@ -3,21 +3,21 @@ class Target < ISM::Software
     def configure
         super
 
-        if option("Pass1")
-            configureSource(arguments:  "--prefix=/usr                                                  \
+        if option(name: "Pass1")
+            runConfigureCommand(arguments:  "--prefix=/usr                                                  \
                                         --host=#{chrootSystemTarget}                             \
-                                        --build=$(build-aux/config.guess)                               \
+                                        --build=#{getLocalToolOutput(name: "ConfigGuess")}                               \
                                         --enable-install-program=hostname                               \
                                         --enable-no-install-program=kill,uptime                         \
                                         gl_cv_macro_MB_CUR_MAX_good=y",
-                            path:       buildDirectoryPath)
+                            path:       buildPath)
         else
             runAutoreconfCommand(   arguments:  "-fiv",
-                                    path:       buildDirectoryPath)
+                                    path:       buildPath)
 
-            configureSource(arguments:      "--prefix=/usr                          \
+            runConfigureCommand(arguments:      "--prefix=/usr                          \
                                             --enable-no-install-program=kill,uptime",
-                            path:           buildDirectoryPath,
+                            path:           buildPath,
                             environment:    {"FORCE_UNSAFE_CONFIGURE" => "1"})
         end
     end
@@ -25,41 +25,41 @@ class Target < ISM::Software
     def build
         super
 
-        makeSource(path: buildDirectoryPath)
+        runMakeCommand(path: buildPath)
     end
     
     def prepareInstallation
         super
 
-        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{rootPath} install",
-                    path:       buildDirectoryPath)
+        runMakeCommand( arguments:  "DESTDIR=#{stagedPath} install",
+                    path:       buildPath)
 
-        if option("Pass1")
-            makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}usr/sbin")
+        if option(name: "Pass1")
+            createDirectory(path: "#{stagedPath}usr/sbin")
 
-            moveFile(   "#{builtSoftwareDirectoryPath}#{rootPath}usr/bin/chroot",
-                        "#{builtSoftwareDirectoryPath}#{rootPath}usr/sbin/chroot")
+            moveFile(   path: "#{stagedPath}usr/bin/chroot",
+                        newPath: "#{stagedPath}usr/sbin/chroot")
 
-            makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}usr/share/man/man8")
+            createDirectory(path: "#{stagedPath}usr/share/man/man8")
 
-            moveFile(   "#{builtSoftwareDirectoryPath}#{rootPath}usr/share/man/man1/chroot.1",
-                        "#{builtSoftwareDirectoryPath}#{rootPath}usr/share/man/man8/chroot.8")
+            moveFile(   path: "#{stagedPath}usr/share/man/man1/chroot.1",
+                        newPath: "#{stagedPath}usr/share/man/man8/chroot.8")
 
-            fileReplaceText(path:       "#{builtSoftwareDirectoryPath}#{rootPath}usr/share/man/man8/chroot.8",
+            replaceFileText(path:       "#{stagedPath}usr/share/man/man8/chroot.8",
                             text:       "\"1\"",
                             newText:    "\"8\"")
         else
-            makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}usr/sbin")
+            createDirectory(path: "#{stagedPath}usr/sbin")
 
-            moveFile(   "#{builtSoftwareDirectoryPath}#{rootPath}usr/bin/chroot",
-                        "#{builtSoftwareDirectoryPath}#{rootPath}usr/sbin/chroot")
+            moveFile(   path: "#{stagedPath}usr/bin/chroot",
+                        newPath: "#{stagedPath}usr/sbin/chroot")
 
-            makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}usr/share/man/man8/")
+            createDirectory(path: "#{stagedPath}usr/share/man/man8/")
 
-            moveFile(   "#{builtSoftwareDirectoryPath}#{rootPath}usr/share/man/man1/chroot.1",
-                        "#{builtSoftwareDirectoryPath}#{rootPath}usr/share/man/man8/chroot.8")
+            moveFile(   path: "#{stagedPath}usr/share/man/man1/chroot.1",
+                        newPath: "#{stagedPath}usr/share/man/man8/chroot.8")
 
-            fileReplaceText(path:       "#{builtSoftwareDirectoryPath}#{rootPath}usr/share/man/man8/chroot.8",
+            replaceFileText(path:       "#{stagedPath}usr/share/man/man8/chroot.8",
                             text:       "\"1\"",
                             newText:    "\"8\"")
         end

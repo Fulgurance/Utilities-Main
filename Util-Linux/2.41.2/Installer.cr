@@ -3,16 +3,16 @@ class Target < ISM::Software
     def prepare
         super
 
-        if option("Pass1")
-            makeDirectory("#{buildDirectoryPath}/var/lib/hwclock")
+        if option(name: "Pass1")
+            createDirectory(path: "#{buildPath}/var/lib/hwclock")
         end
     end
 
     def configure
         super
 
-        if option("Pass1")
-            configureSource(arguments:      "ADJTIME_PATH=/var/lib/hwclock/adjtime      \
+        if option(name: "Pass1")
+            runConfigureCommand(arguments:      "ADJTIME_PATH=/var/lib/hwclock/adjtime      \
                                             --libdir=/usr/lib                           \
                                             --docdir=/usr/share/doc/#{versionName}      \
                                             --disable-makeinstall-chown                 \
@@ -27,9 +27,9 @@ class Target < ISM::Software
                                             --disable-liblastlog2                       \
                                             --without-python                            \
                                             --runstatedir=/run",
-                            path:           buildDirectoryPath)
+                            path:           buildPath)
         else
-            configureSource(arguments:      "ADJTIME_PATH=/var/lib/hwclock/adjtime      \
+            runConfigureCommand(arguments:      "ADJTIME_PATH=/var/lib/hwclock/adjtime      \
                                             --bindir=/usr/bin                           \
                                             --libdir=/usr/lib                           \
                                             --docdir=/usr/share/doc/#{versionName}      \
@@ -48,21 +48,21 @@ class Target < ISM::Software
                                             --without-python                            \
                                             --without-systemd                           \
                                             --without-systemdsystemunitdir",
-                            path:           buildDirectoryPath)
+                            path:           buildPath)
         end
     end
 
     def build
         super
 
-        makeSource(path: buildDirectoryPath)
+        runMakeCommand(path: buildPath)
     end
 
     def prepareInstallation
         super
 
-        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}/#{rootPath} install",
-                    path:       buildDirectoryPath)
+        runMakeCommand( arguments:  "DESTDIR=#{stagedPath} install",
+                    path:       buildPath)
     end
 
 end

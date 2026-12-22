@@ -3,30 +3,30 @@ class Target < ISM::Software
     def configure
         super
 
-        configureSource(arguments:  "--prefix=/usr  \
+        runConfigureCommand(arguments:  "--prefix=/usr  \
                                     --enable-scfilter",
-                        path:       buildDirectoryPath)
+                        path:       buildPath)
     end
 
     def build
         super
 
-        makeSource(path: buildDirectoryPath)
+        runMakeCommand(path: buildPath)
     end
 
     def prepareInstallation
         super
 
-        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{rootPath} install",
-                    path:       buildDirectoryPath)
+        runMakeCommand( arguments:  "DESTDIR=#{stagedPath} install",
+                    path:       buildPath)
 
-        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}etc/conf.d")
+        createDirectory(path: "#{stagedPath}etc/conf.d")
 
         chronydData = <<-CODE
         CFGFILE="/etc/chrony.conf"
         ARGS=" -u ntp -F 2"
         CODE
-        fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/conf.d/chronyd",chronydData)
+        writeFile(path: "#{stagedPath}etc/conf.d/chronyd",data: chronydData)
 
         chronyconfData = <<-CODE
         pool pool.ntp.org iburst auto_offline
@@ -35,10 +35,10 @@ class Target < ISM::Software
         logdir /var/log/chrony
         log measurements statistics tracking
         CODE
-        fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/chrony.conf",chronyconfData)
+        writeFile(path: "#{stagedPath}etc/chrony.conf",data: chronyconfData)
 
-        if option("Openrc")
-            prepareOpenrcServiceInstallation(   path:   "#{workDirectoryPath}/Chronyd-Init.d",
+        if option(name: "Openrc")
+            prepareOpenrcServiceInstallation(   path:   "#{workPath}/Chronyd-Init.d",
                                                 name:   "chronyd")
         end
     end
@@ -47,8 +47,8 @@ class Target < ISM::Software
         super
 
         if autoDeployServices
-            if option("Openrc")
-                runRcUpdateCommand("add chronyd default")
+            if option(name: "Openrc")
+                runRcUpdateCommand(arguments: "add chronyd default")
             end
         end
     end

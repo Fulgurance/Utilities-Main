@@ -3,8 +3,8 @@ class Target < ISM::Software
     def prepare
         super
 
-        if !option("Pass1")
-            fileReplaceText(path:       "#{buildDirectoryPath}/Makefile.in",
+        if !option(name: "Pass1")
+            replaceFileText(path:       "#{buildPath}/Makefile.in",
                             text:       "extras",
                             newText:    "")
         end
@@ -13,37 +13,37 @@ class Target < ISM::Software
     def configure
         super
 
-        if option("Pass1")
-            configureSource(arguments:  "--prefix=/usr                      \
+        if option(name: "Pass1")
+            runConfigureCommand(arguments:  "--prefix=/usr                      \
                                         --host=#{chrootSystemTarget} \
-                                        --build=$(build-aux/config.guess)",
-                            path:       buildDirectoryPath)
+                                        --build=#{getLocalToolOutput(name: "ConfigGuess")}",
+                            path:       buildPath)
         else
-            configureSource(arguments:  "--prefix=/usr                          \
+            runConfigureCommand(arguments:  "--prefix=/usr                          \
                                         --docdir=/usr/share/doc/#{versionName}  \
                                         --disable-static",
-                            path:       buildDirectoryPath)
+                            path:       buildPath)
         end
     end
     
     def build
         super
 
-        makeSource(path: buildDirectoryPath)
+        runMakeCommand(path: buildPath)
     end
     
     def prepareInstallation
         super
 
-        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{rootPath} install",
-                    path:       buildDirectoryPath)
+        runMakeCommand( arguments:  "DESTDIR=#{stagedPath} install",
+                    path:       buildPath)
 
-        makeLink(   target: "flex",
-                    path:   "#{builtSoftwareDirectoryPath}#{rootPath}/usr/bin/lex",
+        createSymlink(   target: "flex",
+                    path:   "#{stagedPath}/usr/bin/lex",
                     type:   :symbolicLink)
 
-        makeLink(   target: "flex.1",
-                    path:   "#{builtSoftwareDirectoryPath}#{rootPath}/usr/share/man/man1/lex.1",
+        createSymlink(   target: "flex.1",
+                    path:   "#{stagedPath}/usr/share/man/man1/lex.1",
                     type:   :symbolicLink)
     end
 

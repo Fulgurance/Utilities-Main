@@ -14,25 +14,25 @@ class Target < ISM::Software
                                     --prefix=/usr                                       \
                                     --buildtype=release                                 \
                                     -Dprebuilt_server=scrcpy-server.apk                 \
-                                    -Dusb=#{option("Libusb") ? "true" : "false"}",
-                            path: mainWorkDirectoryPath)
+                                    -Dusb=#{option(name: "Libusb") ? "true" : "false"}",
+                            path: sourcePath)
     end
 
     def build
         super
 
-        runNinjaCommand(path: buildDirectoryPath)
+        runNinjaCommand(path: buildPath)
     end
 
     def prepareInstallation
         super
 
         runNinjaCommand(arguments:      "install",
-                        path:           buildDirectoryPath,
-                        environment:    {"DESTDIR" => "#{builtSoftwareDirectoryPath}#{rootPath}"})
+                        path:           buildPath,
+                        environment:    {"DESTDIR" => "#{stagedPath}"})
 
-        deleteFile("#{builtSoftwareDirectoryPath}#{rootPath}/usr/share/applications/scrcpy-console.desktop")
-        deleteFile("#{builtSoftwareDirectoryPath}#{rootPath}/usr/share/applications/scrcpy.desktop")
+        deleteFile(path: "#{stagedPath}/usr/share/applications/scrcpy-console.desktop")
+        deleteFile(path: "#{stagedPath}/usr/share/applications/scrcpy.desktop")
     end
 
 end

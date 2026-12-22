@@ -16,23 +16,23 @@ class Target < ISM::Software
                                     -Dgtk-doc=false                         \
                                     -Dman=false                             \
                                     -Dsystemdsystemunitdir=no               \
-                                    -Dintrospection=#{option("Gobject-Introspection") ? "enabled" : "disabled"}   \
+                                    -Dintrospection=#{option(name: "Gobject-Introspection") ? "enabled" : "disabled"}   \
                                     -Dudevrulesdir=/usr/lib/udev/rules.d",
-                        path:       mainWorkDirectoryPath)
+                        path:       sourcePath)
     end
 
     def build
         super
 
-        runNinjaCommand(path: buildDirectoryPath)
+        runNinjaCommand(path: buildPath)
     end
 
     def prepareInstallation
         super
 
         runNinjaCommand(arguments:      "install",
-                        path:           buildDirectoryPath,
-                        environment:    {"DESTDIR" => "#{builtSoftwareDirectoryPath}#{rootPath}"})
+                        path:           buildPath,
+                        environment:    {"DESTDIR" => "#{stagedPath}"})
     end
 
 end

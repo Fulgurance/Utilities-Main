@@ -15,25 +15,25 @@ class Target < ISM::Software
                                     --buildtype=release                                             \
                                     -Dadmin_group=wheel                                             \
                                     -Dsystemdsystemunitdir=no                                       \
-                                    -Delogind=#{option("Elogind") ? "true" : "false"}               \
-                                    -Dintrospection=#{option("Introspection") ? "true" : "false"}   \
+                                    -Delogind=#{option(name: "Elogind") ? "true" : "false"}               \
+                                    -Dintrospection=#{option(name: "Introspection") ? "true" : "false"}   \
                                     -Dtests=false                                                   \
                                     -Dvapi=false",
-                            path: mainWorkDirectoryPath)
+                            path: sourcePath)
     end
 
     def build
         super
 
-        runNinjaCommand(path: buildDirectoryPath)
+        runNinjaCommand(path: buildPath)
     end
 
     def prepareInstallation
         super
 
         runNinjaCommand(arguments:      "install",
-                        path:           buildDirectoryPath,
-                        environment:    {"DESTDIR" => "#{builtSoftwareDirectoryPath}#{rootPath}"})
+                        path:           buildPath,
+                        environment:    {"DESTDIR" => "#{stagedPath}"})
     end
 
 end

@@ -1,17 +1,17 @@
 class Target < ISM::Software
 
     def prepare
-        if option("Pass1")
+        if option(name: "Pass1")
             @buildDirectory = true
             super
 
-            configureSource(arguments:  "--disable-bzlib        \
+            runConfigureCommand(arguments:  "--disable-bzlib        \
                                         --disable-libseccomp    \
                                         --disable-xzlib         \
                                         --disable-zlib",
-                            path:       buildDirectoryPath)
+                            path:       buildPath)
 
-            makeSource(path: buildDirectoryPath)
+            runMakeCommand(path: buildPath)
 
             @buildDirectory = false
         end
@@ -20,38 +20,38 @@ class Target < ISM::Software
     def configure
         super
 
-        if option("Pass1")
-            configureSource(arguments:  "--prefix=/usr                      \
+        if option(name: "Pass1")
+            runConfigureCommand(arguments:  "--prefix=/usr                      \
                                         --host=#{chrootSystemTarget} \
-                                        --build=$(./config.guess)",
-                            path:       buildDirectoryPath)
+                                        --build=#{getLocalToolOutput(name: "ConfigGuess")}",
+                            path:       buildPath)
         else
-            configureSource(arguments:  "--prefix=/usr",
-                            path:       buildDirectoryPath)
+            runConfigureCommand(arguments:  "--prefix=/usr",
+                            path:       buildPath)
         end
     end
 
     def build
         super
 
-        usingGlibc = component("C-Library") == "Glibc"
+        usingGlibc = component(name: "C-Library") == "Glibc"
 
-        if usingGlibc && option("Pass1")
-            makeSource( arguments:  "FILE_COMPILE=#{buildDirectoryPath}/src/file",
-                        path:       buildDirectoryPath)
+        if usingGlibc && option(name: "Pass1")
+            runMakeCommand( arguments:  "FILE_COMPILE=#{localToolPath(name: "File")}",
+                        path:       buildPath)
         else
-            makeSource(path: buildDirectoryPath)
+            runMakeCommand(path: buildPath)
         end
     end
 
     def prepareInstallation
         super
 
-        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}/#{rootPath} install",
-                    path:       buildDirectoryPath)
+        runMakeCommand( arguments:  "DESTDIR=#{stagedPath} install",
+                    path:       buildPath)
 
-        if option("Pass1")
-            deleteFile("#{builtSoftwareDirectoryPath}#{rootPath}/usr/lib/libmagic.la")
+        if option(name: "Pass1")
+            deleteFile(path: "#{stagedPath}/usr/lib/libmagic.la")
         end
     end
 

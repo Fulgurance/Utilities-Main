@@ -4,16 +4,16 @@ class Target < ISM::Software
         @buildDirectory = true
         super
 
-        fileReplaceTextAtLineNumber(path:       "#{mainWorkDirectoryPath}/tools/meson-render-jinja2.py",
+        replaceFileTextAtLine(path:       "#{sourcePath}/tools/meson-render-jinja2.py",
                                     text:       "#!/usr/bin/env python3",
-                                    newText:    "#!#{use(variable: "PYTHON")}",
+                                    newText:    "#!#{get(variable: "PYTHON")}",
                                     lineNumber: 1)
     end
 
     def configure
         super
 
-        usingGlibc = component("C-Library") == "Glibc"
+        usingGlibc = component(name: "C-Library") == "Glibc"
 
         runMesonCommand(arguments:  "setup                                  \
                                     --reconfigure                           \
@@ -28,44 +28,44 @@ class Target < ISM::Software
                                     -Ddocdir=/usr/share/doc/#{versionName}  \
                                     -Dcgroup-controller=elogind             \
                                     -Ddbuspolicydir=/etc/dbus-1/system.d    \
-                                    -Dpolkit=#{option("Polkit") ? "enabled" : "disabled"} \
+                                    -Dpolkit=#{option(name: "Polkit") ? "enabled" : "disabled"} \
                                     -Dutmp=#{usingGlibc ? "true" : "false"}",
-                        path:       mainWorkDirectoryPath)
+                        path:       sourcePath)
     end
 
     def build
         super
 
-        runNinjaCommand(path: buildDirectoryPath)
+        runNinjaCommand(path: buildPath)
     end
 
     def prepareInstallation
         super
 
         runNinjaCommand(arguments:      "install",
-                        path:           buildDirectoryPath,
-                        environment:    {"DESTDIR" => "#{builtSoftwareDirectoryPath}#{rootPath}"})
+                        path:           buildPath,
+                        environment:    {"DESTDIR" => "#{stagedPath}"})
 
-        fileReplaceTextAtLineNumber(path:       "#{builtSoftwareDirectoryPath}#{rootPath}etc/elogind/logind.conf",
+        replaceFileTextAtLine(path:       "#{stagedPath}etc/elogind/logind.conf",
                                     text:       "#KillUserProcesses=yes",
                                     newText:    "KillUserProcesses=no",
                                     lineNumber: 15)
 
-        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}etc/pam.d")
-        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}etc/conf.d")
+        createDirectory(path: "#{stagedPath}etc/pam.d")
+        createDirectory(path: "#{stagedPath}etc/conf.d")
 
-        if File.exists?("#{rootPath}etc/pam.d/system-session")
-            copyFile(   "/etc/pam.d/system-session",
-                        "#{builtSoftwareDirectoryPath}#{rootPath}etc/pam.d/system-session")
+        if pathExists?(path: "/etc/pam.d/system-session", type: :target)
+            copyFile(   path: "/etc/pam.d/system-session",
+                        targetPath: "#{stagedPath}etc/pam.d/system-session")
         else
-            generateEmptyFile("#{builtSoftwareDirectoryPath}#{rootPath}etc/pam.d/system-session")
+            createFile(path: "#{stagedPath}etc/pam.d/system-session")
         end
 
         systemSessionData = <<-CODE
         session  required    pam_loginuid.so
         session  optional    pam_elogind.so
         CODE
-        fileUpdateContent("#{builtSoftwareDirectoryPath}#{rootPath}etc/pam.d/system-session",systemSessionData)
+        addMissingFileContent(path: "#{stagedPath}etc/pam.d/system-session",data: systemSessionData)
 
         elogindUserData = <<-CODE
         account  required    pam_access.so
@@ -81,25 +81,25 @@ class Target < ISM::Software
         auth     required    pam_deny.so
         password required    pam_deny.so
         CODE
-        fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/pam.d/elogind-user",elogindUserData)
+        writeFile(path: "#{stagedPath}etc/pam.d/elogind-user",data: elogindUserData)
 
         elogindConfData = <<-CODE
         ELOGIND_EXEC=/usr/lib/elogind/elogind
         ELOGIND_PIDFILE=/var/run/elogind.pid
         CODE
-        fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/conf.d/elogind",elogindConfData)
+        writeFile(path: "#{stagedPath}etc/conf.d/elogind",data: elogindConfData)
 
-        if option("Openrc")
-            prepareOpenrcServiceInstallation(   path:   "#{workDirectoryPath}/Elogind-Init.d",
+        if option(name: "Openrc")
+            prepareOpenrcServiceInstallation(   path:   "#{workPath}/Elogind-Init.d",
                                                 name:   "elogind")
         end
 
-        makeLink(   target: "libelogind.pc",
-                    path:   "#{builtSoftwareDirectoryPath}#{rootPath}usr/lib64/pkgconfig/libsystemd.pc",
+        createSymlink(   target: "libelogind.pc",
+                    path:   "#{stagedPath}usr/lib64/pkgconfig/libsystemd.pc",
                     type:   :symbolicLinkByOverwrite)
 
-        makeLink(   target: "elogind",
-                    path:   "#{builtSoftwareDirectoryPath}#{rootPath}usr/include/systemd",
+        createSymlink(   target: "elogind",
+                    path:   "#{stagedPath}usr/include/systemd",
                     type:   :symbolicLinkByOverwrite)
     end
 
@@ -107,8 +107,8 @@ class Target < ISM::Software
         super
 
         if autoDeployServices
-            if option("Openrc")
-                runRcUpdateCommand("add elogind boot")
+            if option(name: "Openrc")
+                runRcUpdateCommand(arguments: "add elogind boot")
             end
         end
     end

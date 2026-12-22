@@ -28,3 +28,11 @@ OPTIONS
         @Shells-Main:Bash>=5.2.15(Pass1)
 LOGINDENIALPROGRAMS
     /usr/bin/false
+ALLOWEDLOCALTOOLS
+    name: ConfigGuess
+    type: Script
+    location: Source
+    path: build-aux/config.guess
+    checksum: 1bf28876ee38557042bf790af3d06ae0dcddc2d310480a821fbae1f269d433259b1ef0243fa6eff829ce67a22e8461655d41bbb7382355b7530d5648e296c9d6
+    passes: Pass1
+    phases: Configure

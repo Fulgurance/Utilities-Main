@@ -3,28 +3,28 @@ class Target < ISM::Software
     def configure
         super
 
-        configureSource(arguments:  "--prefix=/usr          \
+        runConfigureCommand(arguments:  "--prefix=/usr          \
                                     --with-tcl=/usr/lib     \
                                     --enable-shared         \
                                     --mandir=/usr/share/man \
                                     --with-tclinclude=/usr/include",
-                        path:       buildDirectoryPath)
+                        path:       buildPath)
     end
 
     def build
         super
 
-        makeSource(path: buildDirectoryPath)
+        runMakeCommand(path: buildPath)
     end
 
     def prepareInstallation
         super
 
-        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}/#{rootPath} install",
-                    path:       buildDirectoryPath)
+        runMakeCommand( arguments:  "DESTDIR=#{stagedPath} install",
+                    path:       buildPath)
 
-        makeLink(   target: "expect5.45.4/libexpect5.45.4.so",
-                    path:   "#{builtSoftwareDirectoryPath}#{rootPath}/usr/lib",
+        createSymlink(   target: "expect5.45.4/libexpect5.45.4.so",
+                    path:   "#{stagedPath}/usr/lib",
                     type:   :symbolicLinkByOverwrite)
     end
 

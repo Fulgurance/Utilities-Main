@@ -3,54 +3,54 @@ class Target < ISM::Software
     def configure
         super
 
-        configureSource(arguments:  "--libdir=/usr/lib              \
+        runConfigureCommand(arguments:  "--libdir=/usr/lib              \
                                     --disable-systemd               \
                                     --with-rcdir=/tmp/cupsinit      \
                                     --with-rundir=/run/cups         \
                                     --with-system-groups=lpadmin    \
                                     --with-docdir=/usr/share/cups/doc-2.4.6",
-                        path:       buildDirectoryPath)
+                        path:       buildPath)
     end
 
     def build
         super
 
-        makeSource(path: buildDirectoryPath)
+        runMakeCommand(path: buildPath)
     end
 
     def prepareInstallation
         super
 
-        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{rootPath} install",
-                    path:       buildDirectoryPath)
+        runMakeCommand( arguments:  "DESTDIR=#{stagedPath} install",
+                    path:       buildPath)
 
-        deleteDirectory("#{builtSoftwareDirectoryPath}#{rootPath}tmp")
+        deleteDirectory(path: "#{stagedPath}tmp")
 
-        deleteFile("#{builtSoftwareDirectoryPath}#{rootPath}usr/share/applications/cups.desktop")
+        deleteFile(path: "#{stagedPath}usr/share/applications/cups.desktop")
 
         clientConfData = <<-CODE
         ServerName /run/cups/cups.sock
         CODE
-        fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/cups/client.conf",clientConfData)
+        writeFile(path: "#{stagedPath}etc/cups/client.conf",data: clientConfData)
 
-        if option("Linux-Pam")
+        if option(name: "Linux-Pam")
             cupsData = <<-CODE
             auth    include system-auth
             account include system-account
             session include system-session
             CODE
-            fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/pam.d/cups",cupsData)
+            writeFile(path: "#{stagedPath}etc/pam.d/cups",data: cupsData)
         end
 
-        if option("Openrc")
-            prepareOpenrcServiceInstallation(   path:   "#{workDirectoryPath}/Cups-Init.d",
+        if option(name: "Openrc")
+            prepareOpenrcServiceInstallation(   path:   "#{workPath}/Cups-Init.d",
                                                 name:   "cups")
         end
 
-        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}usr/share/doc")
+        createDirectory(path: "#{stagedPath}usr/share/doc")
 
-        makeLink(   target: "../cups/doc-2.4.6",
-                    path:   "#{builtSoftwareDirectoryPath}#{rootPath}usr/share/doc/cups-2.4.6",
+        createSymlink(   target: "../cups/doc-2.4.6",
+                    path:   "#{stagedPath}usr/share/doc/cups-2.4.6",
                     type:   :symbolicLinkByOverwrite)
     end
 
@@ -58,8 +58,8 @@ class Target < ISM::Software
         super
 
         if autoDeployServices
-            if option("Openrc")
-                runRcUpdateCommand("add cups default")
+            if option(name: "Openrc")
+                runRcUpdateCommand(arguments: "add cups default")
             end
         end
     end

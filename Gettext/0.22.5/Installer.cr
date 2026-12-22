@@ -3,40 +3,40 @@ class Target < ISM::Software
     def configure
         super
 
-        if option("Pass1")
-            configureSource(arguments:  "--disable-shared",
-                            path:       buildDirectoryPath)
+        if option(name: "Pass1")
+            runConfigureCommand(arguments:  "--disable-shared",
+                            path:       buildPath)
         else
-            configureSource(arguments:  "--prefix=/usr                          \
+            runConfigureCommand(arguments:  "--prefix=/usr                          \
                                         --disable-static    \
                                         --disable-doc",
-                            path:       buildDirectoryPath)
+                            path:       buildPath)
         end
     end
     
     def build
         super
 
-        makeSource(path: buildDirectoryPath)
+        runMakeCommand(path: buildPath)
     end
     
     def prepareInstallation
         super
 
-        if option("Pass1")
-            makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}usr/bin/")
+        if option(name: "Pass1")
+            createDirectory(path: "#{stagedPath}usr/bin/")
 
-            copyDirectory(  "#{buildDirectoryPath}gettext-tools/src/msgfmt",
-                            "#{builtSoftwareDirectoryPath}#{rootPath}usr/bin/msgfmt")
+            copyDirectory(  path: "#{buildPath}gettext-tools/src/msgfmt",
+                            targetPath: "#{stagedPath}usr/bin/msgfmt")
 
-            copyDirectory(  "#{buildDirectoryPath}gettext-tools/src/msgmerge",
-                            "#{builtSoftwareDirectoryPath}#{rootPath}usr/bin/msgmerge")
+            copyDirectory(  path: "#{buildPath}gettext-tools/src/msgmerge",
+                            targetPath: "#{stagedPath}usr/bin/msgmerge")
 
-            copyDirectory(  "#{buildDirectoryPath}gettext-tools/src/xgettext",
-                            "#{builtSoftwareDirectoryPath}#{rootPath}usr/bin/xgettext")
+            copyDirectory(  path: "#{buildPath}gettext-tools/src/xgettext",
+                            targetPath: "#{stagedPath}usr/bin/xgettext")
         else
-            makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{rootPath} install",
-                        path:       buildDirectoryPath)
+            runMakeCommand( arguments:  "DESTDIR=#{stagedPath} install",
+                        path:       buildPath)
         end
     end
 

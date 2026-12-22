@@ -4,34 +4,34 @@ class Target < ISM::Software
         super
 
         runAutoreconfCommand(   arguments: "-fiv",
-                                path: buildDirectoryPath)
+                                path: buildPath)
     end
 
     def configure
         super
 
-        configureSource(arguments:  "--prefix=/usr          \
+        runConfigureCommand(arguments:  "--prefix=/usr          \
                                     --sysconfdir=/etc       \
                                     --runstatedir=/run      \
                                     --without-logger        \
                                     --disable-static        \
                                     --disable-doc",
-                        path:       buildDirectoryPath)
+                        path:       buildPath)
     end
     
     def build
         super
 
-        makeSource(path: buildDirectoryPath)
+        runMakeCommand(path: buildPath)
     end
     
     def prepareInstallation
         super
 
-        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{rootPath} install",
-                    path:       buildDirectoryPath)
+        runMakeCommand( arguments:  "DESTDIR=#{stagedPath} install",
+                    path:       buildPath)
 
-        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}etc/conf.d")
+        createDirectory(path: "#{stagedPath}etc/conf.d")
 
         syslogData = <<-CODE
         auth,authpriv.* -/var/log/auth.log
@@ -43,16 +43,16 @@ class Target < ISM::Software
         *.emerg *
         secure_mode 2
         CODE
-        fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/syslog.conf",syslogData)
+        writeFile(path: "#{stagedPath}etc/syslog.conf",data: syslogData)
 
-        if option("Openrc")
+        if option(name: "Openrc")
             sysklogdData = <<-CODE
             # Config file for /etc/init.d/sysklogd
             SYSLOGD="-m 0 -s -s -r 10M:10"
             CODE
-            fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/conf.d/sysklogd",sysklogdData)
+            writeFile(path: "#{stagedPath}etc/conf.d/sysklogd",data: sysklogdData)
 
-            prepareOpenrcServiceInstallation(   path:   "#{workDirectoryPath}/Sysklogd-Init.d",
+            prepareOpenrcServiceInstallation(   path:   "#{workPath}/Sysklogd-Init.d",
                                                 name:   "sysklogd")
         end
     end
@@ -61,8 +61,8 @@ class Target < ISM::Software
         super
 
         if autoDeployServices
-            if option("Openrc")
-                runRcUpdateCommand("add sysklogd default")
+            if option(name: "Openrc")
+                runRcUpdateCommand(arguments: "add sysklogd default")
             end
         end
     end

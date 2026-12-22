@@ -3,20 +3,20 @@ class Target < ISM::Software
     def build
         super
 
-        makeSource(arguments:   "PREFIX=/usr        \
+        runMakeCommand(arguments:   "PREFIX=/usr        \
                                 BUILD_STATIC_LIB=0  \
                                 MANDIR=/usr/share/man",
-                    path:       buildDirectoryPath)
+                    path:       buildPath)
     end
     
     def prepareInstallation
         super
 
-        makeSource( arguments:  "PREFIX=/usr            \
+        runMakeCommand( arguments:  "PREFIX=/usr            \
                                 BUILD_STATIC_LIB=0      \
                                 MANDIR=/usr/share/man   \
-                                DESTDIR=#{builtSoftwareDirectoryPath}#{rootPath} install",
-                    path:       buildDirectoryPath)
+                                DESTDIR=#{stagedPath} install",
+                    path:       buildPath)
     end
 
 end
