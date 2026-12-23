@@ -19,6 +19,6 @@ DEPENDENCIES
     @Utilities-Main:Ostree>=0.0.0-20250601
     @BaseLibraries-Main:Appstream>=1.1.1
     @BaseLibraries-Main:Libseccomp>=2.5.5
-    @BaseLibraries-Main:Pyparsing>=3.2.5
+    @PythonLibraries-Main:Pyparsing>=3.2.5
     @Utilities-Main:Bubblewrap>=0.11.0
     @Utilities-Main:Xdg-Dbus-Proxy>=0.1.6

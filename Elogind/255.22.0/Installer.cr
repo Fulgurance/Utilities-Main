@@ -54,19 +54,6 @@ class Target < ISM::Software
         createDirectory(path: "#{stagedPath}etc/pam.d")
         createDirectory(path: "#{stagedPath}etc/conf.d")
 
-        if pathExists?(path: "/etc/pam.d/system-session", type: :target)
-            copyFile(   path: "/etc/pam.d/system-session",
-                        targetPath: "#{stagedPath}etc/pam.d/system-session")
-        else
-            createFile(path: "#{stagedPath}etc/pam.d/system-session")
-        end
-
-        systemSessionData = <<-CODE
-        session  required    pam_loginuid.so
-        session  optional    pam_elogind.so
-        CODE
-        addMissingFileContent(path: "#{stagedPath}etc/pam.d/system-session",data: systemSessionData)
-
         elogindUserData = <<-CODE
         account  required    pam_access.so
         account  include     system-account

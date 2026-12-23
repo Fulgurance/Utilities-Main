@@ -13,9 +13,9 @@ DEPENDENCIES
     @Utilities-Main:Dbus>=1.14.8
     @FileSystems-Main:Eudev>=3.2.14
     @Xml-Main:Docbook-Xml>=4.5.0
-    @BaseLibraries-Main:Jinja2>=3.1.2(Python-3.12)
-    @BaseLibraries-Main:Lxml>=5.3.0(Python-3.12)
-    @BaseLibraries-Main:MarkupSafe>=3.0.2(Python-3.12)
+    @PythonLibraries-Main:Jinja2>=3.1.2(Python-3.12)
+    @PythonLibraries-Main:Lxml>=5.3.0(Python-3.12)
+    @PythonLibraries-Main:MarkupSafe>=3.0.2(Python-3.12)
 
     C-Library = Musl ?
         @ProgrammingTools-Main:Musl-Utils>=1.1.12-r7
