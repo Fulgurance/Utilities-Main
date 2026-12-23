@@ -60,3 +60,13 @@ OPTIONS
     description: Enable lvm2 support
     dependencies:
         @FileSystems-Main:Lvm2>=2.3.22
+ALLOWEDLOCALTOOLS
+    name: Configure
+    type: Script
+    location: Source
+    path: configure
+    phases: Configure
+ALLOWEDARGUMENTS
+    tool: Configure
+    sequence: --prefix=/usr --sysconfdir=/etc --localstatedir=/var --disable-gtk-doc-html --enable-introspection={{yes|no}} --disable-static
+    phases: Configure

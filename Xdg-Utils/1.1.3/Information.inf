@@ -16,3 +16,13 @@ OPTIONS
     active: true
     dependencies:
         @Utilities-Main:Dbus>=1.14.8
+ALLOWEDLOCALTOOLS
+    name: Configure
+    type: Script
+    location: Source
+    path: configure
+    phases: Configure
+ALLOWEDARGUMENTS
+    tool: Configure
+    sequence: --prefix=/usr --mandir=/usr/share/man
+    phases: Configure

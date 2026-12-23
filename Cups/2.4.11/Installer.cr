@@ -3,13 +3,14 @@ class Target < ISM::Software
     def configure
         super
 
-        runConfigureCommand(arguments:  "--libdir=/usr/lib              \
-                                    --disable-systemd               \
-                                    --with-rcdir=/tmp/cupsinit      \
-                                    --with-rundir=/run/cups         \
-                                    --with-system-groups=lpadmin    \
-                                    --with-docdir=/usr/share/cups/doc-2.4.6",
-                        path:       buildPath)
+        runLocalTool(name: "Configure",
+                     arguments: "--libdir=/usr/lib              \
+                                 --disable-systemd               \
+                                 --with-rcdir=/tmp/cupsinit      \
+                                 --with-rundir=/run/cups         \
+                                 --with-system-groups=lpadmin    \
+                                 --with-docdir=/usr/share/cups/doc-2.4.6",
+                     path: buildPath)
     end
 
     def build

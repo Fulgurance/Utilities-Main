@@ -10,3 +10,13 @@ WEBSITE
      https://github.com/gavinhoward/bc
 DEPENDENCIES
     @SystemBase-Main:SystemBase>=0.2.0(Pass2)
+ALLOWEDLOCALTOOLS
+    name: Configure
+    type: Script
+    location: Source
+    path: configure
+    phases: Configure
+ALLOWEDARGUMENTS
+    tool: Configure
+    sequence: --prefix=/usr -G -O3
+    phases: Configure

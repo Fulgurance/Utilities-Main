@@ -17,3 +17,13 @@ OPTIONS
         @InitSystems-Main:Openrc>=0.46.0
 COMPONENTS
     name: Logger
+ALLOWEDLOCALTOOLS
+    name: Configure
+    type: Script
+    location: Source
+    path: configure
+    phases: Configure
+ALLOWEDARGUMENTS
+    tool: Configure
+    sequence: --prefix=/usr --sysconfdir=/etc --runstatedir=/run --without-logger --disable-static --disable-doc
+    phases: Configure

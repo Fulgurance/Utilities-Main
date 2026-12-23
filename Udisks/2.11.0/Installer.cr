@@ -3,13 +3,14 @@ class Target < ISM::Software
     def configure
         super
 
-        runConfigureCommand(arguments:  "--prefix=/usr          \
-                                    --sysconfdir=/etc       \
-                                    --localstatedir=/var    \
-                                    --disable-gtk-doc-html  \
-                                    --enable-introspection=#{option(name: "Gobject-Introspection") ? "yes" : "no"}    \
-                                    --disable-static",
-                        path:       buildPath)
+        runLocalTool(name: "Configure",
+                     arguments: "--prefix=/usr          \
+                                 --sysconfdir=/etc       \
+                                 --localstatedir=/var    \
+                                 --disable-gtk-doc-html  \
+                                 --enable-introspection=#{option(name: "Gobject-Introspection") ? "yes" : "no"}    \
+                                 --disable-static",
+                     path: buildPath)
     end
 
     def build

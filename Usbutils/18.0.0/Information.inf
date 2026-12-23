@@ -13,3 +13,13 @@ DEPENDENCIES
 KERNELDEPENDENCIES
     CONFIG_USB_SUPPORT
     CONFIG_USB
+ALLOWEDLOCALTOOLS
+    name: Configure
+    type: Script
+    location: Source
+    path: configure
+    phases: Configure
+ALLOWEDARGUMENTS
+    tool: Configure
+    sequence: --prefix=/usr --datadir=/usr/share/hwdata
+    phases: Configure

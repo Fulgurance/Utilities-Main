@@ -29,10 +29,22 @@ OPTIONS
 LOGINDENIALPROGRAMS
     /usr/bin/false
 ALLOWEDLOCALTOOLS
+    name: Configure
+    type: Script
+    location: Source
+    path: configure
+    phases: Configure
     name: ConfigGuess
     type: Script
     location: Source
     path: build-aux/config.guess
     checksum: e67a96ae99b8d06576209e0c316dda62e480b010e8459266fd4cf7029019b4a77499acbbf07d8f43541f28dae9063030a5d0f1c71eb81f723fd1b9924f967302
     passes: Pass1
+    phases: Configure
+ALLOWEDARGUMENTS
+    tool: Configure
+    sequence: --prefix=/usr --host=${chrootSystemTarget} --build=${triplet} --enable-install-program=hostname --enable-no-install-program=kill,uptime gl_cv_macro_MB_CUR_MAX_good=y
+    phases: Configure
+    tool: Configure
+    sequence: --prefix=/usr --enable-no-install-program=kill,uptime
     phases: Configure

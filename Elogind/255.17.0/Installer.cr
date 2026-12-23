@@ -15,7 +15,7 @@ class Target < ISM::Software
 
         usingGlibc = component(name: "C-Library") == "Glibc"
 
-        runMesonCommand(arguments:  "setup                                  \
+        runMesonCommand(arguments:  "setup --wrap-mode=nofallback                                  \
                                     --reconfigure                           \
                                     #{@buildDirectoryNames["MainBuild"]}    \
                                     --prefix=/usr                           \

@@ -12,3 +12,13 @@ DEPENDENCIES
     @BaseLibraries-Main:Ncurses>=6.4.0
 KERNELDEPENDENCIES
     CONFIG_PROC_FS
+ALLOWEDLOCALTOOLS
+    name: Configure
+    type: Script
+    location: Source
+    path: configure
+    phases: Configure
+ALLOWEDARGUMENTS
+    tool: Configure
+    sequence: --prefix=/usr --docdir=/usr/share/doc/procps-ng-4.0.3 --disable-static --disable-modern-top --disable-kill
+    phases: Configure

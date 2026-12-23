@@ -14,3 +14,13 @@ DEPENDENCIES
 KERNELDEPENDENCIES
     CONFIG_TTY
     CONFIG_VT
+ALLOWEDLOCALTOOLS
+    name: Configure
+    type: Script
+    location: Source
+    path: configure
+    phases: Configure
+ALLOWEDARGUMENTS
+    tool: Configure
+    sequence: --prefix=/usr --disable-vlock
+    phases: Configure

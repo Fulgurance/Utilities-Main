@@ -3,13 +3,14 @@ class Target < ISM::Software
     def configure
         super
 
-        runConfigureCommand(arguments:  "--prefix=/usr      \
-                                    --sysconfdir=/etc   \
-                                    --with-xz           \
-                                    --with-zstd         \
-                                    --disable-manpages  \
-                                    --with-zlib",
-                        path:       buildPath)
+        runLocalTool(name: "Configure",
+                     arguments: "--prefix=/usr      \
+                                 --sysconfdir=/etc   \
+                                 --with-xz           \
+                                 --with-zstd         \
+                                 --disable-manpages  \
+                                 --with-zlib",
+                     path: buildPath)
     end
 
     def build

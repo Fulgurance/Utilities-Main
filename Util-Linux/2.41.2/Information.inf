@@ -43,3 +43,16 @@ OPTIONS
     description: Enable the phase 1 of the cross toolchain building
     dependencies:
         @Utilities-Main:Texinfo>=7.0.3(Pass1)
+ALLOWEDLOCALTOOLS
+    name: Configure
+    type: Script
+    location: Source
+    path: configure
+    phases: Configure
+ALLOWEDARGUMENTS
+    tool: Configure
+    sequence: ADJTIME_PATH=/var/lib/hwclock/adjtime --libdir=/usr/lib --docdir=/usr/share/doc/${versionName} --disable-makeinstall-chown --disable-chfn-chsh --disable-login --disable-nologin --disable-su --disable-setpriv --disable-runuser --disable-pylibmount --disable-static --disable-liblastlog2 --without-python --runstatedir=/run
+    phases: Configure
+    tool: Configure
+    sequence: ADJTIME_PATH=/var/lib/hwclock/adjtime --bindir=/usr/bin --libdir=/usr/lib --docdir=/usr/share/doc/${versionName} --runstatedir=/run --sbindir=/usr/sbin --disable-makeinstall-chown --disable-chfn-chsh --disable-login --disable-nologin --disable-su --enable-setpriv --disable-runuser --disable-pylibmount --disable-liblastlog2 --disable-static --without-python --without-systemd --without-systemdsystemunitdir
+    phases: Configure

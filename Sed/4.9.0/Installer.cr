@@ -4,12 +4,14 @@ class Target < ISM::Software
         super
 
         if option(name: "Pass1")
-            runConfigureCommand(arguments:  "--prefix=/usr  \
-                                        --host=#{chrootSystemTarget}",
-                            path:       buildPath)
+            runLocalTool(name: "Configure",
+                         arguments: "--prefix=/usr  \
+                                     --host=#{chrootSystemTarget}",
+                         path: buildPath)
         else
-            runConfigureCommand(arguments:  "--prefix=/usr",
-                            path:       buildPath)
+            runLocalTool(name: "Configure",
+                         arguments: "--prefix=/usr",
+                         path: buildPath)
         end
     end
     

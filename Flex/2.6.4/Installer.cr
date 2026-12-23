@@ -3,10 +3,11 @@ class Target < ISM::Software
     def configure
         super
 
-        runConfigureCommand(arguments:  "--prefix=/usr                      \
-                                    --docdir=/usr/share/doc/flex-2.6.4  \
-                                    --disable-static",
-                        path:       buildPath)
+        runLocalTool(name: "Configure",
+                     arguments: "--prefix=/usr                      \
+                                 --docdir=/usr/share/doc/flex-2.6.4  \
+                                 --disable-static",
+                     path: buildPath)
     end
 
     def build

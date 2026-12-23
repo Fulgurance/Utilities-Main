@@ -3,9 +3,10 @@ class Target < ISM::Software
     def configure
         super
 
-        runConfigureCommand(arguments:  "--prefix=/usr  \
-                                    --docdir=/usr/share/doc/acpid-2.0.34",
-                        path:       buildPath)
+        runLocalTool(name: "Configure",
+                     arguments: "--prefix=/usr  \
+                                 --docdir=/usr/share/doc/acpid-2.0.34",
+                     path: buildPath)
     end
 
     def build

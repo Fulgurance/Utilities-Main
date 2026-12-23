@@ -3,9 +3,10 @@ class Target < ISM::Software
     def configure
         super
 
-        runConfigureCommand(arguments:  "--prefix=/usr  \
-                                    --enable-scfilter",
-                        path:       buildPath)
+        runLocalTool(name: "Configure",
+                     arguments: "--prefix=/usr  \
+                                 --enable-scfilter",
+                     path: buildPath)
     end
 
     def build

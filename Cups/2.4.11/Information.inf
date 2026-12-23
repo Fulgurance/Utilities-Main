@@ -81,3 +81,13 @@ OPTIONS
     description: Enable gutenprint support
     dependencies:
         @Utilities-Main:Gutenprint>=5.3.4
+ALLOWEDLOCALTOOLS
+    name: Configure
+    type: Script
+    location: Source
+    path: configure
+    phases: Configure
+ALLOWEDARGUMENTS
+    tool: Configure
+    sequence: --libdir=/usr/lib --disable-systemd --with-rcdir=/tmp/cupsinit --with-rundir=/run/cups --with-system-groups=lpadmin --with-docdir=/usr/share/cups/doc-2.4.6
+    phases: Configure

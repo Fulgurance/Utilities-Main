@@ -17,3 +17,13 @@ DEPENDENCIES
     @Utilities-Main:Less>=643.0.0
     @BaseLibraries-Main:Libpipeline>=1.5.7
     @BaseLibraries-Main:Zlib>=1.2.13
+ALLOWEDLOCALTOOLS
+    name: Configure
+    type: Script
+    location: Source
+    path: configure
+    phases: Configure
+ALLOWEDARGUMENTS
+    tool: Configure
+    sequence: --prefix=/usr --docdir=/usr/share/doc/${versionName} --sysconfdir=/etc --disable-setuid --enable-cache-owner=bin --with-browser=/usr/bin/lynx --with-vgrind=/usr/bin/vgrind --with-grap=/usr/bin/grap --with-systemdtmpfilesdir= --with-systemdsystemunitdir=
+    phases: Configure

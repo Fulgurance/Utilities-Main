@@ -29,6 +29,11 @@ OPTIONS
     dependencies:
         @ProgrammingTools-Main:Diffutils>=3.10.0(Pass1)
 ALLOWEDLOCALTOOLS
+    name: Configure
+    type: Script
+    location: Source
+    path: configure
+    phases: Prepare Configure
     name: ConfigGuess
     type: Script
     location: Source
@@ -47,3 +52,13 @@ ALLOWEDLOCALTOOLS
         Configure
         Make
     phases: Build
+ALLOWEDARGUMENTS
+    tool: Configure
+    sequence: --disable-bzlib --disable-libseccomp --disable-xzlib --disable-zlib
+    phases: Prepare
+    tool: Configure
+    sequence: --prefix=/usr --host=${chrootSystemTarget} --build=${triplet}
+    phases: Configure
+    tool: Configure
+    sequence: --prefix=/usr
+    phases: Configure

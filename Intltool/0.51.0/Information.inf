@@ -13,3 +13,13 @@ DEPENDENCIES
     @PerlLibraries-Main:Xml-Parser>=2.46.0
     @ProgrammingTools-Main:Autoconf>=2.71.0
     @ProgrammingTools-Main:Automake>=1.16.4
+ALLOWEDLOCALTOOLS
+    name: Configure
+    type: Script
+    location: Source
+    path: configure
+    phases: Configure
+ALLOWEDARGUMENTS
+    tool: Configure
+    sequence: --prefix=/usr
+    phases: Configure

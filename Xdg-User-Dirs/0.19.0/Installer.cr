@@ -8,7 +8,7 @@ class Target < ISM::Software
     def configure
         super
 
-        runMesonCommand(arguments:  "setup --reconfigure    \
+        runMesonCommand(arguments:  "setup --wrap-mode=nofallback --reconfigure    \
                                     --prefix=/usr           \
                                     --buildtype=release     \
                                     -Ddocs=false            \

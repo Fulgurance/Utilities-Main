@@ -3,11 +3,12 @@ class Target < ISM::Software
     def configure
         super
 
-        runAutoreconfCommand(arguments: "-fiv")
+        runAutoreconfCommand(arguments: "-fiv", path: buildPath)
 
-        runConfigureCommand(arguments:  "--prefix=/usr      \
-                                    --datadir=/usr/share/hwdata",
-                        path:       buildPath)
+        runLocalTool(name: "Configure",
+                     arguments: "--prefix=/usr      \
+                                 --datadir=/usr/share/hwdata",
+                     path: buildPath)
     end
 
     def build

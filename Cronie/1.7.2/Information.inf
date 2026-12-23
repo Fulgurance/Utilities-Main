@@ -24,8 +24,17 @@ OPTIONS
 COMPONENTS
     name: Cron
 ALLOWEDLOCALTOOLS
+    name: Configure
+    type: Script
+    location: Source
+    path: configure
+    phases: Configure
     name: Autogen
     type: Script
     location: Source
     path: autogen.sh
+    phases: Configure
+ALLOWEDARGUMENTS
+    tool: Configure
+    sequence: --prefix=/usr --localstatedir=/var --with-daemon_username=cronie --with-daemon_groupname=cronie {{--with-pam|--without-pam}}
     phases: Configure

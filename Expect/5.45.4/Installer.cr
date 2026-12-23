@@ -3,12 +3,13 @@ class Target < ISM::Software
     def configure
         super
 
-        runConfigureCommand(arguments:  "--prefix=/usr          \
-                                    --with-tcl=/usr/lib     \
-                                    --enable-shared         \
-                                    --mandir=/usr/share/man \
-                                    --with-tclinclude=/usr/include",
-                        path:       buildPath)
+        runLocalTool(name: "Configure",
+                     arguments: "--prefix=/usr          \
+                                 --with-tcl=/usr/lib     \
+                                 --enable-shared         \
+                                 --mandir=/usr/share/man \
+                                 --with-tclinclude=/usr/include",
+                     path: buildPath)
     end
 
     def build

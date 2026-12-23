@@ -25,3 +25,13 @@ OPTIONS
     description: Enable texlive support
     dependencies:
         @Utilities-Main:Texlive>=0.0.0-20230313
+ALLOWEDLOCALTOOLS
+    name: Configure
+    type: Script
+    location: Source
+    path: configure
+    phases: Configure
+ALLOWEDARGUMENTS
+    tool: Configure
+    sequence: --prefix=/usr {{--enable-device-mapper|--disable-device-mapper}} --disable-static
+    phases: Configure

@@ -3,13 +3,14 @@ class Target < ISM::Software
     def configure
         super
 
-        runConfigureCommand(arguments:  "--prefix=/usr          \
-                                    --sysconfdir=/etc       \
-                                    --with-curl             \
-                                    --without-soup          \
-                                    --disable-static        \
-                                    --disable-gtk-doc",
-                        path:       buildPath)
+        runLocalTool(name: "Configure",
+                     arguments: "--prefix=/usr          \
+                                 --sysconfdir=/etc       \
+                                 --with-curl             \
+                                 --without-soup          \
+                                 --disable-static        \
+                                 --disable-gtk-doc",
+                     path: buildPath)
     end
     
     def build

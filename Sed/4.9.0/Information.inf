@@ -19,3 +19,16 @@ OPTIONS
     description: Enable the phase 1 of the cross toolchain building
     dependencies:
         @ProgrammingTools-Main:Patch>=2.7.6(Pass1)
+ALLOWEDLOCALTOOLS
+    name: Configure
+    type: Script
+    location: Source
+    path: configure
+    phases: Configure
+ALLOWEDARGUMENTS
+    tool: Configure
+    sequence: --prefix=/usr --host=${chrootSystemTarget}
+    phases: Configure
+    tool: Configure
+    sequence: --prefix=/usr
+    phases: Configure

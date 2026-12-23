@@ -4,21 +4,23 @@ class Target < ISM::Software
         super
 
         if option(name: "Pass1")
-            runConfigureCommand(arguments:  "--prefix=/usr                                                  \
-                                        --host=#{chrootSystemTarget}                             \
-                                        --build=#{getLocalToolOutput(name: "ConfigGuess")}                               \
-                                        --enable-install-program=hostname                               \
-                                        --enable-no-install-program=kill,uptime                         \
+            runLocalTool(name: "Configure",
+                         arguments: "--prefix=/usr                                                  \
+                                     --host=#{chrootSystemTarget}                             \
+                                     --build=#{getLocalToolOutput(name: "ConfigGuess")}                               \
+                                     --enable-install-program=hostname                               \
+                                     --enable-no-install-program=kill,uptime                         \
                                         gl_cv_macro_MB_CUR_MAX_good=y",
-                            path:       buildPath)
+                         path: buildPath)
         else
             runAutoreconfCommand(   arguments:  "-fiv",
                                     path:       buildPath)
 
-            runConfigureCommand(arguments:      "--prefix=/usr                          \
-                                            --enable-no-install-program=kill,uptime",
-                            path:           buildPath,
-                            environment:    {"FORCE_UNSAFE_CONFIGURE" => "1"})
+            runLocalTool(name: "Configure",
+                         arguments: "--prefix=/usr                          \
+                                     --enable-no-install-program=kill,uptime",
+                         path: buildPath,
+                         environment: {"FORCE_UNSAFE_CONFIGURE" => "1"})
         end
     end
     

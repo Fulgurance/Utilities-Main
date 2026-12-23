@@ -3,12 +3,13 @@ class Target < ISM::Software
     def configure
         super
 
-        runConfigureCommand(arguments:  "--prefix=/usr                          \
-                                    --docdir=/usr/share/doc/procps-ng-4.0.3 \
-                                    --disable-static                        \
-                                    --disable-modern-top                    \
-                                    --disable-kill",
-                        path:       buildPath)
+        runLocalTool(name: "Configure",
+                     arguments: "--prefix=/usr                          \
+                                 --docdir=/usr/share/doc/procps-ng-4.0.3 \
+                                 --disable-static                        \
+                                 --disable-modern-top                    \
+                                 --disable-kill",
+                     path: buildPath)
     end
 
     def build

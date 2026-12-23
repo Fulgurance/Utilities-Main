@@ -10,3 +10,13 @@ WEBSITE
      https://downloads.sourceforge.net/tcl
 DEPENDENCIES
     @Utilities-Main:Flex>=2.6.4
+ALLOWEDLOCALTOOLS
+    name: Configure
+    type: Script
+    location: Source
+    path: configure
+    phases: Configure
+ALLOWEDARGUMENTS
+    tool: Configure
+    sequence: --prefix=/usr --mandir=/usr/share/man
+    phases: Configure

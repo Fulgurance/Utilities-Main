@@ -4,13 +4,15 @@ class Target < ISM::Software
         super
 
         if option(name: "Pass1")
-            runConfigureCommand(arguments:  "--disable-shared",
-                            path:       buildPath)
+            runLocalTool(name: "Configure",
+                         arguments: "--disable-shared",
+                         path: buildPath)
         else
-            runConfigureCommand(arguments:  "--prefix=/usr                          \
-                                        --disable-static    \
-                                        --disable-doc",
-                            path:       buildPath)
+            runLocalTool(name: "Configure",
+                         arguments: "--prefix=/usr                          \
+                                     --disable-static    \
+                                     --disable-doc",
+                         path: buildPath)
         end
     end
     

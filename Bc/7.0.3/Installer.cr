@@ -3,12 +3,13 @@ class Target < ISM::Software
     def configure
         super
 
-        runConfigureCommand(arguments:      "--prefix=/usr  \
+        runLocalTool(name: "Configure",
+                     arguments: "--prefix=/usr  \
                                         -G              \
                                         -O3             \
                                         -r",
-                        path:           buildPath,
-                        environment:    {"CC" => "gcc -std=c99"})
+                     path: buildPath,
+                     environment: {"CC" => "gcc -std=c99"})
     end
 
     def build

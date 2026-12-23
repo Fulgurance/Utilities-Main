@@ -20,3 +20,13 @@ OPTIONS
     description: Enable x32 bits support
     kernelDependencies:
         CONFIG_X86_X32_ABI
+ALLOWEDLOCALTOOLS
+    name: Configure
+    type: Script
+    location: Source
+    path: configure
+    phases: Configure
+ALLOWEDARGUMENTS
+    tool: Configure
+    sequence: --prefix=/usr --disable-static --sysconfdir=/etc --docdir=/usr/share/doc/${versionName}
+    phases: Configure

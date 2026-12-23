@@ -3,7 +3,8 @@ class Target < ISM::Software
     def configure
         super
 
-        runConfigureCommand(path: buildPath)
+        runLocalTool(name: "Configure",
+                     path: buildPath)
     end
 
     def build

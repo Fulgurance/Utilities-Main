@@ -10,3 +10,13 @@ WEBSITE
     https://github.com/westes/flex
 DEPENDENCIES
     @SystemBase-Main:SystemBase>=0.2.0(Pass3)
+ALLOWEDLOCALTOOLS
+    name: Configure
+    type: Script
+    location: Source
+    path: configure
+    phases: Configure
+ALLOWEDARGUMENTS
+    tool: Configure
+    sequence: --prefix=/usr --docdir=/usr/share/doc/flex-2.6.4 --disable-static
+    phases: Configure
