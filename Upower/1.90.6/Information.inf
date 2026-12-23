@@ -9,6 +9,7 @@ DESCRIPTION
 WEBSITE
     https://gitlab.freedesktop.org/upower/upower
 DEPENDENCIES
+    @ProgrammingTools-Main:Meson>=1.6.0
     @BaseLibraries-Main:Libgudev>=238.0.0
     @BaseLibraries-Main:Libusb>=1.0.26
 OPTIONS

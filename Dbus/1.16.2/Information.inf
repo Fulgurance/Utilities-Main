@@ -9,6 +9,7 @@ DESCRIPTION
 WEBSITE
     https://dbus.freedesktop.org
 DEPENDENCIES
+    @ProgrammingTools-Main:Meson>=1.6.0
     @SystemBase-Main:SystemBase>=0.2.0
 KERNELDEPENDENCIES
     CONFIG_NET

@@ -9,4 +9,5 @@ DESCRIPTION
 WEBSITE
     https://www.freedesktop.org/wiki/Software/xdg-user-dirs
 DEPENDENCIES
+    @ProgrammingTools-Main:Meson>=1.6.0
     @SystemBase-Main:SystemBase>=0.2.0

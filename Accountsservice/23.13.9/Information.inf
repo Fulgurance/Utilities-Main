@@ -9,6 +9,7 @@ DESCRIPTION
 WEBSITE
     https://www.freedesktop.org/wiki/Software/AccountsService/
 DEPENDENCIES
+    @ProgrammingTools-Main:Meson>=1.6.0
     @SecuritySoftwares-Main:Polkit>=123.0.0
     @Utilities-Main:Dbus>=1.14.8
 OPTIONS
