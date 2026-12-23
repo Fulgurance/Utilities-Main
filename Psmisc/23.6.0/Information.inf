@@ -10,3 +10,5 @@ WEBSITE
     https://gitlab.com/psmisc/psmisc
 DEPENDENCIES
     @SystemBase-Main:SystemBase>=0.2.0
+KERNELDEPENDENCIES
+    CONFIG_PROC_FS

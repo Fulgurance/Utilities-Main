@@ -11,3 +11,6 @@ WEBSITE
 DEPENDENCIES
     @Utilities-Main:Flex>=2.6.4
     @ProgrammingTools-Main:Autoconf>=2.72.0
+KERNELDEPENDENCIES
+    CONFIG_TTY
+    CONFIG_VT

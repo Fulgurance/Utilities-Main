@@ -10,3 +10,6 @@ WEBSITE
     https://kbd-project.org/
 DEPENDENCIES
     @Utilities-Main:Flex>=2.6.4
+KERNELDEPENDENCIES
+    CONFIG_TTY
+    CONFIG_VT

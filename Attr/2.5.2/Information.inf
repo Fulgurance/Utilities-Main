@@ -19,4 +19,4 @@ OPTIONS
     name: x32Bits
     description: Enable x32 bits support
     kernelDependencies:
-        CONFIG_X86_X32
+        CONFIG_X86_X32_ABI

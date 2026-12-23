@@ -22,3 +22,13 @@ DEPENDENCIES
     @PythonLibraries-Main:Pyparsing>=3.2.5
     @Utilities-Main:Bubblewrap>=0.11.0
     @Utilities-Main:Xdg-Dbus-Proxy>=0.1.6
+KERNELDEPENDENCIES
+    CONFIG_NAMESPACES
+    CONFIG_USER_NS
+    CONFIG_PID_NS
+    CONFIG_IPC_NS
+    CONFIG_UTS_NS
+    CONFIG_NET
+    CONFIG_NET_NS
+    CONFIG_SECCOMP
+    CONFIG_SECCOMP_FILTER

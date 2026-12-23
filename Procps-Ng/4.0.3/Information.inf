@@ -10,3 +10,5 @@ WEBSITE
     https://sourceforge.net/projects/procps-ng/
 DEPENDENCIES
     @BaseLibraries-Main:Ncurses>=6.4.0
+KERNELDEPENDENCIES
+    CONFIG_PROC_FS

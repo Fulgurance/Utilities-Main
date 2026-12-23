@@ -13,6 +13,8 @@ DEPENDENCIES
     @ProgrammingTools-Main:Pkgconf>=2.0.1
     @BaseLibraries-Main:Zlib>=1.2.13
     @Archivers-Main:Zstd>=1.5.6
+KERNELDEPENDENCIES
+    CONFIG_MODULES
 OPTIONS
     name: 32Bits
     description: Enable 32 bits support
@@ -22,4 +24,4 @@ OPTIONS
     name: x32Bits
     description: Enable x32 bits support
     kernelDependencies:
-        CONFIG_X86_X32
+        CONFIG_X86_X32_ABI

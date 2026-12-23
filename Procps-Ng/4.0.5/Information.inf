@@ -11,3 +11,5 @@ WEBSITE
 DEPENDENCIES
     @BaseLibraries-Main:Ncurses>=6.4.0
     @ProgrammingTools-Main:Pkgconf>=2.3.0
+KERNELDEPENDENCIES
+    CONFIG_PROC_FS

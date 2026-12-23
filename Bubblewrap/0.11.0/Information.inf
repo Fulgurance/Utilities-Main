@@ -10,3 +10,11 @@ WEBSITE
     https://github.com/containers/bubblewrap/
 DEPENDENCIES
     @SystemBase-Main:SystemBase>=0.2.0
+KERNELDEPENDENCIES
+    CONFIG_NAMESPACES
+    CONFIG_USER_NS
+    CONFIG_PID_NS
+    CONFIG_IPC_NS
+    CONFIG_UTS_NS
+    CONFIG_NET
+    CONFIG_NET_NS

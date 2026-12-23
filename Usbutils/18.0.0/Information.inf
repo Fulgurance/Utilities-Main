@@ -10,3 +10,6 @@ WEBSITE
     https://github.com/gregkh/usbutils
 DEPENDENCIES
     @BaseLibraries-Main:Libusb>=1.0.26
+KERNELDEPENDENCIES
+    CONFIG_USB_SUPPORT
+    CONFIG_USB
