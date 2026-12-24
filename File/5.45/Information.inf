@@ -1,0 +1,64 @@
+NAME
+    File
+VERSION
+    5.45
+ARCHITECTURES
+    x86_64
+DESCRIPTION
+    Identifies file formats by comparing their contents with a database of known patterns.
+WEBSITE
+    https://www.darwinsys.com/file/
+DEPENDENCIES
+    @Archivers-Main:Bzip2>=1.0.8
+    @Archivers-Main:Xz>=5.6.3
+    Component:C-Library
+    @BaseLibraries-Main:Zlib>=1.2.13
+OPTIONS
+    name: 32Bits
+    description: Enable 32 bits support
+    kernelDependencies:
+        CONFIG_IA32_EMULATION
+
+    name: x32Bits
+    description: Enable x32 bits support
+    kernelDependencies:
+        CONFIG_X86_X32_ABI
+
+    name: Pass1
+    description: Enable the phase 1 of the cross toolchain building
+    dependencies:
+        @ProgrammingTools-Main:Diffutils>=3.10(Pass1)
+ALLOWEDLOCALTOOLS
+    name: Configure
+    type: Script
+    location: Source
+    path: configure
+    phases: Prepare Configure
+    name: ConfigGuess
+    type: Script
+    location: Source
+    path: config.guess
+    checksum: 44593058c4f27007646e0e6ea3b77e986f21b03327b33f1633a6b71cea16eeb8f07a48d979ba6424114d2982f412fb7dba55d35168722c573fea6618a7d36968
+    passes: Pass1
+    phases: Configure
+
+    name: File
+    type: Binary
+    location: Build
+    path: src/file
+    passes: Pass1
+    buildPhase: Prepare
+    commands:
+        Configure
+        Make
+    phases: Build
+ALLOWEDARGUMENTS
+    tool: Configure
+    sequence: --disable-bzlib --disable-libseccomp --disable-xzlib --disable-zlib
+    phases: Prepare
+    tool: Configure
+    sequence: --prefix=/usr --host=${chrootSystemTarget} --build=${triplet}
+    phases: Configure
+    tool: Configure
+    sequence: --prefix=/usr
+    phases: Configure

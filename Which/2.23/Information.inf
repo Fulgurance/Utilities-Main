@@ -1,0 +1,22 @@
+NAME
+    Which
+VERSION
+    2.23
+ARCHITECTURES
+    x86_64
+DESCRIPTION
+    Searches executable paths to locate the command a shell would run for a given name.
+WEBSITE
+    https://ftp.gnu.org/gnu/which/
+DEPENDENCIES
+    @SystemBase-Main:SystemBase>=0.2.0
+ALLOWEDLOCALTOOLS
+    name: Configure
+    type: Script
+    location: Source
+    path: configure
+    phases: Configure
+ALLOWEDARGUMENTS
+    tool: Configure
+    sequence: --prefix=/usr
+    phases: Configure

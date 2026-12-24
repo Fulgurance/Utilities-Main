@@ -11,7 +11,7 @@ WEBSITE
 DEPENDENCIES
     @BaseLibraries-Main:Libatasmart>=0.19.0
     @BaseLibraries-Main:Libblockdev>=3.0.2
-    @BaseLibraries-Main:Libgudev>=238.0.0
+    @BaseLibraries-Main:Libgudev>=238
     @BaseLibraries-Main:Libxslt>=1.1.38
     @SecuritySoftwares-Main:Polkit>=123.0.0
     @SystemGroups-Main:Plugdev>=0.1.0
@@ -29,7 +29,7 @@ OPTIONS
     name: Dosfstools
     description: Enable dosfstools support
     dependencies:
-        @FileSystems-Main:Dosfstools>=4.2.0
+        @FileSystems-Main:Dosfstools>=4.2
 
     name: Gptfdisk
     description: Enable gptfdisk support

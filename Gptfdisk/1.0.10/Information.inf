@@ -9,4 +9,4 @@ DESCRIPTION
 WEBSITE
     https://sourceforge.net/projects/gptfdisk/
 DEPENDENCIES
-    @BaseLibraries-Main:Popt>=1.19.0
+    @BaseLibraries-Main:Popt>=1.19

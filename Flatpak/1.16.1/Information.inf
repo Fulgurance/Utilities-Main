@@ -14,9 +14,9 @@ DEPENDENCIES
     @ProgrammingTools-Main:Meson>=1.6.0
     @BaseLibraries-Main:Glib>=2.82.2
     @NetworkingLibraries-Main:Curl>=8.10.1
-    @SecuritySoftwares-Main:Polkit>=126.0.0
+    @SecuritySoftwares-Main:Polkit>=126
     @FileSystems-Main:Libfuse>=3.17.4
-    @Utilities-Main:Ostree>=0.0.0-20250601
+    @Utilities-Main:Ostree>=2025.6
     @BaseLibraries-Main:Appstream>=1.1.1
     @BaseLibraries-Main:Libseccomp>=2.5.5
     @PythonLibraries-Main:Pyparsing>=3.2.5

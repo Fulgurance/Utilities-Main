@@ -1,0 +1,19 @@
+NAME
+    Power-Profiles-Daemon
+VERSION
+    0.30
+ARCHITECTURES
+    x86_64
+DESCRIPTION
+    Switches between performance and power-saving profiles on supported Linux hardware.
+WEBSITE
+    https://gitlab.freedesktop.org/upower/power-profiles-daemon/
+DEPENDENCIES
+    @ProgrammingTools-Main:Meson>=1.6.0
+    @Utilities-Main:Dbus>=1.15.12
+    @Utilities-Main:Upower>=1.90.2
+OPTIONS
+    name: Openrc
+    description: Enable openrc support
+    dependencies:
+        @InitSystems-Main:Openrc>=0.52.1

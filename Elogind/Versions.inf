@@ -1,0 +1,9 @@
+MULTIPLEVERSIONS
+    Single
+VERSIONS
+    name: Main
+    releases:
+        246.10.0
+        252.9.0
+        255.17.0
+        255.22.0

@@ -1,0 +1,12 @@
+NAME
+    Acpica
+VERSION
+    20240322
+ARCHITECTURES
+    x86_64
+DESCRIPTION
+    Inspects ACPI firmware tables and compiles platform power management descriptions.
+WEBSITE
+    https://github.com/acpica/acpica
+DEPENDENCIES
+    @SystemBase-Main:SystemBase>=0.2.0

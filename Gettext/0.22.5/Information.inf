@@ -13,7 +13,7 @@ DEPENDENCIES
     @ProgrammingTools-Main:Binutils>=2.43.0
     @ProgrammingTools-Main:Gcc>=14.2.0
     Component:C-Library
-    @Utilities-Main:Sed>=4.9.0
+    @Utilities-Main:Sed>=4.9
     @BaseLibraries-Main:Ncurses>=6.5.0
 OPTIONS
     name: Pass1

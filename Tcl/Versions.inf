@@ -1,0 +1,11 @@
+MULTIPLEVERSIONS
+    Single
+VERSIONS
+    name: 8
+    releases:
+        8.6.11
+        8.6.13
+
+    name: 9
+    releases:
+        9.0.3

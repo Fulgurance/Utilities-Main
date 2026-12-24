@@ -15,8 +15,8 @@ DEPENDENCIES
     Component:C-Library
     @Utilities-Main:Coreutils>=9.3.0
     @Utilities-Main:Gettext>=0.22.5
-    @Utilities-Main:Grep>=3.11.0
-    @Utilities-Main:Sed>=4.9.0
+    @Utilities-Main:Grep>=3.11
+    @Utilities-Main:Sed>=4.9
     @BaseLibraries-Main:Gmp>=6.3.0
     @BaseLibraries-Main:Mpfr>=4.2.1
 OPTIONS

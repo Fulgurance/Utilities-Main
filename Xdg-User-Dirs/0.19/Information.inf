@@ -1,0 +1,13 @@
+NAME
+    Xdg-User-Dirs
+VERSION
+    0.19
+ARCHITECTURES
+    x86_64
+DESCRIPTION
+    Creates and maintains localised paths for standard user folders such as Documents.
+WEBSITE
+    https://www.freedesktop.org/wiki/Software/xdg-user-dirs
+DEPENDENCIES
+    @ProgrammingTools-Main:Meson>=1.6.0
+    @SystemBase-Main:SystemBase>=0.2.0
