@@ -1,13 +1,13 @@
 NAME
-    Less
+    Socat
 VERSION
-    685.0.0
+    1.8.0.1
 ARCHITECTURES
     x86_64
 DESCRIPTION
-    Displays text one screen at a time with backward navigation and pattern searching.
+    Relays data between sockets, files and terminals using configurable communication paths.
 WEBSITE
-    https://www.greenwoodsoftware.com/less/
+    http://www.dest-unreach.org/socat/
 DEPENDENCIES
     @SystemBase-Main:SystemBase>=0.2.0
 ALLOWEDLOCALTOOLS
@@ -18,5 +18,5 @@ ALLOWEDLOCALTOOLS
     phases: Configure
 ALLOWEDARGUMENTS
     tool: Configure
-    sequence: --prefix=/usr --sysconfdir=/etc
+    sequence: --prefix=/usr
     phases: Configure

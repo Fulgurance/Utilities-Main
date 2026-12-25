@@ -4,11 +4,14 @@ VERSIONS
     name: 643
     releases:
         643.0.0
+        643
 
     name: 668
     releases:
         668.0.0
+        668
 
     name: 685
     releases:
         685.0.0
+        685

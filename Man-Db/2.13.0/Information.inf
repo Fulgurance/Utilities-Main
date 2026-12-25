@@ -14,7 +14,7 @@ DEPENDENCIES
     @Utilities-Main:Flex>=2.6.4
     @BaseLibraries-Main:Gdbm>=1.23.0
     @Utilities-Main:Groff>=1.23.0
-    @Utilities-Main:Less>=643.0.0
+    @Utilities-Main:Less>=643
     @BaseLibraries-Main:Libpipeline>=1.5.7
     @BaseLibraries-Main:Zlib>=1.2.13
 ALLOWEDLOCALTOOLS

@@ -1,13 +1,13 @@
 NAME
-    Socat
+    Less
 VERSION
-    1.8.0-r1
+    643
 ARCHITECTURES
     x86_64
 DESCRIPTION
-    Relays data between sockets, files and terminals using configurable communication paths.
+    Displays text one screen at a time with backward navigation and pattern searching.
 WEBSITE
-    http://www.dest-unreach.org/socat/
+    https://www.greenwoodsoftware.com/less/
 DEPENDENCIES
     @SystemBase-Main:SystemBase>=0.2.0
 ALLOWEDLOCALTOOLS
@@ -18,5 +18,5 @@ ALLOWEDLOCALTOOLS
     phases: Configure
 ALLOWEDARGUMENTS
     tool: Configure
-    sequence: --prefix=/usr
+    sequence: --prefix=/usr --sysconfdir=/etc
     phases: Configure
