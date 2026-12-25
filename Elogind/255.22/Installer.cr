@@ -76,11 +76,6 @@ class Target < ISM::Software
         CODE
         writeFile(path: "#{stagedPath}etc/conf.d/elogind",data: elogindConfData)
 
-        if option(name: "Openrc")
-            prepareOpenrcServiceInstallation(   path:   "#{workPath}/Elogind-Init.d",
-                                                name:   "elogind")
-        end
-
         createSymlink(   target: "libelogind.pc",
                     path:   "#{stagedPath}usr/lib64/pkgconfig/libsystemd.pc",
                     type:   :symbolicLinkByOverwrite)
@@ -88,16 +83,6 @@ class Target < ISM::Software
         createSymlink(   target: "elogind",
                     path:   "#{stagedPath}usr/include/systemd",
                     type:   :symbolicLinkByOverwrite)
-    end
-
-    def deploy
-        super
-
-        if autoDeployServices
-            if option(name: "Openrc")
-                runRcUpdateCommand(arguments: "add elogind boot")
-            end
-        end
     end
 
 end

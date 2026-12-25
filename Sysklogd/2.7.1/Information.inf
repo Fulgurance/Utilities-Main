@@ -27,3 +27,10 @@ ALLOWEDARGUMENTS
     tool: Configure
     sequence: --prefix=/usr --sysconfdir=/etc --runstatedir=/run --without-logger --disable-static --disable-doc
     phases: Configure
+SERVICES
+    name: sysklogd
+    stage: Default
+    activation: Automatic
+    option: Openrc
+    definitions:
+        Openrc: Work/Sysklogd-Init.d

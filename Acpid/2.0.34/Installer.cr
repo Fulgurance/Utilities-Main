@@ -45,19 +45,6 @@ class Target < ISM::Software
             CODE
             writeFile(path: "#{stagedPath}etc/conf.d/acpid",data: acpidData)
 
-            prepareOpenrcServiceInstallation(   path:   "#{workPath}/Acpid-Init.d",
-                                                name:   "acpid")
-        end
-    end
-
-    def deploy
-        super
-
-
-        if autoDeployServices
-            if option(name: "Openrc")
-                runRcUpdateCommand(arguments: "add acpid default")
-            end
         end
     end
 

@@ -24,3 +24,10 @@ OPTIONS
     description: Support X11 autolaunch in dbus-launch
     dependencies:
         @XorgBase-Main:LibX11>=1.8.6
+SERVICES
+    name: dbus
+    stage: Default
+    activation: Automatic
+    option: Openrc
+    definitions:
+        Openrc: Work/Dbus-Init.d

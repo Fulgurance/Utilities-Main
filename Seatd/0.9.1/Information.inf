@@ -16,3 +16,10 @@ OPTIONS
     description: Enable openrc support
     dependencies:
         @InitSystems-Main:Openrc>=0.46.0
+SERVICES
+    name: seatd
+    stage: Default
+    activation: Automatic
+    option: Openrc
+    definitions:
+        Openrc: Work/Seatd-Init.d

@@ -38,3 +38,10 @@ ALLOWEDARGUMENTS
     tool: Configure
     sequence: --prefix=/usr --localstatedir=/var --with-daemon_username=cronie --with-daemon_groupname=cronie {{--with-pam|--without-pam}}
     phases: Configure
+SERVICES
+    name: cronie
+    stage: Default
+    activation: Automatic
+    option: Openrc
+    definitions:
+        Openrc: Work/Cronie-Init.d

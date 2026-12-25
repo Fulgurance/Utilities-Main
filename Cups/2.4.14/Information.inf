@@ -20,6 +20,11 @@ KERNELDEPENDENCIES
     CONFIG_PARPORT_PC
     CONFIG_PRINTER
 OPTIONS
+    name: Openrc
+    description: Enable Openrc support
+    dependencies:
+        @InitSystems-Main:Openrc>=0.46.0
+
     name: Colord
     description: Enable colord support
     dependencies:
@@ -91,3 +96,10 @@ ALLOWEDARGUMENTS
     tool: Configure
     sequence: --libdir=/usr/lib --disable-systemd --with-rcdir=/tmp/cupsinit --with-rundir=/run/cups --with-system-groups=lpadmin --with-docdir=/usr/share/cups/doc-2.4.6
     phases: Configure
+SERVICES
+    name: cups
+    stage: Default
+    activation: Automatic
+    option: Openrc
+    definitions:
+        Openrc: Work/Cups-Init.d

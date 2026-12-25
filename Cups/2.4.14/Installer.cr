@@ -43,26 +43,11 @@ class Target < ISM::Software
             writeFile(path: "#{stagedPath}etc/pam.d/cups",data: cupsData)
         end
 
-        if option(name: "Openrc")
-            prepareOpenrcServiceInstallation(   path:   "#{workPath}/Cups-Init.d",
-                                                name:   "cups")
-        end
-
         createDirectory(path: "#{stagedPath}usr/share/doc")
 
         createSymlink(   target: "../cups/doc-2.4.6",
                     path:   "#{stagedPath}usr/share/doc/cups-2.4.6",
                     type:   :symbolicLinkByOverwrite)
-    end
-
-    def deploy
-        super
-
-        if autoDeployServices
-            if option(name: "Openrc")
-                runRcUpdateCommand(arguments: "add cups default")
-            end
-        end
     end
 
 end

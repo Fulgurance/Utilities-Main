@@ -28,3 +28,10 @@ ALLOWEDARGUMENTS
     tool: Configure
     sequence: --prefix=/usr --enable-scfilter
     phases: Configure
+SERVICES
+    name: chronyd
+    stage: Default
+    activation: Automatic
+    option: Openrc
+    definitions:
+        Openrc: Work/Chronyd-Init.d

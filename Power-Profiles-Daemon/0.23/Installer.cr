@@ -32,20 +32,6 @@ class Target < ISM::Software
                         path:           buildPath,
                         environment:    {"DESTDIR" => "#{stagedPath}"})
 
-        if option(name: "Openrc")
-            prepareOpenrcServiceInstallation(   path:   "#{workPath}/Power-Profiles-Daemon-Init.d",
-                                                name:   "power-profiles-daemon")
-        end
-    end
-
-    def deploy
-        super
-
-        if autoDeployServices
-            if option(name: "Openrc")
-                runRcUpdateCommand(arguments: "add power-profiles-daemon default")
-            end
-        end
     end
 
 end

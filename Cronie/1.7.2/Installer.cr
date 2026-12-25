@@ -59,20 +59,6 @@ class Target < ISM::Software
         CODE
         writeFile(path: "#{stagedPath}etc/crontab",data: crontabData)
 
-        if option(name: "Openrc")
-            prepareOpenrcServiceInstallation(   path:   "#{workPath}/Cronie-Init.d",
-                                                name:   "cronie")
-        end
-    end
-
-    def deploy
-        super
-
-        if autoDeployServices
-            if option(name: "Openrc")
-                runRcUpdateCommand(arguments: "add cronie default")
-            end
-        end
     end
 
 end

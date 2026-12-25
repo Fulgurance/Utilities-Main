@@ -38,20 +38,6 @@ class Target < ISM::Software
         CODE
         writeFile(path: "#{stagedPath}etc/chrony.conf",data: chronyconfData)
 
-        if option(name: "Openrc")
-            prepareOpenrcServiceInstallation(   path:   "#{workPath}/Chronyd-Init.d",
-                                                name:   "chronyd")
-        end
-    end
-
-    def deploy
-        super
-
-        if autoDeployServices
-            if option(name: "Openrc")
-                runRcUpdateCommand(arguments: "add chronyd default")
-            end
-        end
     end
 
 end

@@ -19,13 +19,13 @@ class Target < ISM::Software
                                  --disable-doc",
                      path: buildPath)
     end
-    
+
     def build
         super
 
         runMakeCommand(path: buildPath)
     end
-    
+
     def prepareInstallation
         super
 
@@ -53,18 +53,6 @@ class Target < ISM::Software
             CODE
             writeFile(path: "#{stagedPath}etc/conf.d/sysklogd",data: sysklogdData)
 
-            prepareOpenrcServiceInstallation(   path:   "#{workPath}/Sysklogd-Init.d",
-                                                name:   "sysklogd")
-        end
-    end
-
-    def deploy
-        super
-
-        if autoDeployServices
-            if option(name: "Openrc")
-                runRcUpdateCommand(arguments: "add sysklogd default")
-            end
         end
     end
 

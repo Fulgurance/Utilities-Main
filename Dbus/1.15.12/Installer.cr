@@ -9,8 +9,6 @@ class Target < ISM::Software
     def prepare
         @buildDirectory = true
         super
-    rescue ismFailure
-        ISM::Error.propagate(ismFailure)
     end
 
     def configure
@@ -37,16 +35,12 @@ class Target < ISM::Software
                                     -Dsystem_pid_file=/run/dbus/dbus.pid                    \
                                     -Dsystem_socket=/run/dbus/system_bus_socket",
                         path:       sourcePath)
-    rescue ismFailure
-        ISM::Error.propagate(ismFailure)
     end
 
     def build
         super
 
         runNinjaCommand(path: buildPath)
-    rescue ismFailure
-        ISM::Error.propagate(ismFailure)
     end
 
     def prepareInstallation
@@ -56,37 +50,9 @@ class Target < ISM::Software
                         path:           buildPath,
                         environment:    {"DESTDIR" => "#{stagedPath}"})
 
-        if option(name: "Openrc")
-            prepareOpenrcServiceInstallation(   path:   "#{workPath}/Dbus-Init.d",
-                                                name:   "dbus")
-        end
-
         createSymlink(   target: "/var/lib/dbus/machine-id",
                     path:   "#{stagedPath}etc/machine-id",
                     type:   :symbolicLink)
-    rescue ismFailure
-        ISM::Error.propagate(ismFailure)
-    end
-
-    def install
-        super
-
-        runDbusUuidgenCommand(arguments: "--ensure")
-    rescue ismFailure
-        ISM::Error.propagate(ismFailure)
-    end
-
-    def deploy
-        super
-
-
-        if autoDeployServices
-            if option(name: "Openrc")
-                runRcUpdateCommand(arguments: "add dbus default")
-            end
-        end
-    rescue ismFailure
-        ISM::Error.propagate(ismFailure)
     end
 
 end

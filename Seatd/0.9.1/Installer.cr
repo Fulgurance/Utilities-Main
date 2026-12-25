@@ -30,20 +30,6 @@ class Target < ISM::Software
                         path:           buildPath,
                         environment:    {"DESTDIR" => "#{stagedPath}"})
 
-        if option(name: "Openrc")
-            prepareOpenrcServiceInstallation(   path:   "#{workPath}/Seatd-Init.d",
-                                                name:   "seatd")
-        end
-    end
-
-    def deploy
-        super
-
-        if autoDeployServices
-            if option(name: "Openrc")
-                runRcUpdateCommand(arguments: "add seatd default")
-            end
-        end
     end
 
 end

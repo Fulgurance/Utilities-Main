@@ -49,3 +49,10 @@ OPTIONS
         @SecuritySoftwares-Main:Polkit>=123.0.0
 ALLOWCODEPENDENCIES
     @SecuritySoftwares-Main:Polkit
+SERVICES
+    name: elogind
+    stage: Boot
+    activation: Automatic
+    option: Openrc
+    definitions:
+        Openrc: Work/Elogind-Init.d

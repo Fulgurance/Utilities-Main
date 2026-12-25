@@ -30,3 +30,10 @@ ALLOWEDARGUMENTS
     tool: Configure
     sequence: --prefix=/usr --docdir=/usr/share/doc/acpid-2.0.34
     phases: Configure
+SERVICES
+    name: acpid
+    stage: Default
+    activation: Automatic
+    option: Openrc
+    definitions:
+        Openrc: Work/Acpid-Init.d
