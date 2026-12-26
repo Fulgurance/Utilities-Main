@@ -14,7 +14,7 @@ OPTIONS
     name: Pass1
     description: Enable the phase 1 of the cross toolchain building
     dependencies:
-        @ProgrammingTools-Main:Gcc>=0.0.0(Pass2)
+        @ProgrammingTools-Main:Gcc(Pass2)
 ALLOWEDLOCALTOOLS
     name: Configure
     type: Script
