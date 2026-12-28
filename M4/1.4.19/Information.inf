@@ -12,10 +12,15 @@ DEPENDENCIES
     Component:C-Library
 BUILDDEPENDENCIES
     Component:C-Library
+
     @Shells-Main:Bash
+
     @ProgrammingTools-Main:Binutils
+
     @Utilities-Main:Coreutils
+
     @ProgrammingTools-Main:Gcc
+
     @ProgrammingTools-Main:Make
 OPTIONS
     name: Pass1
@@ -33,6 +38,7 @@ ALLOWEDLOCALTOOLS
     location: Source
     path: configure
     phases: Configure
+
     name: ConfigGuess
     type: Script
     location: Source
@@ -44,6 +50,7 @@ ALLOWEDARGUMENTS
     tool: Configure
     sequence: --prefix=/usr --host=${targetTriplet} --build=${triplet}
     phases: Configure
+
     tool: Configure
     sequence: --prefix=/usr
     phases: Configure

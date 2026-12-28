@@ -10,13 +10,19 @@ WEBSITE
     https://www.freedesktop.org/wiki/Software/AccountsService/
 DEPENDENCIES
     @SecuritySoftwares-Main:Polkit>=123.0.0
+
     @Utilities-Main:Dbus>=1.14.8
 BUILDDEPENDENCIES
     @ProgrammingTools-Main:Meson>=1.6.0
+
     @SecuritySoftwares-Main:Polkit>=123.0.0
+
     @Utilities-Main:Dbus>=1.14.8
+
     @ProgrammingTools-Main:Binutils
+
     @ProgrammingTools-Main:Gcc
+
     @ProgrammingTools-Main:Ninja
 OPTIONS
     name: Gobject-Introspection

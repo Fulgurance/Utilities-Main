@@ -10,16 +10,25 @@ WEBSITE
     https://www.gnu.org/software/sed/
 DEPENDENCIES
     Component:C-Library
+
     @SecuritySoftwares-Main:Acl>=2.3.1
+
     @Utilities-Main:Attr>=2.5.1
 BUILDDEPENDENCIES
     @ProgrammingTools-Main:Binutils>=2.43.0
+
     @ProgrammingTools-Main:Gcc>=14.2.0
+
     Component:C-Library
+
     @SecuritySoftwares-Main:Acl>=2.3.1
+
     @Utilities-Main:Attr>=2.5.1
+
     @Shells-Main:Bash
+
     @Utilities-Main:Coreutils
+
     @ProgrammingTools-Main:Make
 OPTIONS
     name: Pass1
@@ -42,6 +51,7 @@ ALLOWEDARGUMENTS
     tool: Configure
     sequence: --prefix=/usr --host=${targetTriplet}
     phases: Configure
+
     tool: Configure
     sequence: --prefix=/usr
     phases: Configure

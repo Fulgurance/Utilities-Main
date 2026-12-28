@@ -12,9 +12,13 @@ DEPENDENCIES
     @SystemUsers-Main:Cronie>=0.1.0
 BUILDDEPENDENCIES
     @Shells-Main:Bash
+
     @ProgrammingTools-Main:Binutils
+
     @Utilities-Main:Coreutils
+
     @ProgrammingTools-Main:Gcc
+
     @ProgrammingTools-Main:Make
 OPTIONS
     name: Openrc
@@ -39,6 +43,7 @@ ALLOWEDLOCALTOOLS
     location: Source
     path: configure
     phases: Configure
+
     name: Autogen
     type: Script
     location: Source

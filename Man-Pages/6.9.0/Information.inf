@@ -12,6 +12,9 @@ DEPENDENCIES
     @SystemBase-Main:SystemBase>=0.2.0
 BUILDDEPENDENCIES
     @SystemBase-Main:SystemBase>=0.2.0
+
     @Shells-Main:Bash
+
     @Utilities-Main:Coreutils
+
     @ProgrammingTools-Main:Make

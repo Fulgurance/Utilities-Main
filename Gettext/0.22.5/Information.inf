@@ -10,18 +10,29 @@ WEBSITE
     https://www.gnu.org/software/gettext/
 DEPENDENCIES
     @SecuritySoftwares-Main:Acl>=2.3.2
+
     Component:C-Library
+
     @Utilities-Main:Sed>=4.9
+
     @BaseLibraries-Main:Ncurses>=6.5.0
 BUILDDEPENDENCIES
     @SecuritySoftwares-Main:Acl>=2.3.2
+
     @ProgrammingTools-Main:Binutils>=2.43.0
+
     @ProgrammingTools-Main:Gcc>=14.2.0
+
     Component:C-Library
+
     @Utilities-Main:Sed>=4.9
+
     @BaseLibraries-Main:Ncurses>=6.5.0
+
     @Shells-Main:Bash
+
     @Utilities-Main:Coreutils
+
     @ProgrammingTools-Main:Make
 OPTIONS
     name: Pass1
@@ -44,6 +55,7 @@ ALLOWEDARGUMENTS
     tool: Configure
     sequence: --disable-shared
     phases: Configure
+
     tool: Configure
     sequence: --prefix=/usr --disable-static --disable-doc
     phases: Configure

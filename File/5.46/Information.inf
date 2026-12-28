@@ -10,18 +10,29 @@ WEBSITE
     https://www.darwinsys.com/file/
 DEPENDENCIES
     @Archivers-Main:Bzip2>=1.0.8
+
     @Archivers-Main:Xz>=5.6.3
+
     Component:C-Library
+
     @BaseLibraries-Main:Zlib>=1.2.13
 BUILDDEPENDENCIES
     @Archivers-Main:Bzip2>=1.0.8
+
     @Archivers-Main:Xz>=5.6.3
+
     Component:C-Library
+
     @BaseLibraries-Main:Zlib>=1.2.13
+
     @Shells-Main:Bash
+
     @ProgrammingTools-Main:Binutils
+
     @Utilities-Main:Coreutils
+
     @ProgrammingTools-Main:Gcc
+
     @ProgrammingTools-Main:Make
 OPTIONS
     name: 32Bits
@@ -50,6 +61,7 @@ ALLOWEDLOCALTOOLS
     location: Source
     path: configure
     phases: Prepare Configure
+
     name: ConfigGuess
     type: Script
     location: Source
@@ -72,9 +84,11 @@ ALLOWEDARGUMENTS
     tool: Configure
     sequence: --disable-bzlib --disable-libseccomp --disable-xzlib --disable-zlib
     phases: Prepare
+
     tool: Configure
     sequence: --prefix=/usr --host=${targetTriplet} --build=${triplet}
     phases: Configure
+
     tool: Configure
     sequence: --prefix=/usr
     phases: Configure

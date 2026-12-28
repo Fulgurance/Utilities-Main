@@ -10,16 +10,25 @@ WEBSITE
     https://www.gnu.org/software/grep/
 DEPENDENCIES
     Component:C-Library
+
     @Utilities-Main:Gettext>=0.22.5
+
     @Utilities-Main:Sed>=4.9
 BUILDDEPENDENCIES
     @ProgrammingTools-Main:Binutils>=2.43.0
+
     @ProgrammingTools-Main:Gcc>=14.2.0
+
     Component:C-Library
+
     @Utilities-Main:Gettext>=0.22.5
+
     @Utilities-Main:Sed>=4.9
+
     @Shells-Main:Bash
+
     @Utilities-Main:Coreutils
+
     @ProgrammingTools-Main:Make
 OPTIONS
     name: Pass1
@@ -38,6 +47,7 @@ ALLOWEDLOCALTOOLS
     location: Source
     path: configure
     phases: Configure
+
     name: ConfigGuess
     type: Script
     location: Source
@@ -49,6 +59,7 @@ ALLOWEDARGUMENTS
     tool: Configure
     sequence: --prefix=/usr --host=${targetTriplet} --build=${triplet}
     phases: Configure
+
     tool: Configure
     sequence: --prefix=/usr
     phases: Configure

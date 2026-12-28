@@ -10,13 +10,19 @@ WEBSITE
     https://github.com/Genymobile/scrcpy
 DEPENDENCIES
     @GraphicsLibraries-Main:Sdl2>=2.0.5
+
     @Utilities-Main:Android-Tools>=35.0.2
 BUILDDEPENDENCIES
     @ProgrammingTools-Main:Meson>=1.6.0
+
     @GraphicsLibraries-Main:Sdl2>=2.0.5
+
     @Utilities-Main:Android-Tools>=35.0.2
+
     @ProgrammingTools-Main:Binutils
+
     @ProgrammingTools-Main:Gcc
+
     @ProgrammingTools-Main:Ninja
 OPTIONS
     name: Libusb

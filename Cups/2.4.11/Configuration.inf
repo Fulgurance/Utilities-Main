@@ -9,7 +9,9 @@ FILES
     flags: true
     includes:
         keyword: include
+
         keyword: confdir
+
         keyword: sourcedir
     entries:
         keyword: ServerName

@@ -12,10 +12,15 @@ DEPENDENCIES
     @Xml-Main:Xmlto>=0.0.28(Links)
 BUILDDEPENDENCIES
     @Xml-Main:Xmlto>=0.0.28(Links)
+
     @Shells-Main:Bash
+
     @ProgrammingTools-Main:Binutils
+
     @Utilities-Main:Coreutils
+
     @ProgrammingTools-Main:Gcc
+
     @ProgrammingTools-Main:Make
 OPTIONS
     name: Dbus

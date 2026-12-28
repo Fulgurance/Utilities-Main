@@ -12,15 +12,23 @@ DEPENDENCIES
     @BaseLibraries-Main:Libusb>=1.0.26
 BUILDDEPENDENCIES
     @BaseLibraries-Main:Libusb>=1.0.26
+
     @ProgrammingTools-Main:Autoconf
+
     @ProgrammingTools-Main:Automake
+
     @Shells-Main:Bash
+
     @ProgrammingTools-Main:Binutils
+
     @Utilities-Main:Coreutils
+
     @ProgrammingTools-Main:Gcc
+
     @ProgrammingTools-Main:Make
 KERNELDEPENDENCIES
     CONFIG_USB_SUPPORT
+
     CONFIG_USB
 ALLOWEDLOCALTOOLS
     name: Configure

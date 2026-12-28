@@ -10,29 +10,51 @@ WEBSITE
     https://www.gnu.org/software/coreutils/
 DEPENDENCIES
     @ProgrammingTools-Main:Autoconf>=2.71
+
     @ProgrammingTools-Main:Automake>=1.16.5
+
     @Shells-Main:Bash>=5.2.37
+
     @Utilities-Main:Gettext>=0.22.5
+
     Component:C-Library
+
     @Utilities-Main:Grep>=3.11
+
     @BaseLibraries-Main:Gmp>=6.3.0
+
     @BaseLibraries-Main:Libcap>=2.69.0
+
     @SecuritySoftwares-Main:Openssl>=3.4.0
+
     @Utilities-Main:Sed>=4.9
 BUILDDEPENDENCIES
     @ProgrammingTools-Main:Autoconf>=2.71
+
     @ProgrammingTools-Main:Automake>=1.16.5
+
     @Shells-Main:Bash>=5.2.37
+
     @ProgrammingTools-Main:Binutils>=2.43.0
+
     @ProgrammingTools-Main:Gcc>=14.2.0
+
     @Utilities-Main:Gettext>=0.22.5
+
     Component:C-Library
+
     @Utilities-Main:Grep>=3.11
+
     @BaseLibraries-Main:Gmp>=6.3.0
+
     @BaseLibraries-Main:Libcap>=2.69.0
+
     @SecuritySoftwares-Main:Openssl>=3.4.0
+
     @Utilities-Main:Sed>=4.9
+
     @Utilities-Main:Coreutils
+
     @ProgrammingTools-Main:Make
 OPTIONS
     name: Pass1
@@ -52,6 +74,7 @@ ALLOWEDLOCALTOOLS
     location: Source
     path: configure
     phases: Configure
+
     name: ConfigGuess
     type: Script
     location: Source
@@ -63,6 +86,7 @@ ALLOWEDARGUMENTS
     tool: Configure
     sequence: --prefix=/usr --host=${targetTriplet} --build=${triplet} --enable-install-program=hostname --enable-no-install-program=kill,uptime gl_cv_macro_MB_CUR_MAX_good=y
     phases: Configure
+
     tool: Configure
     sequence: --prefix=/usr --enable-no-install-program=kill,uptime
     phases: Configure
