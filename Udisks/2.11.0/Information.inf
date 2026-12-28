@@ -15,50 +15,79 @@ DEPENDENCIES
     @BaseLibraries-Main:Libxslt>=1.1.38
     @SecuritySoftwares-Main:Polkit>=123.0.0
     @SystemGroups-Main:Plugdev>=0.1.0
+BUILDDEPENDENCIES
+    @BaseLibraries-Main:Libatasmart>=0.19.0
+    @BaseLibraries-Main:Libblockdev>=3.0.2
+    @BaseLibraries-Main:Libgudev>=238
+    @BaseLibraries-Main:Libxslt>=1.1.38
+    @SecuritySoftwares-Main:Polkit>=123.0.0
+    @Shells-Main:Bash
+    @ProgrammingTools-Main:Binutils
+    @Utilities-Main:Coreutils
+    @ProgrammingTools-Main:Gcc
+    @ProgrammingTools-Main:Make
 OPTIONS
     name: Btrfs-Progs
     description: Enable btrfs-progs support
     dependencies:
+        @FileSystems-Main:Btrfs-Progs>=6.3.3
+    buildDependencies:
         @FileSystems-Main:Btrfs-Progs>=6.3.3
 
     name: Dbus
     description: Enable dbus support
     dependencies:
         @Utilities-Main:Dbus>=1.14.8
+    buildDependencies:
+        @Utilities-Main:Dbus>=1.14.8
 
     name: Dosfstools
     description: Enable dosfstools support
     dependencies:
+        @FileSystems-Main:Dosfstools>=4.2
+    buildDependencies:
         @FileSystems-Main:Dosfstools>=4.2
 
     name: Gptfdisk
     description: Enable gptfdisk support
     dependencies:
         @Utilities-Main:Gptfdisk>=1.0.9
+    buildDependencies:
+        @Utilities-Main:Gptfdisk>=1.0.9
 
     name: Mdadm
     description: Enable mdadm support
     dependencies:
+        @Utilities-Main:Mdadm>=4.2.0
+    buildDependencies:
         @Utilities-Main:Mdadm>=4.2.0
 
     name: Xfsprogs
     description: Enable xfsprogs support
     dependencies:
         @FileSystems-Main:Xfsprogs>=6.4.0
+    buildDependencies:
+        @FileSystems-Main:Xfsprogs>=6.4.0
 
     name: Elogind
     description: Enable elogind support
     dependencies:
+        @Utilities-Main:Elogind>=252.9.0
+    buildDependencies:
         @Utilities-Main:Elogind>=252.9.0
 
     name: Gobject-Introspection
     description: Enable dbus support
     dependencies:
         @BaseLibraries-Main:Gobject-Introspection>=1.76.1
+    buildDependencies:
+        @BaseLibraries-Main:Gobject-Introspection>=1.76.1
 
     name: Lvm2
     description: Enable lvm2 support
     dependencies:
+        @FileSystems-Main:Lvm2>=2.3.22
+    buildDependencies:
         @FileSystems-Main:Lvm2>=2.3.22
 ALLOWEDLOCALTOOLS
     name: Configure

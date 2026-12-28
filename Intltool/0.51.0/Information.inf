@@ -13,6 +13,16 @@ DEPENDENCIES
     @PerlLibraries-Main:Xml-Parser>=2.46.0
     @ProgrammingTools-Main:Autoconf>=2.71
     @ProgrammingTools-Main:Automake>=1.16.4
+BUILDDEPENDENCIES
+    @SystemBase-Main:SystemBase>=0.2.0
+    @PerlLibraries-Main:Xml-Parser>=2.46.0
+    @ProgrammingTools-Main:Autoconf>=2.71
+    @ProgrammingTools-Main:Automake>=1.16.4
+    @Shells-Main:Bash
+    @ProgrammingTools-Main:Binutils
+    @Utilities-Main:Coreutils
+    @ProgrammingTools-Main:Gcc
+    @ProgrammingTools-Main:Make
 ALLOWEDLOCALTOOLS
     name: Configure
     type: Script

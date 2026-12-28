@@ -12,6 +12,13 @@ DEPENDENCIES
     @SecurityLibraries-Main:Gnutls>=3.8.1
     @SystemGroups-Main:Lpadmin>=0.1.0
     @SystemUsers-Main:Lp>=0.1.0
+BUILDDEPENDENCIES
+    @SecurityLibraries-Main:Gnutls>=3.8.1
+    @Shells-Main:Bash
+    @ProgrammingTools-Main:Binutils
+    @Utilities-Main:Coreutils
+    @ProgrammingTools-Main:Gcc
+    @ProgrammingTools-Main:Make
 KERNELDEPENDENCIES
     CONFIG_USB
     CONFIG_USB_SUPPORT
@@ -24,10 +31,14 @@ OPTIONS
     description: Enable Openrc support
     dependencies:
         @InitSystems-Main:Openrc>=0.46.0
+    buildDependencies:
+        @InitSystems-Main:Openrc>=0.46.0
 
     name: Colord
     description: Enable colord support
     dependencies:
+        @Utilities-Main:Colord>=1.4.6
+    buildDependencies:
         @Utilities-Main:Colord>=1.4.6
 
     name: Dbus
@@ -35,10 +46,14 @@ OPTIONS
     active: true
     dependencies:
         @Utilities-Main:Dbus>=1.14.8
+    buildDependencies:
+        @Utilities-Main:Dbus>=1.14.8
 
     name: Libusb
     description: Enable libusb support
     dependencies:
+        @BaseLibraries-Main:Libusb>=1.0.26
+    buildDependencies:
         @BaseLibraries-Main:Libusb>=1.0.26
 
     name: Linux-Pam
@@ -46,45 +61,63 @@ OPTIONS
     active: true
     dependencies:
         @SecuritySoftwares-Main:Linux-Pam>=1.5.3
+    buildDependencies:
+        @SecuritySoftwares-Main:Linux-Pam>=1.5.3
 
     name: Xdg-Utils
     description: Enable xdg-utils support
     dependencies:
+        @Utilities-Main:Xdg-Utils>=1.1.3
+    buildDependencies:
         @Utilities-Main:Xdg-Utils>=1.1.3
 
     name: Avahi
     description: Enable avahi support
     dependencies:
         @NetworkingSoftwares-Main:Avahi>=0.8.0
+    buildDependencies:
+        @NetworkingSoftwares-Main:Avahi>=0.8.0
 
     name: Libpaper
     description: Enable libpaper support
     dependencies:
+        @BaseLibraries-Main:Libpaper>=2.1.1
+    buildDependencies:
         @BaseLibraries-Main:Libpaper>=2.1.1
 
     name: Mit-Krb5
     description: Enable krb5 support
     dependencies:
         @NetworkingSoftwares-Main:Mit-Krb5>=1.21.2
+    buildDependencies:
+        @NetworkingSoftwares-Main:Mit-Krb5>=1.21.2
 
     name: Php
     description: Enable php support
     dependencies:
+        @ProgrammingLanguages-Main:Php>=8.2.9
+    buildDependencies:
         @ProgrammingLanguages-Main:Php>=8.2.9
 
     name: Python
     description: Enable python support
     dependencies:
         @ProgrammingLanguages-Main:Python>=2.7.18
+    buildDependencies:
+        @ProgrammingLanguages-Main:Python>=2.7.18
 
     name: Cups-Filter
     description: Enable cups-filter support
     dependencies:
         @Utilities-Main:Cups-Filter>=1.28.16
+    buildDependencies:
+        @Utilities-Main:Cups-Filter>=1.28.16
 
     name: Gutenprint
     description: Enable gutenprint support
     dependencies:
+        @Utilities-Main:Gutenprint>=5.3.4
+    buildDependencies:
         @Utilities-Main:Gutenprint>=5.3.4
 ALLOWEDLOCALTOOLS
     name: Configure

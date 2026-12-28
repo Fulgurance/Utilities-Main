@@ -11,6 +11,14 @@ WEBSITE
 DEPENDENCIES
     @Utilities-Main:Flex>=2.6.4
     @ProgrammingTools-Main:Autoconf>=2.72
+BUILDDEPENDENCIES
+    @Utilities-Main:Flex>=2.6.4
+    @ProgrammingTools-Main:Autoconf>=2.72
+    @Shells-Main:Bash
+    @ProgrammingTools-Main:Binutils
+    @Utilities-Main:Coreutils
+    @ProgrammingTools-Main:Gcc
+    @ProgrammingTools-Main:Make
 KERNELDEPENDENCIES
     CONFIG_TTY
     CONFIG_VT

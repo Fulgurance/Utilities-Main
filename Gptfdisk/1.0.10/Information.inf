@@ -10,3 +10,10 @@ WEBSITE
     https://sourceforge.net/projects/gptfdisk/
 DEPENDENCIES
     @BaseLibraries-Main:Popt>=1.19
+BUILDDEPENDENCIES
+    @BaseLibraries-Main:Popt>=1.19
+    @Shells-Main:Bash
+    @ProgrammingTools-Main:Binutils
+    @Utilities-Main:Coreutils
+    @ProgrammingTools-Main:Gcc
+    @ProgrammingTools-Main:Make

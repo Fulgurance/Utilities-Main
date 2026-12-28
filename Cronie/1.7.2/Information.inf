@@ -10,16 +10,26 @@ WEBSITE
     https://github.com/cronie-crond/cronie
 DEPENDENCIES
     @SystemUsers-Main:Cronie>=0.1.0
+BUILDDEPENDENCIES
+    @Shells-Main:Bash
+    @ProgrammingTools-Main:Binutils
+    @Utilities-Main:Coreutils
+    @ProgrammingTools-Main:Gcc
+    @ProgrammingTools-Main:Make
 OPTIONS
     name: Openrc
     description: Enable openrc support
     dependencies:
+        @InitSystems-Main:Openrc>=0.52.1
+    buildDependencies:
         @InitSystems-Main:Openrc>=0.52.1
 
     name: Linux-Pam
     description: Enable linux-pam support
     active: true
     dependencies:
+        @SecuritySoftwares-Main:Linux-Pam>=1.5.3
+    buildDependencies:
         @SecuritySoftwares-Main:Linux-Pam>=1.5.3
 COMPONENTS
     name: Cron

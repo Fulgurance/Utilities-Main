@@ -10,6 +10,12 @@ WEBSITE
     https://savannah.nongnu.org/projects/attr
 DEPENDENCIES
     @SystemBase-Main:SystemBase>=0.2.0(Pass3)
+BUILDDEPENDENCIES
+    @Shells-Main:Bash
+    @ProgrammingTools-Main:Binutils
+    @Utilities-Main:Coreutils
+    @ProgrammingTools-Main:Gcc
+    @ProgrammingTools-Main:Make
 OPTIONS
     name: 32Bits
     description: Enable 32 bits support

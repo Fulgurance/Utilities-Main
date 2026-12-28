@@ -9,8 +9,13 @@ DESCRIPTION
 WEBSITE
     https://github.com/containers/bubblewrap/
 DEPENDENCIES
+    @SystemBase-Main:SystemBase>=0.2.0
+BUILDDEPENDENCIES
     @ProgrammingTools-Main:Meson>=1.6.0
     @SystemBase-Main:SystemBase>=0.2.0
+    @ProgrammingTools-Main:Binutils
+    @ProgrammingTools-Main:Gcc
+    @ProgrammingTools-Main:Ninja
 KERNELDEPENDENCIES
     CONFIG_NAMESPACES
     CONFIG_USER_NS

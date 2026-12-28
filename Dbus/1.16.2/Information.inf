@@ -9,8 +9,13 @@ DESCRIPTION
 WEBSITE
     https://dbus.freedesktop.org
 DEPENDENCIES
+    @SystemBase-Main:SystemBase>=0.2.0
+BUILDDEPENDENCIES
     @ProgrammingTools-Main:Meson>=1.6.0
     @SystemBase-Main:SystemBase>=0.2.0
+    @ProgrammingTools-Main:Binutils
+    @ProgrammingTools-Main:Gcc
+    @ProgrammingTools-Main:Ninja
 KERNELDEPENDENCIES
     CONFIG_NET
     CONFIG_UNIX
@@ -19,10 +24,14 @@ OPTIONS
     description: Enable openrc support
     dependencies:
         @InitSystems-Main:Openrc>=0.52.1
+    buildDependencies:
+        @InitSystems-Main:Openrc>=0.52.1
 
     name: X11
     description: Support X11 autolaunch in dbus-launch
     dependencies:
+        @XorgBase-Main:LibX11>=1.8.6
+    buildDependencies:
         @XorgBase-Main:LibX11>=1.8.6
 SERVICES
     name: dbus

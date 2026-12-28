@@ -10,11 +10,20 @@ WEBSITE
     https://www.freedesktop.org/wiki/Software/xdg-utils/
 DEPENDENCIES
     @Xml-Main:Xmlto>=0.0.28(Links)
+BUILDDEPENDENCIES
+    @Xml-Main:Xmlto>=0.0.28(Links)
+    @Shells-Main:Bash
+    @ProgrammingTools-Main:Binutils
+    @Utilities-Main:Coreutils
+    @ProgrammingTools-Main:Gcc
+    @ProgrammingTools-Main:Make
 OPTIONS
     name: Dbus
     description: Enable dbus support
     active: true
     dependencies:
+        @Utilities-Main:Dbus>=1.14.8
+    buildDependencies:
         @Utilities-Main:Dbus>=1.14.8
 ALLOWEDLOCALTOOLS
     name: Configure

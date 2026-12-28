@@ -13,6 +13,16 @@ DEPENDENCIES
     @Archivers-Main:Xz>=5.6.3
     Component:C-Library
     @BaseLibraries-Main:Zlib>=1.2.13
+BUILDDEPENDENCIES
+    @Archivers-Main:Bzip2>=1.0.8
+    @Archivers-Main:Xz>=5.6.3
+    Component:C-Library
+    @BaseLibraries-Main:Zlib>=1.2.13
+    @Shells-Main:Bash
+    @ProgrammingTools-Main:Binutils
+    @Utilities-Main:Coreutils
+    @ProgrammingTools-Main:Gcc
+    @ProgrammingTools-Main:Make
 OPTIONS
     name: 32Bits
     description: Enable 32 bits support
@@ -28,6 +38,12 @@ OPTIONS
     description: Enable the phase 1 of the cross toolchain building
     dependencies:
         @ProgrammingTools-Main:Diffutils>=3.10(Pass1)
+    buildDependencies:
+        @Shells-Main:Bash
+        @ProgrammingTools-Main:Binutils
+        @Utilities-Main:Coreutils
+        @ProgrammingTools-Main:Gcc
+        @ProgrammingTools-Main:Make
 ALLOWEDLOCALTOOLS
     name: Configure
     type: Script
@@ -57,7 +73,7 @@ ALLOWEDARGUMENTS
     sequence: --disable-bzlib --disable-libseccomp --disable-xzlib --disable-zlib
     phases: Prepare
     tool: Configure
-    sequence: --prefix=/usr --host=${chrootSystemTarget} --build=${triplet}
+    sequence: --prefix=/usr --host=${targetTriplet} --build=${triplet}
     phases: Configure
     tool: Configure
     sequence: --prefix=/usr

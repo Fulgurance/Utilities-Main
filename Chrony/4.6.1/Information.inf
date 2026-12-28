@@ -13,10 +13,20 @@ DEPENDENCIES
     @SecurityLibraries-Main:Gnutls>0.0.0
     @SystemUsers-Main:Ntp>=0.1.0
     @SystemGroups-Main:Ntp>=0.1.0
+BUILDDEPENDENCIES
+    @BaseLibraries-Main:Libseccomp>0.0.0
+    @SecurityLibraries-Main:Gnutls>0.0.0
+    @Shells-Main:Bash
+    @ProgrammingTools-Main:Binutils
+    @Utilities-Main:Coreutils
+    @ProgrammingTools-Main:Gcc
+    @ProgrammingTools-Main:Make
 OPTIONS
     name: Openrc
     description: Enable openrc support
     dependencies:
+        @InitSystems-Main:Openrc>=0.52.1
+    buildDependencies:
         @InitSystems-Main:Openrc>=0.52.1
 ALLOWEDLOCALTOOLS
     name: Configure

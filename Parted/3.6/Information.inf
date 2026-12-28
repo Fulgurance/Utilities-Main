@@ -10,20 +10,33 @@ WEBSITE
     https://www.gnu.org/software/parted/parted.html
 DEPENDENCIES
     @SystemBase-Main:SystemBase>=0.2.0
+BUILDDEPENDENCIES
+    @SystemBase-Main:SystemBase>=0.2.0
+    @Shells-Main:Bash
+    @ProgrammingTools-Main:Binutils
+    @Utilities-Main:Coreutils
+    @ProgrammingTools-Main:Gcc
+    @ProgrammingTools-Main:Make
 OPTIONS
     name: Lvm2
     description: Enable lvm2 support
     dependencies:
+        @FileSystems-Main:Lvm2>=2.3.22
+    buildDependencies:
         @FileSystems-Main:Lvm2>=2.3.22
 
     name: Pth
     description: Enable pth support
     dependencies:
         @BaseLibraries-Main:Pth>=2.0.7
+    buildDependencies:
+        @BaseLibraries-Main:Pth>=2.0.7
 
     name: Texlive
     description: Enable texlive support
     dependencies:
+        @Utilities-Main:Texlive>=0.0.0-20230313
+    buildDependencies:
         @Utilities-Main:Texlive>=0.0.0-20230313
 ALLOWEDLOCALTOOLS
     name: Configure

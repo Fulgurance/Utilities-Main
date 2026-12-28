@@ -11,6 +11,14 @@ WEBSITE
 DEPENDENCIES
     @Utilities-Main:Which>=2.21
     @Utilities-Main:Flex>=2.6.4
+BUILDDEPENDENCIES
+    @Utilities-Main:Which>=2.21
+    @Utilities-Main:Flex>=2.6.4
+    @Shells-Main:Bash
+    @ProgrammingTools-Main:Binutils
+    @Utilities-Main:Coreutils
+    @ProgrammingTools-Main:Gcc
+    @ProgrammingTools-Main:Make
 KERNELDEPENDENCIES
     CONFIG_ACPI
     CONFIG_ACPI_BATTERY

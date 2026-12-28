@@ -10,6 +10,13 @@ WEBSITE
     https://sourceforge.net/projects/procps-ng/
 DEPENDENCIES
     @BaseLibraries-Main:Ncurses>=6.4.0
+BUILDDEPENDENCIES
+    @BaseLibraries-Main:Ncurses>=6.4.0
+    @Shells-Main:Bash
+    @ProgrammingTools-Main:Binutils
+    @Utilities-Main:Coreutils
+    @ProgrammingTools-Main:Gcc
+    @ProgrammingTools-Main:Make
 KERNELDEPENDENCIES
     CONFIG_PROC_FS
 ALLOWEDLOCALTOOLS

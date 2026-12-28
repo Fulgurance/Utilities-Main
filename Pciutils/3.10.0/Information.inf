@@ -10,6 +10,13 @@ WEBSITE
     https://github.com/pciutils/pciutils/
 DEPENDENCIES
     @SystemBase-Main:SystemBase>=0.2.0
+BUILDDEPENDENCIES
+    @SystemBase-Main:SystemBase>=0.2.0
+    @Shells-Main:Bash
+    @ProgrammingTools-Main:Binutils
+    @Utilities-Main:Coreutils
+    @ProgrammingTools-Main:Gcc
+    @ProgrammingTools-Main:Make
 KERNELDEPENDENCIES
     CONFIG_PCI
     CONFIG_SYSFS
@@ -18,8 +25,12 @@ OPTIONS
     description: Enable curl support
     dependencies:
         @NetworkingLibraries-Main:Curl>=8.2.1
+    buildDependencies:
+        @NetworkingLibraries-Main:Curl>=8.2.1
 
     name: Wget
     description: Enable wget support
     dependencies:
+        @NetworkingSoftwares-Main:Wget>=1.21.4
+    buildDependencies:
         @NetworkingSoftwares-Main:Wget>=1.21.4

@@ -10,6 +10,13 @@ WEBSITE
     https://sourceforge.net/projects/acpid2/
 DEPENDENCIES
     @SystemBase-Main:SystemBase>=0.2.0
+BUILDDEPENDENCIES
+    @SystemBase-Main:SystemBase>=0.2.0
+    @Shells-Main:Bash
+    @ProgrammingTools-Main:Binutils
+    @Utilities-Main:Coreutils
+    @ProgrammingTools-Main:Gcc
+    @ProgrammingTools-Main:Make
 KERNELDEPENDENCIES
     CONFIG_ACPI
     CONFIG_NET
@@ -19,6 +26,8 @@ OPTIONS
     name: Openrc
     description: Enable openrc support
     dependencies:
+        @InitSystems-Main:Openrc>=0.52.1
+    buildDependencies:
         @InitSystems-Main:Openrc>=0.52.1
 ALLOWEDLOCALTOOLS
     name: Configure

@@ -10,11 +10,23 @@ WEBSITE
     https://www.gnu.org/software/m4/
 DEPENDENCIES
     Component:C-Library
+BUILDDEPENDENCIES
+    Component:C-Library
+    @Shells-Main:Bash
+    @ProgrammingTools-Main:Binutils
+    @Utilities-Main:Coreutils
+    @ProgrammingTools-Main:Gcc
+    @ProgrammingTools-Main:Make
 OPTIONS
     name: Pass1
     description: Enable the phase 1 of the cross toolchain building
     dependencies:
         @ProgrammingTools-Main:Gcc(Pass2)
+    buildDependencies:
+        @Shells-Main:Bash
+        @ProgrammingTools-Main:Binutils
+        @Utilities-Main:Coreutils
+        @ProgrammingTools-Main:Make
 ALLOWEDLOCALTOOLS
     name: Configure
     type: Script
@@ -30,7 +42,7 @@ ALLOWEDLOCALTOOLS
     phases: Configure
 ALLOWEDARGUMENTS
     tool: Configure
-    sequence: --prefix=/usr --host=${chrootSystemTarget} --build=${triplet}
+    sequence: --prefix=/usr --host=${targetTriplet} --build=${triplet}
     phases: Configure
     tool: Configure
     sequence: --prefix=/usr

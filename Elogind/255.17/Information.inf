@@ -9,6 +9,14 @@ DESCRIPTION
 WEBSITE
     https://github.com/elogind/elogind
 DEPENDENCIES
+    @ProgrammingLanguages-Main:Python[3.12]>=3.12.0
+    @Utilities-Main:Dbus>=1.14.8
+    @FileSystems-Main:Eudev>=3.2.14
+    @Xml-Main:Docbook-Xml>=4.5.0
+    @PythonLibraries-Main:Jinja2>=3.1.2(Python-3.12)
+    @PythonLibraries-Main:Lxml>=5.3.0(Python-3.12)
+    @PythonLibraries-Main:MarkupSafe>=3.0.2(Python-3.12)
+BUILDDEPENDENCIES
     @ProgrammingTools-Main:Meson>=1.6.0
     @ProgrammingLanguages-Main:Python[3.12]>=3.12.0
     @Utilities-Main:Dbus>=1.14.8
@@ -17,6 +25,9 @@ DEPENDENCIES
     @PythonLibraries-Main:Jinja2>=3.1.2(Python-3.12)
     @PythonLibraries-Main:Lxml>=5.3.0(Python-3.12)
     @PythonLibraries-Main:MarkupSafe>=3.0.2(Python-3.12)
+    @ProgrammingTools-Main:Binutils
+    @ProgrammingTools-Main:Gcc
+    @ProgrammingTools-Main:Ninja
 
     C-Library = Musl ?
         @ProgrammingTools-Main:Musl-Utils>=1.1.12-r7
@@ -35,17 +46,23 @@ OPTIONS
     description: Enable openrc support
     dependencies:
         @InitSystems-Main:Openrc>=0.52.1
+    buildDependencies:
+        @InitSystems-Main:Openrc>=0.52.1
 
     name: Linux-Pam
     description: Enable linux-pam support for Xorg
     active: true
     dependencies:
         @SecuritySoftwares-Main:Linux-Pam>=1.5.3
+    buildDependencies:
+        @SecuritySoftwares-Main:Linux-Pam>=1.5.3
 
     name: Polkit
     description: Enable polkit support
     active: true
     dependencies:
+        @SecuritySoftwares-Main:Polkit>=123.0.0
+    buildDependencies:
         @SecuritySoftwares-Main:Polkit>=123.0.0
 ALLOWCODEPENDENCIES
     @SecuritySoftwares-Main:Polkit
