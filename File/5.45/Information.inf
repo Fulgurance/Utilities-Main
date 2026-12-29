@@ -49,7 +49,7 @@ ALLOWEDLOCALTOOLS
     type: Script
     location: Source
     path: configure
-    phases: Prepare Configure
+    phases: Prepare, Configure
 
     name: ConfigGuess
     type: Script
