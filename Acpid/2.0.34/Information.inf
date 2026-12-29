@@ -12,23 +12,15 @@ DEPENDENCIES
     @SystemBase-Main:SystemBase>=0.2.0
 BUILDDEPENDENCIES
     @SystemBase-Main:SystemBase>=0.2.0
-
     @Shells-Main:Bash
-
     @ProgrammingTools-Main:Binutils
-
     @Utilities-Main:Coreutils
-
     @ProgrammingTools-Main:Gcc
-
     @ProgrammingTools-Main:Make
 KERNELDEPENDENCIES
     CONFIG_ACPI
-
     CONFIG_NET
-
     CONFIG_INPUT
-
     CONFIG_INPUT_EVDEV
 OPTIONS
     name: Openrc
@@ -54,3 +46,6 @@ SERVICES
     option: Openrc
     definitions:
         Openrc: Work/Acpid-Init.d
+ADDITIONALSOURCES
+    file: Acpid-Init.d
+    option: Openrc

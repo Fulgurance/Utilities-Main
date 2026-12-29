@@ -5,21 +5,21 @@ class Target < ISM::Software
 
         runLocalTool(name: "Configure",
                      arguments: "--prefix=/usr",
-                     path: buildPath,
+                     path: inSourceBuildPath,
                      environment: {"FORCE_UNSAFE_CONFIGURE" => "1"})
     end
     
     def build
         super
 
-        runMakeCommand(path: buildPath)
+        runMakeCommand(path: inSourceBuildPath)
     end
     
     def prepareInstallation
         super
 
         runMakeCommand( arguments:  "DESTDIR=#{stagedPath} install",
-                    path:       buildPath)
+                    path:       inSourceBuildPath)
     end
 
 end

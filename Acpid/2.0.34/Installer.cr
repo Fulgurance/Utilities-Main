@@ -6,20 +6,20 @@ class Target < ISM::Software
         runLocalTool(name: "Configure",
                      arguments: "--prefix=/usr  \
                                  --docdir=/usr/share/doc/acpid-2.0.34",
-                     path: buildPath)
+                     path: inSourceBuildPath)
     end
 
     def build
         super
 
-        runMakeCommand(path: buildPath)
+        runMakeCommand(path: inSourceBuildPath)
     end
 
     def prepareInstallation
         super
 
         runMakeCommand( arguments:  "DESTDIR=#{stagedPath} install",
-                    path:       buildPath)
+                    path:       inSourceBuildPath)
 
         createDirectory(path: "#{stagedPath}etc/acpi/events")
 

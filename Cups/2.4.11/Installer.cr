@@ -10,20 +10,20 @@ class Target < ISM::Software
                                  --with-rundir=/run/cups         \
                                  --with-system-groups=lpadmin    \
                                  --with-docdir=/usr/share/cups/doc-2.4.6",
-                     path: buildPath)
+                     path: inSourceBuildPath)
     end
 
     def build
         super
 
-        runMakeCommand(path: buildPath)
+        runMakeCommand(path: inSourceBuildPath)
     end
 
     def prepareInstallation
         super
 
         runMakeCommand( arguments:  "DESTDIR=#{stagedPath} install",
-                    path:       buildPath)
+                    path:       inSourceBuildPath)
 
         deleteDirectory(path: "#{stagedPath}tmp")
 

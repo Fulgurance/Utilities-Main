@@ -4,7 +4,7 @@ class Target < ISM::Software
         super
 
         if option(name: "Pass1")
-            createDirectory(path: "#{buildPath}/var/lib/hwclock")
+            createDirectory(path: "#{sourcePath}/var/lib/hwclock")
         end
     end
 
@@ -28,7 +28,7 @@ class Target < ISM::Software
                                      --disable-liblastlog2                       \
                                      --without-python                            \
                                      --runstatedir=/run",
-                         path: buildPath)
+                         path: inSourceBuildPath)
         else
             runLocalTool(name: "Configure",
                          arguments: "ADJTIME_PATH=/var/lib/hwclock/adjtime      \
@@ -50,21 +50,21 @@ class Target < ISM::Software
                                      --without-python                            \
                                      --without-systemd                           \
                                      --without-systemdsystemunitdir",
-                         path: buildPath)
+                         path: inSourceBuildPath)
         end
     end
 
     def build
         super
 
-        runMakeCommand(path: buildPath)
+        runMakeCommand(path: inSourceBuildPath)
     end
 
     def prepareInstallation
         super
 
         runMakeCommand( arguments:  "DESTDIR=#{stagedPath} install",
-                    path:       buildPath)
+                    path:       inSourceBuildPath)
     end
 
 end

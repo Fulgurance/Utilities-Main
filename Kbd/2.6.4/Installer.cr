@@ -3,11 +3,11 @@ class Target < ISM::Software
     def prepare
         super
 
-        replaceFileText(path:       "#{buildPath}/configure",
+        replaceFileText(path:       "#{sourcePath}/configure",
                         text:       "RESIZECONS_PROGS=yes",
                         newText:    "RESIZECONS_PROGS=no")
 
-        replaceFileText(path:       "#{buildPath}/docs/man/man8/Makefile.in",
+        replaceFileText(path:       "#{sourcePath}/docs/man/man8/Makefile.in",
                         text:       "resizecons.8 ",
                         newText:    "")
     end
@@ -18,20 +18,20 @@ class Target < ISM::Software
         runLocalTool(name: "Configure",
                      arguments: "--prefix=/usr  \
                                  --disable-vlock",
-                     path: buildPath)
+                     path: inSourceBuildPath)
     end
 
     def build
         super
 
-        runMakeCommand(path: buildPath)
+        runMakeCommand(path: inSourceBuildPath)
     end
 
     def prepareInstallation
         super
 
         runMakeCommand( arguments:  "DESTDIR=#{stagedPath} install",
-                    path:       buildPath)
+                    path:       inSourceBuildPath)
     end
 
 end

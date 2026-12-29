@@ -12,17 +12,12 @@ DEPENDENCIES
     @SystemBase-Main:SystemBase>=0.2.0
 BUILDDEPENDENCIES
     @ProgrammingTools-Main:Meson>=1.6.0
-
     @SystemBase-Main:SystemBase>=0.2.0
-
     @ProgrammingTools-Main:Binutils
-
     @ProgrammingTools-Main:Gcc
-
     @ProgrammingTools-Main:Ninja
 KERNELDEPENDENCIES
     CONFIG_NET
-
     CONFIG_UNIX
 OPTIONS
     name: Openrc
@@ -45,3 +40,6 @@ SERVICES
     option: Openrc
     definitions:
         Openrc: Work/Dbus-Init.d
+ADDITIONALSOURCES
+    file: Dbus-Init.d
+    option: Openrc

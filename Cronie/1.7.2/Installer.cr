@@ -6,7 +6,7 @@ class Target < ISM::Software
         usingGlibc = component(name: "C-Library") == "Glibc"
 
         runLocalTool(name: "Autogen",
-                     path: buildPath)
+                     path: inSourceBuildPath)
 
         runLocalTool(name: "Configure",
                      arguments: "--prefix=/usr                  \
@@ -14,21 +14,21 @@ class Target < ISM::Software
                                  --with-daemon_username=cronie   \
                                  --with-daemon_groupname=cronie  \
                                  #{option(name: "Linux-Pam") ? "--with-pam" : "--without-pam"}",
-                     path: buildPath,
+                     path: inSourceBuildPath,
                      environment: {"CFLAGS" => "#{usingGlibc ? "" : "-lobstack"}"})
     end
 
     def build
         super
 
-        runMakeCommand(path: buildPath)
+        runMakeCommand(path: inSourceBuildPath)
     end
 
     def prepareInstallation
         super
 
         runMakeCommand( arguments:  "DESTDIR=#{stagedPath} install",
-                    path:       buildPath)
+                    path:       inSourceBuildPath)
 
         if option(name: "Linux-Pam")
             createDirectory(path: "#{stagedPath}etc/pam.d")

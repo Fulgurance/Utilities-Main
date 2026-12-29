@@ -10,20 +10,20 @@ class Target < ISM::Software
                                  --with-zstd         \
                                  --disable-manpages  \
                                  --with-zlib",
-                     path: buildPath)
+                     path: inSourceBuildPath)
     end
 
     def build
         super
 
-        runMakeCommand(path: buildPath)
+        runMakeCommand(path: inSourceBuildPath)
     end
 
     def prepareInstallation
         super
 
         runMakeCommand( arguments:  "DESTDIR=#{stagedPath} install",
-                    path:       buildPath)
+                    path:       inSourceBuildPath)
 
         createDirectory(path: "#{stagedPath}/usr/sbin")
         createDirectory(path: "#{stagedPath}/usr/bin")

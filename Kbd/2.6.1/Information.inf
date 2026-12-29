@@ -12,19 +12,13 @@ DEPENDENCIES
     @Utilities-Main:Flex>=2.6.4
 BUILDDEPENDENCIES
     @Utilities-Main:Flex>=2.6.4
-
     @Shells-Main:Bash
-
     @ProgrammingTools-Main:Binutils
-
     @Utilities-Main:Coreutils
-
     @ProgrammingTools-Main:Gcc
-
     @ProgrammingTools-Main:Make
 KERNELDEPENDENCIES
     CONFIG_TTY
-
     CONFIG_VT
 ALLOWEDLOCALTOOLS
     name: Configure

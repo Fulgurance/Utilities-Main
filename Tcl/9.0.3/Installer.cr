@@ -6,59 +6,59 @@ class Target < ISM::Software
         runLocalTool(name: "Configure",
                      arguments: "--prefix=/usr  \
                                  --mandir=/usr/share/man",
-                     path: "#{buildPath}/unix")
+                     path: "#{inSourceBuildPath}/unix")
     end
 
     def build
         super
 
-        runMakeCommand(path: "#{buildPath}/unix")
+        runMakeCommand(path: "#{inSourceBuildPath}/unix")
     end
 
     def prepareInstallation
         super
 
-        replaceFileText(path:       "#{buildPath}unix/tclConfig.sh",
-                        text:       "#{buildPath}unix",
+        replaceFileText(path:       "#{inSourceBuildPath}/unix/tclConfig.sh",
+                        text:       "#{inSourceBuildPath}/unix",
                         newText:    "/usr/lib")
 
-        replaceFileText(path:       "#{buildPath}unix/tclConfig.sh",
-                        text:       "#{buildPath}",
+        replaceFileText(path:       "#{inSourceBuildPath}/unix/tclConfig.sh",
+                        text:       "#{inSourceBuildPath}",
                         newText:    "/usr/include")
 
-        replaceFileText(path:       "#{buildPath}unix/pkgs/tdbc1.1.5/tdbcConfig.sh",
-                        text:       "#{buildPath}unix/pkgs/tdbc1.1.5",
+        replaceFileText(path:       "#{inSourceBuildPath}/unix/pkgs/tdbc1.1.5/tdbcConfig.sh",
+                        text:       "#{inSourceBuildPath}/unix/pkgs/tdbc1.1.5",
                         newText:    "/usr/lib/tdbc1.1.5")
 
-        replaceFileText(path:       "#{buildPath}unix/pkgs/tdbc1.1.5/tdbcConfig.sh",
-                        text:       "#{buildPath}pkgs/tdbc1.1.5/generic",
+        replaceFileText(path:       "#{inSourceBuildPath}/unix/pkgs/tdbc1.1.5/tdbcConfig.sh",
+                        text:       "#{inSourceBuildPath}/pkgs/tdbc1.1.5/generic",
                         newText:    "/usr/include")
 
-        replaceFileText(path:       "#{buildPath}unix/pkgs/tdbc1.1.5/tdbcConfig.sh",
-                        text:       "#{buildPath}pkgs/tdbc1.1.5/library",
+        replaceFileText(path:       "#{inSourceBuildPath}/unix/pkgs/tdbc1.1.5/tdbcConfig.sh",
+                        text:       "#{inSourceBuildPath}/pkgs/tdbc1.1.5/library",
                         newText:    "/usr/lib/tcl8.6")
 
-        replaceFileText(path:       "#{buildPath}unix/pkgs/tdbc1.1.5/tdbcConfig.sh",
-                        text:       "#{buildPath}pkgs/tdbc1.1.5",
+        replaceFileText(path:       "#{inSourceBuildPath}/unix/pkgs/tdbc1.1.5/tdbcConfig.sh",
+                        text:       "#{inSourceBuildPath}/pkgs/tdbc1.1.5",
                         newText:    "/usr/include")
 
-        replaceFileText(path:       "#{buildPath}unix/pkgs/itcl4.2.3/itclConfig.sh",
-                        text:       "#{buildPath}unix/pkgs/itcl4.2.3",
+        replaceFileText(path:       "#{inSourceBuildPath}/unix/pkgs/itcl4.2.3/itclConfig.sh",
+                        text:       "#{inSourceBuildPath}/unix/pkgs/itcl4.2.3",
                         newText:    "/usr/lib/itcl4.2.3")
 
-        replaceFileText(path:       "#{buildPath}unix/pkgs/itcl4.2.3/itclConfig.sh",
-                        text:       "#{buildPath}pkgs/itcl4.2.3/generic",
+        replaceFileText(path:       "#{inSourceBuildPath}/unix/pkgs/itcl4.2.3/itclConfig.sh",
+                        text:       "#{inSourceBuildPath}/pkgs/itcl4.2.3/generic",
                         newText:    "/usr/include")
 
-        replaceFileText(path:       "#{buildPath}unix/pkgs/itcl4.2.3/itclConfig.sh",
-                        text:       "#{buildPath}pkgs/itcl4.2.3",
+        replaceFileText(path:       "#{inSourceBuildPath}/unix/pkgs/itcl4.2.3/itclConfig.sh",
+                        text:       "#{inSourceBuildPath}/pkgs/itcl4.2.3",
                         newText:    "/usr/include")
 
         runMakeCommand( arguments:  "DESTDIR=#{stagedPath} install",
-                    path:       "#{buildPath}/unix")
+                    path:       "#{inSourceBuildPath}/unix")
 
         runMakeCommand( arguments:  "DESTDIR=#{stagedPath} install-private-headers",
-                    path:       "#{buildPath}unix")
+                    path:       "#{inSourceBuildPath}/unix")
 
         moveFile(   path: "#{stagedPath}usr/share/man/man3/Thread.3",
                     newPath: "#{stagedPath}usr/share/man/man3/Tcl_Thread.3")

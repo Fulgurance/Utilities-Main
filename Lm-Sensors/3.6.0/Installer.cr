@@ -6,7 +6,7 @@ class Target < ISM::Software
         runMakeCommand(arguments:   "PREFIX=/usr        \
                                 BUILD_STATIC_LIB=0  \
                                 MANDIR=/usr/share/man",
-                    path:       buildPath)
+                    path:       inSourceBuildPath)
     end
     
     def prepareInstallation
@@ -16,7 +16,7 @@ class Target < ISM::Software
                                 BUILD_STATIC_LIB=0      \
                                 MANDIR=/usr/share/man   \
                                 DESTDIR=#{stagedPath} install",
-                    path:       buildPath)
+                    path:       inSourceBuildPath)
     end
 
 end

@@ -9,20 +9,20 @@ class Target < ISM::Software
                                  --enable-shared         \
                                  --mandir=/usr/share/man \
                                  --with-tclinclude=/usr/include",
-                     path: buildPath)
+                     path: inSourceBuildPath)
     end
 
     def build
         super
 
-        runMakeCommand(path: buildPath)
+        runMakeCommand(path: inSourceBuildPath)
     end
 
     def prepareInstallation
         super
 
         runMakeCommand( arguments:  "DESTDIR=#{stagedPath} install",
-                    path:       buildPath)
+                    path:       inSourceBuildPath)
 
         createSymlink(   target: "expect5.45.4/libexpect5.45.4.so",
                     path:   "#{stagedPath}/usr/lib",

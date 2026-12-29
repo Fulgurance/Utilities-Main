@@ -12,15 +12,10 @@ DEPENDENCIES
     Component:C-Library
 BUILDDEPENDENCIES
     Component:C-Library
-
     @Shells-Main:Bash
-
     @ProgrammingTools-Main:Binutils
-
     @Utilities-Main:Coreutils
-
     @ProgrammingTools-Main:Gcc
-
     @ProgrammingTools-Main:Make
 OPTIONS
     name: Pass1

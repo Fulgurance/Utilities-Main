@@ -11,7 +11,7 @@ class Target < ISM::Software
         super
 
         runMakeCommand( arguments:  "prefix=/usr DESTDIR=#{stagedPath} install",
-                    path:       buildPath)
+                    path:       inSourceBuildPath)
     end
 
 end

@@ -1,7 +1,6 @@
 class Target < ISM::Software
 
     def prepare
-        @buildDirectory = true
         super
 
         replaceFileTextAtLine(path:       "#{sourcePath}/tools/meson-render-jinja2.py",
@@ -17,7 +16,7 @@ class Target < ISM::Software
 
         runMesonCommand(arguments:  "setup --wrap-mode=nofallback                                  \
                                     --reconfigure                           \
-                                    #{@buildDirectoryNames["MainBuild"]}    \
+                                    #{buildPath}    \
                                     --prefix=/usr                           \
                                     --buildtype=release                     \
                                     --localstatedir=/var                    \

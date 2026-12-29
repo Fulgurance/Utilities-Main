@@ -6,7 +6,7 @@ class Target < ISM::Software
         runMakeCommand( arguments:  "PREFIX=/usr                \
                                 SHAREDIR=/usr/share/hwdata  \
                                 SHARED=yes",
-                    path:       buildPath)
+                    path:       inSourceBuildPath)
     end
 
     def prepareInstallation
@@ -17,7 +17,7 @@ class Target < ISM::Software
                                 SHAREDIR=/usr/share/hwdata                                      \
                                 SHARED=yes install                                              \
                                 install-lib",
-                    path: buildPath)
+                    path: inSourceBuildPath)
     end
 
 end

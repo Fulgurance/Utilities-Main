@@ -6,20 +6,20 @@ class Target < ISM::Software
         if option(name: "Pass1")
             runLocalTool(name: "Configure",
                          arguments: "--disable-shared",
-                         path: buildPath)
+                         path: inSourceBuildPath)
         else
             runLocalTool(name: "Configure",
                          arguments: "--prefix=/usr                          \
                                      --disable-static    \
                                      --disable-doc",
-                         path: buildPath)
+                         path: inSourceBuildPath)
         end
     end
     
     def build
         super
 
-        runMakeCommand(path: buildPath)
+        runMakeCommand(path: inSourceBuildPath)
     end
     
     def prepareInstallation
@@ -28,17 +28,17 @@ class Target < ISM::Software
         if option(name: "Pass1")
             createDirectory(path: "#{stagedPath}usr/bin/")
 
-            copyDirectory(  path: "#{buildPath}gettext-tools/src/msgfmt",
+            copyDirectory(  path: "#{inSourceBuildPath}/gettext-tools/src/msgfmt",
                             targetPath: "#{stagedPath}usr/bin/msgfmt")
 
-            copyDirectory(  path: "#{buildPath}gettext-tools/src/msgmerge",
+            copyDirectory(  path: "#{inSourceBuildPath}/gettext-tools/src/msgmerge",
                             targetPath: "#{stagedPath}usr/bin/msgmerge")
 
-            copyDirectory(  path: "#{buildPath}gettext-tools/src/xgettext",
+            copyDirectory(  path: "#{inSourceBuildPath}/gettext-tools/src/xgettext",
                             targetPath: "#{stagedPath}usr/bin/xgettext")
         else
             runMakeCommand( arguments:  "DESTDIR=#{stagedPath} install",
-                        path:       buildPath)
+                        path:       inSourceBuildPath)
         end
     end
 

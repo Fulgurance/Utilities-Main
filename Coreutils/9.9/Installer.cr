@@ -11,12 +11,12 @@ class Target < ISM::Software
                                      --enable-install-program=hostname                               \
                                      --enable-no-install-program=kill,uptime                         \
                                         gl_cv_macro_MB_CUR_MAX_good=y",
-                         path: buildPath)
+                         path: inSourceBuildPath)
         else
             runLocalTool(name: "Configure",
                          arguments: "--prefix=/usr                          \
                                      --enable-no-install-program=kill,uptime",
-                         path: buildPath,
+                         path: inSourceBuildPath,
                          environment: {"FORCE_UNSAFE_CONFIGURE" => "1"})
         end
     end
@@ -24,14 +24,14 @@ class Target < ISM::Software
     def build
         super
 
-        runMakeCommand(path: buildPath)
+        runMakeCommand(path: inSourceBuildPath)
     end
     
     def prepareInstallation
         super
 
         runMakeCommand( arguments:  "DESTDIR=#{stagedPath} install",
-                    path:       buildPath)
+                    path:       inSourceBuildPath)
 
         if option(name: "Pass1")
             createDirectory(path: "#{stagedPath}usr/sbin")

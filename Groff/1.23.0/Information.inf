@@ -10,19 +10,13 @@ WEBSITE
     https://www.gnu.org/software/groff/
 DEPENDENCIES
     @SystemBase-Main:SystemBase>=0.2.0(Pass2)
-
     @ProgrammingLanguages-Main:Perl>=5.40.0
 BUILDDEPENDENCIES
     @ProgrammingLanguages-Main:Perl>=5.40.0
-
     @Shells-Main:Bash
-
     @ProgrammingTools-Main:Binutils
-
     @Utilities-Main:Coreutils
-
     @ProgrammingTools-Main:Gcc
-
     @ProgrammingTools-Main:Make
 ALLOWEDLOCALTOOLS
     name: Configure

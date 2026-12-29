@@ -12,13 +12,9 @@ DEPENDENCIES
     @SystemUsers-Main:Cronie>=0.1.0
 BUILDDEPENDENCIES
     @Shells-Main:Bash
-
     @ProgrammingTools-Main:Binutils
-
     @Utilities-Main:Coreutils
-
     @ProgrammingTools-Main:Gcc
-
     @ProgrammingTools-Main:Make
 OPTIONS
     name: Openrc
@@ -60,3 +56,6 @@ SERVICES
     option: Openrc
     definitions:
         Openrc: Work/Cronie-Init.d
+ADDITIONALSOURCES
+    file: Cronie-Init.d
+    option: Openrc

@@ -4,7 +4,7 @@ class Target < ISM::Software
         super
 
         if !option(name: "Pass1")
-            replaceFileText(path:       "#{buildPath}/Makefile.in",
+            replaceFileText(path:       "#{sourcePath}/Makefile.in",
                             text:       "extras",
                             newText:    "")
         end
@@ -18,27 +18,27 @@ class Target < ISM::Software
                          arguments: "--prefix=/usr                      \
                                      --host=#{targetTriplet} \
                                      --build=#{getLocalToolOutput(name: "ConfigGuess")}",
-                         path: buildPath)
+                         path: inSourceBuildPath)
         else
             runLocalTool(name: "Configure",
                          arguments: "--prefix=/usr                          \
                                      --docdir=/usr/share/doc/#{versionName}  \
                                      --disable-static",
-                         path: buildPath)
+                         path: inSourceBuildPath)
         end
     end
     
     def build
         super
 
-        runMakeCommand(path: buildPath)
+        runMakeCommand(path: inSourceBuildPath)
     end
     
     def prepareInstallation
         super
 
         runMakeCommand( arguments:  "DESTDIR=#{stagedPath} install",
-                    path:       buildPath)
+                    path:       inSourceBuildPath)
 
         createSymlink(   target: "flex",
                     path:   "#{stagedPath}/usr/bin/lex",

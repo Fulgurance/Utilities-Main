@@ -2,7 +2,6 @@ class Target < ISM::Software
 
     def prepare
         if option(name: "Pass1")
-            @buildDirectory = true
             super
 
             runLocalTool(name: "Configure",
@@ -13,8 +12,6 @@ class Target < ISM::Software
                          path: buildPath)
 
             runMakeCommand(path: buildPath)
-
-            @buildDirectory = false
         end
     end
 
@@ -26,11 +23,11 @@ class Target < ISM::Software
                          arguments: "--prefix=/usr                      \
                                      --host=#{targetTriplet} \
                                      --build=#{getLocalToolOutput(name: "ConfigGuess")}",
-                         path: buildPath)
+                         path: inSourceBuildPath)
         else
             runLocalTool(name: "Configure",
                          arguments: "--prefix=/usr",
-                         path: buildPath)
+                         path: inSourceBuildPath)
         end
     end
 
@@ -41,9 +38,9 @@ class Target < ISM::Software
 
         if usingGlibc && option(name: "Pass1")
             runMakeCommand( arguments:  "FILE_COMPILE=#{localToolPath(name: "File")}",
-                        path:       buildPath)
+                        path:       inSourceBuildPath)
         else
-            runMakeCommand(path: buildPath)
+            runMakeCommand(path: inSourceBuildPath)
         end
     end
 
@@ -51,7 +48,7 @@ class Target < ISM::Software
         super
 
         runMakeCommand( arguments:  "DESTDIR=#{stagedPath} install",
-                    path:       buildPath)
+                    path:       inSourceBuildPath)
 
         if option(name: "Pass1")
             deleteFile(path: "#{stagedPath}/usr/lib/libmagic.la")

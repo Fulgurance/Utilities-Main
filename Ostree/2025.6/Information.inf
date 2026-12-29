@@ -10,25 +10,16 @@ WEBSITE
     https://github.com/ostreedev/ostree
 DEPENDENCIES
     @BaseLibraries-Main:Glib>=2.82.2
-
     @SecurityLibraries-Main:Gpgme>=1.23.2
-
     @NetworkingLibraries-Main:Curl>=8.10.1
 BUILDDEPENDENCIES
     @BaseLibraries-Main:Glib>=2.82.2
-
     @SecurityLibraries-Main:Gpgme>=1.23.2
-
     @NetworkingLibraries-Main:Curl>=8.10.1
-
     @Shells-Main:Bash
-
     @ProgrammingTools-Main:Binutils
-
     @Utilities-Main:Coreutils
-
     @ProgrammingTools-Main:Gcc
-
     @ProgrammingTools-Main:Make
 ALLOWEDLOCALTOOLS
     name: Configure
