@@ -25,3 +25,5 @@ OPTIONS
         @BaseLibraries-Main:Gobject-Introspection>=1.76.1
     buildDependencies:
         @BaseLibraries-Main:Gobject-Introspection>=1.76.1
+BUILDREQUIREMENTS
+    allowedLinkers: Bfd, Lld, Mold, Wild

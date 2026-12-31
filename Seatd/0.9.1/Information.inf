@@ -30,3 +30,5 @@ SERVICES
 ADDITIONALSOURCES
     file: Seatd-Init.d
     option: Openrc
+BUILDREQUIREMENTS
+    allowedLinkers: Bfd, Lld, Mold, Wild

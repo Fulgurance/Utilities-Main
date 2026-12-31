@@ -32,3 +32,5 @@ ALLOWEDARGUMENTS
     tool: Configure
     sequence: --prefix=/usr --disable-vlock
     phases: Configure
+BUILDREQUIREMENTS
+    allowedLinkers: Bfd, Lld, Mold, Wild

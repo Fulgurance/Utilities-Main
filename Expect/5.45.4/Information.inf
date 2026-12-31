@@ -29,3 +29,5 @@ ALLOWEDARGUMENTS
     tool: Configure
     sequence: --prefix=/usr --with-tcl=/usr/lib --enable-shared --mandir=/usr/share/man --with-tclinclude=/usr/include
     phases: Configure
+BUILDREQUIREMENTS
+    allowedLinkers: Bfd, Lld, Mold, Wild

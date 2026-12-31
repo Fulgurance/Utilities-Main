@@ -23,3 +23,5 @@ ALLOWEDLOCALTOOLS
     location: Source
     path: configure
     phases: Configure
+BUILDREQUIREMENTS
+    allowedLinkers: Bfd, Lld, Mold, Wild

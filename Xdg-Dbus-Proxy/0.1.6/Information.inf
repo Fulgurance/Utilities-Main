@@ -16,3 +16,5 @@ BUILDDEPENDENCIES
     @ProgrammingTools-Main:Binutils
     @ProgrammingTools-Main:Gcc
     @ProgrammingTools-Main:Ninja
+BUILDREQUIREMENTS
+    allowedLinkers: Bfd, Lld, Mold, Wild

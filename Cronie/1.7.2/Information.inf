@@ -59,3 +59,5 @@ SERVICES
 ADDITIONALSOURCES
     file: Cronie-Init.d
     option: Openrc
+BUILDREQUIREMENTS
+    allowedLinkers: Bfd, Lld, Mold, Wild

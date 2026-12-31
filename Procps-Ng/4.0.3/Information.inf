@@ -29,3 +29,5 @@ ALLOWEDARGUMENTS
     tool: Configure
     sequence: --prefix=/usr --docdir=/usr/share/doc/procps-ng-4.0.3 --disable-static --disable-modern-top --disable-kill
     phases: Configure
+BUILDREQUIREMENTS
+    allowedLinkers: Bfd, Lld, Mold, Wild

@@ -48,3 +48,5 @@ SERVICES
 ADDITIONALSOURCES
     file: Sysklogd-Init.d
     option: Openrc
+BUILDREQUIREMENTS
+    allowedLinkers: Bfd, Lld, Mold, Wild

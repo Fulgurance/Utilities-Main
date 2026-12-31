@@ -48,3 +48,5 @@ ALLOWEDARGUMENTS
     tool: Configure
     sequence: --prefix=/usr {{--enable-device-mapper|--disable-device-mapper}} --disable-static
     phases: Configure
+BUILDREQUIREMENTS
+    allowedLinkers: Bfd, Lld, Mold, Wild

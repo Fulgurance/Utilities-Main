@@ -27,3 +27,5 @@ ALLOWEDARGUMENTS
     tool: Configure
     sequence: --prefix=/usr --mandir=/usr/share/man
     phases: Configure
+BUILDREQUIREMENTS
+    allowedLinkers: Bfd, Lld, Mold, Wild

@@ -26,3 +26,5 @@ OPTIONS
         @BaseLibraries-Main:Libusb>=1.0.26
     buildDependencies:
         @BaseLibraries-Main:Libusb>=1.0.26
+BUILDREQUIREMENTS
+    allowedLinkers: Bfd, Lld, Mold, Wild

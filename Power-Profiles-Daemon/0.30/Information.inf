@@ -35,3 +35,5 @@ SERVICES
 ADDITIONALSOURCES
     file: Power-Profiles-Daemon-Init.d
     option: Openrc
+BUILDREQUIREMENTS
+    allowedLinkers: Bfd, Lld, Mold, Wild
