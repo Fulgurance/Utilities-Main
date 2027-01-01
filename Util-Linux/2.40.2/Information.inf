@@ -5,7 +5,7 @@ VERSION
 ARCHITECTURES
     x86_64
 DESCRIPTION
-    Supplies Linux tools for mounting file systems, examining disks and managing terminals.
+    Supplies Linux storage and terminal tools. ISM storage inspection requires Libblkid 2.41 or newer on the host.
 WEBSITE
     https://git.kernel.org/pub/scm/utils/util-linux/util-linux.git/
 DEPENDENCIES

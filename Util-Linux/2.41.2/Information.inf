@@ -5,7 +5,7 @@ VERSION
 ARCHITECTURES
     x86_64
 DESCRIPTION
-    Supplies Linux tools for mounting file systems, examining disks and managing terminals.
+    Supplies Linux utilities and Libblkid for restricted ISM storage inspection.
 WEBSITE
     https://git.kernel.org/pub/scm/utils/util-linux/util-linux.git/
 DEPENDENCIES
@@ -77,5 +77,5 @@ ALLOWEDARGUMENTS
     phases: Configure
 
     tool: Configure
-    sequence: ADJTIME_PATH=/var/lib/hwclock/adjtime --bindir=/usr/bin --libdir=/usr/lib --docdir=/usr/share/doc/${versionName} --runstatedir=/run --sbindir=/usr/sbin --disable-makeinstall-chown --disable-chfn-chsh --disable-login --disable-nologin --disable-su --enable-setpriv --disable-runuser --disable-pylibmount --disable-liblastlog2 --disable-static --without-python --without-systemd --without-systemdsystemunitdir
+    sequence: ADJTIME_PATH=/var/lib/hwclock/adjtime --bindir=/usr/bin --libdir=/usr/lib --docdir=/usr/share/doc/${versionName} --runstatedir=/run --sbindir=/usr/sbin --disable-makeinstall-chown --disable-chfn-chsh --disable-login --disable-nologin --disable-su --enable-setpriv --enable-libblkid --disable-runuser --disable-pylibmount --disable-liblastlog2 --disable-static --without-python --without-systemd --without-systemdsystemunitdir
     phases: Configure
