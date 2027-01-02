@@ -50,3 +50,4 @@ ADDITIONALSOURCES
     option: Openrc
 BUILDREQUIREMENTS
     allowedLinkers: Bfd, Lld, Mold, Wild
+    recommendedLinker: Wild

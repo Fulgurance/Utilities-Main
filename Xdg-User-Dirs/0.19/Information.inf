@@ -18,3 +18,4 @@ BUILDDEPENDENCIES
     @ProgrammingTools-Main:Ninja
 BUILDREQUIREMENTS
     allowedLinkers: Bfd, Lld, Mold, Wild
+    recommendedLinker: Wild
